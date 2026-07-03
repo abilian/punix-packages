@@ -1,0 +1,21 @@
+module oniguruma {
+  version = "6.9.10"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/kkos/oniguruma/releases/download/v6.9.10/onig-6.9.10.tar.gz"
+    hash = "2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "onig-6.9.10"
+    configure_flags = ["--disable-static"]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Regular-expression library for many character encodings (libonig); jq uses it"
+    homepage = "https://github.com/kkos/oniguruma"
+    license = "BSD-2-Clause"
+  }
+}

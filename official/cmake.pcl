@@ -1,0 +1,29 @@
+module cmake {
+  version = "4.3.2"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/Kitware/CMake/releases/download/v4.3.2/cmake-4.3.2.tar.gz"
+    hash = "b0231eb39b3c3cabdc568c619df78208a7bd95ea10c9b2236d61218bac1b367d"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # CMake bootstraps from a C++ compiler — no chicken-and-egg, no
+    # pre-existing cmake required. `./bootstrap` builds a minimal
+    # cmake which then runs the full build. --parallel honors the
+    # SDK CPU count without us having to detect it.
+    command = """
+      cd $SOURCE/cmake-4.3.2
+      ./bootstrap --prefix=$OUTPUT --parallel=$(sysctl -n hw.ncpu 2>/dev/null || echo 4) --no-system-libs --no-debugger
+      make
+      make install
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "custom-bootstrap"
+    description = "Cross-platform make / build system (cmake + ccmake + cpack + ctest)"
+    homepage = "https://cmake.org/"
+    license = "BSD-3-Clause"
+  }
+}

@@ -1,0 +1,21 @@
+module z3 {
+  version = "4.15.4"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/Z3Prover/z3/archive/refs/tags/z3-4.15.4.tar.gz"
+    hash = "dae526252cb0585c8c863292ebec84cace4901a014b190a73f14087dd08d252b"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "z3-z3-4.15.4"
+    cmake_flags = ["-DZ3_LINK_TIME_OPTIMIZATION=ON", "-DZ3_INCLUDE_GIT_DESCRIBE=OFF", "-DZ3_INCLUDE_GIT_HASH=OFF", "-DZ3_BUILD_EXECUTABLE=ON", "-DZ3_BUILD_TEST_EXECUTABLES=OFF", "-DZ3_BUILD_PYTHON_BINDINGS=OFF", "-DZ3_INSTALL_PYTHON_BINDINGS=OFF", "-DZ3_BUILD_DOTNET_BINDINGS=OFF", "-DZ3_BUILD_JAVA_BINDINGS=OFF", "-DZ3_USE_LIB_GMP=OFF"]
+  }
+  deps = [cmake.pname]
+  meta = {
+    build_system = "cmake"
+    description = "High-performance theorem prover"
+    homepage = "https://github.com/Z3Prover/z3"
+    license = "MIT"
+  }
+}

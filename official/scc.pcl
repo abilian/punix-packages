@@ -1,0 +1,28 @@
+module scc {
+  version = "3.7.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/boyter/scc/archive/refs/tags/v3.7.0.tar.gz"
+    hash = "447233f70ebcc24f1dafb27b093afdd17d3a1d662de96e8226130c5308b02d01"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd $SOURCE/scc-3.7.0
+      export PATH=${DEP:go-bootstrap}/bin:$PATH
+      export GOCACHE=$PWD/.gocache
+      export GOPATH=$PWD/.gopath
+      export CGO_ENABLED=0
+      mkdir -p $OUTPUT/bin
+      go build -mod=mod -ldflags='-s -w' -o $OUTPUT/bin/scc
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "scc — a very fast line-of-code counter; competes with cloc + tokei"
+    homepage = "https://github.com/boyter/scc"
+    license = "MIT"
+  }
+}

@@ -1,0 +1,22 @@
+module libmpc {
+  version = "1.4.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/mpc/mpc-1.4.1.tar.xz"
+    hash = "91204cd32f164bd3b7c992d4a6a8ce6519511aadab30f78b6982d0bf8d73e931"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    configure_flags = ["--with-gmp=${DEP:gmp}", "--with-mpfr=${DEP:mpfr}"]
+  }
+  deps = [autoconf.pname, automake.pname, libtool.pname, gmp.pname, mpfr.pname]
+  meta = {
+    build_system = "autotools"
+    description = "C library for the arithmetic of high precision complex numbers"
+    homepage = "https://www.multiprecision.org/"
+    license = "LGPL-3.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

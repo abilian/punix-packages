@@ -1,0 +1,26 @@
+module doxygen {
+  version = "1.17.0"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://doxygen.nl/files/doxygen-1.17.0.src.tar.gz"
+    hash = "fa4c3dd78785abc11ccc992bc9c01e7a8c3120fe14b8a8dfd7cefa7014530814"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Our bison binary has the build-temp prefix hardcoded as
+    # BISON_PKGDATADIR (see bison.pcl). Until that's fixed at the
+    # bison level, override via env from the bison store path.
+    src_dir = "doxygen-1.17.0"
+    env = {
+      BISON_PKGDATADIR = "${DEP:bison}/share/bison"
+    }
+  }
+  deps = [bison.pname, cmake.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Source-code documentation generator for C++, C, Objective-C, Java, Python, …"
+    homepage = "https://www.doxygen.nl/"
+    license = "GPL-2.0-or-later"
+  }
+}

@@ -1,0 +1,28 @@
+module libjodycode {
+  version = "4.1.2"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://codeberg.org/jbruchon/libjodycode/archive/v4.1.2.tar.gz"
+    hash = "a7085da591e0c314eb3442e7b258a6b6944e6978ecb2764ab33f3cb840f47ff4"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      make
+      make install PREFIX=$OUTPUT prefix=$OUTPUT
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Shared code used by several utilities written by Jody Bruchon"
+    homepage = "https://codeberg.org/jbruchon/libjodycode"
+    license = "MIT"
+    origin = "brew-import"
+    # TODO[brew-import]: make-based formula: install layout may need review
+  }
+}

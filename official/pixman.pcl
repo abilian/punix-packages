@@ -1,0 +1,30 @@
+module pixman {
+  version = "0.46.4"
+  recipe = "std.meson"
+  source = {
+    type = "url"
+    url = "https://cairographics.org/releases/pixman-0.46.4.tar.gz"
+    hash = "d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "pixman-0.46.4"
+    # Match brew: build both static and shared libraries.
+    # Pixman has no required runtime deps; libpng/freetype hooks are
+    # for demos/tests only which we leave at defaults.
+    meson_flags = [
+      "--default-library=both"
+    ]
+  }
+  deps = [
+    meson.pname,
+    ninja.pname,
+    pkgconf.pname
+  ]
+  meta = {
+    build_system = "meson"
+    description = "Low-level library for pixel manipulation (libpixman-1)"
+    homepage = "https://cairographics.org/"
+    license = "MIT"
+  }
+}

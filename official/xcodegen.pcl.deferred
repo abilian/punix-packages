@@ -1,0 +1,35 @@
+# .deferred 2026-06-04: xcodegen 2.45.4 transitively depends on
+# `xcodeproj` 9.x which declares Swift tools version 6.0.0. The host
+# on this dev machine is Xcode 15 (Swift 5.10), so SwiftPM rejects
+# the dependency with: "error: Dependencies could not be resolved
+# because 'xcodeproj' >= 9.0.0 contains incompatible tools version
+# (6.0.0) and root depends on 'xcodeproj' 9.10.1."
+# Unblock options: (a) host upgrades to Xcode 16+ and the recipe's
+# `version` field bumps; OR (b) downgrade to xcodegen 2.42.x or
+# earlier that depends on xcodeproj 8.x. Option (b) is just a
+# recipe edit; deferring rather than trying it because the W23
+# scope is shipping the std.swift class itself + a working caller
+# (swiftformat), not chasing every Xcode-tool version.
+module xcodegen {
+  version = "2.45.4"
+  recipe = "std.swift"
+  source = {
+    type = "url"
+    url = "https://github.com/yonaskolb/XcodeGen/archive/refs/tags/2.45.4.tar.gz"
+    hash = "90705e5c410a980f7d98f75462bba2120de7c94b721cc06fd3f7e52a52a1aeed"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [swift-bootstrap.pname]
+  meta = {
+    build_system = "swift"
+    description = "Generate your Xcode project from a spec file and your folder structure"
+    homepage = "https://github.com/yonaskolb/XcodeGen"
+    license = "MIT"
+    origin = "brew-import"
+    # TODO[brew-import]: brew also installs SettingPresets via
+    # `pkgshare.install`. Not wired here; XcodeGen runs without it
+    # for project generation but the default-template-fill feature
+    # may be limited.
+  }
+}

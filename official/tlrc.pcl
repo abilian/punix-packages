@@ -1,0 +1,21 @@
+module tlrc {
+  version = "1.13.1"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/tldr-pages/tlrc/archive/refs/tags/v1.13.1.tar.gz"
+    hash = "4b85b85c0299ae2ae6b78d2d52b2e597e1441da24b579034780663e33ccc85fc"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Official tldr client written in Rust"
+    homepage = "https://tldr.sh/tlrc/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "tldr-pages/tlrc" }
+    # TODO[brew-import]: man pages not generated
+  }
+}

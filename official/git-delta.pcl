@@ -1,0 +1,21 @@
+module git-delta {
+  version = "0.19.2"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/dandavison/delta/archive/refs/tags/0.19.2.tar.gz"
+    hash = "f59b86f8c8dda4d76a3ba34b8553777a20c3b461646917d8e480fac6531bba9f"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname, pkgconf.pname, libgit2.pname, oniguruma.pname, zlib.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Syntax-highlighting pager for git and diff output"
+    homepage = "https://github.com/dandavison/delta"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "dandavison/delta" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

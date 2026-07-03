@@ -1,0 +1,21 @@
+module minio {
+  version = "RELEASE.2025-10-15T17-29-55Z"
+  recipe = "std.go"
+  source = {
+    type = "git"
+    url = "https://github.com/minio/minio.git"
+    hash = "RELEASE.2025-10-15T17-29-55Z"
+    hashType = "git"
+  }
+  recipeArgs = {
+    src_dir = "."
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "High Performance, Kubernetes Native Object Storage"
+    homepage = "https://min.io"
+    license = "AGPL-3.0-or-later"
+    origin = "brew-import"
+  }
+}

@@ -1,0 +1,29 @@
+module swig {
+  version = "4.4.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://downloads.sourceforge.net/project/swig/swig/swig-4.4.1/swig-4.4.1.tar.gz"
+    hash = "40162a706c56f7592d08fd52ef5511cb7ac191f3593cf07306a0a554c6281fcf"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # CXXFLAGS gets the C++11 flag required by SWIG's `nullptr` configure
+    # check (matches brew's `ENV.append "CXXFLAGS", "-std=c++11"`). PCRE2
+    # paths come in via build_dep_env (CFLAGS/CXXFLAGS/CPPFLAGS/LDFLAGS/
+    # PKG_CONFIG_PATH); SWIG's configure picks up pcre2-config from $PATH
+    # or via pkg-config.
+    src_dir = "swig-4.4.1"
+    env = {
+      CXXFLAGS = "-std=c++11 ${CXXFLAGS:-}"
+    }
+    configure_flags = ["--disable-dependency-tracking"]
+  }
+  deps = [pcre2.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Generate scripting-language interfaces (Python, Ruby, Perl, ...) for C/C++"
+    homepage = "https://www.swig.org/"
+    license = "GPL-3.0-or-later"
+  }
+}

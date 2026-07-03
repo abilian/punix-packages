@@ -1,0 +1,28 @@
+module ninja {
+  version = "1.13.2"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/ninja-build/ninja/archive/refs/tags/v1.13.2.tar.gz"
+    hash = "974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Ninja's tarball ships `configure.py` which bootstraps the build
+    # from a Python script (no chicken-and-egg). The `--bootstrap`
+    # flag does the whole build internally + emits `./ninja`.
+    command = """
+      cd $SOURCE/ninja-1.13.2
+      python3 configure.py --bootstrap
+      mkdir -p $OUTPUT/bin
+      cp ninja $OUTPUT/bin/ninja
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "custom-bootstrap"
+    description = "Small build system focused on speed"
+    homepage = "https://ninja-build.org/"
+    license = "Apache-2.0"
+  }
+}

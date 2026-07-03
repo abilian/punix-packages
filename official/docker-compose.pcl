@@ -1,0 +1,23 @@
+module docker-compose {
+  version = "5.1.4"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/docker/compose/archive/refs/tags/v5.1.4.tar.gz"
+    hash = "363ce6ccca46f836648f5f4ec9ecfdb6f631daa126570cc3fc69140edeed6794"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd"
+    ldflags = "-s -w -X github.com/docker/compose/v5.1.4/internal.Version=5.1.4"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Isolated development environments using Docker"
+    homepage = "https://docs.docker.com/compose/"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "docker/compose" }
+  }
+}

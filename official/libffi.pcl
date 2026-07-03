@@ -1,0 +1,20 @@
+module libffi {
+  version = "3.5.2"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/libffi/libffi/releases/download/v3.5.2/libffi-3.5.2.tar.gz"
+    hash = "f3a3082a23b37c293a4fcd1053147b371f2ff91fa7ea1b2a52e335676bac82dc"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "libffi-3.5.2"
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Portable Foreign Function Interface library (libffi) — call C from any language"
+    homepage = "https://sourceware.org/libffi/"
+    license = "MIT"
+  }
+}

@@ -1,0 +1,30 @@
+module redis {
+  version = "8.6.3"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://download.redis.io/releases/redis-8.6.3.tar.gz"
+    hash = "9f54d4458c52be5472cdd1347d737f1d488b520fc3d0911cba47302de8d836e2"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Tried std.make; redis builds its modules (basics.so, fork.so, …)
+    # by invoking `ld` directly (NOT through gcc/clang), and ld
+    # rejects the `-Wl,-rpath,$OUTPUT/lib` that std.make injects via
+    # LDFLAGS (the `-Wl,` syntax is gcc's "pass to linker", which the
+    # raw linker doesn't recognise). Reverted to std.shell so we
+    # don't pollute LDFLAGS.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      make install PREFIX=$OUTPUT prefix=$OUTPUT BUILD_TLS=yes
+      """
+  }
+  deps = [openssl.pname]
+  meta = {
+    build_system = "make"
+    description = "Persistent key-value database, with built-in net interface"
+    homepage = "https://redis.io/"
+  }
+}

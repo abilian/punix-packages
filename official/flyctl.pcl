@@ -1,0 +1,22 @@
+module flyctl {
+  version = "0.4.54"
+  recipe = "std.go"
+  source = {
+    type = "git"
+    url = "https://github.com/superfly/flyctl.git"
+    hash = "v0.4.54"
+    hashType = "git"
+  }
+  recipeArgs = {
+    ldflags = "-s -w -X github.com/superfly/flyctl/internal/buildinfo.buildDate= -X github.com/superfly/flyctl/internal/buildinfo.buildVersion=0.4.54 -X github.com/superfly/flyctl/internal/buildinfo.commit="
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Command-line tools for fly.io services"
+    homepage = "https://fly.io"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

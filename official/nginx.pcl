@@ -1,0 +1,20 @@
+module nginx {
+  version = "1.31.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://nginx.org/download/nginx-1.31.0.tar.gz"
+    hash = "6d5b00d45393af2e4e7c52a442d2a198f0ccbc7678ed062a46f403edd833ebaa"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [openssl.pname, pcre2.pname, zlib.pname]
+  meta = {
+    build_system = "autotools"
+    description = "HTTP(S) server and reverse proxy, and IMAP/POP3 proxy server"
+    homepage = "https://nginx.org/"
+    license = "BSD-2-Clause"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

@@ -1,0 +1,21 @@
+module libngtcp2 {
+  version = "1.22.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/ngtcp2/ngtcp2/releases/download/v1.22.1/ngtcp2-1.22.1.tar.xz"
+    hash = "dfd2c68bd64b89847c611425b9487105c46e8447b5c21e6aeb00642c8fbe2ca8"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [pkgconf.pname, openssl.pname]
+  meta = {
+    build_system = "autotools"
+    description = "IETF QUIC protocol implementation"
+    homepage = "https://nghttp2.org/ngtcp2/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "ngtcp2/ngtcp2" }
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

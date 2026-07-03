@@ -1,0 +1,59 @@
+module docbook-xsl {
+  version = "1.79.2"
+  recipe = "std.copy_tree"
+  source = {
+    type = "url"
+    url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release%2F1.79.2/docbook-xsl-nons-1.79.2.tar.bz2"
+    hash = "ee8b9eca0b7a8f89075832a2da7534bce8c5478fc8fc2676f512d5d87d832102"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Pure-data package: brew install is `(prefix/"docbook-xsl").install
+    # xsl_files + doc_files` after `touch log`. We replicate the
+    # minimum: copy the unpacked tree wholesale to $OUTPUT/docbook-xsl
+    # so callers (xmlto, asciidoc, etc.) can point XML_CATALOG_FILES
+    # at $OUTPUT/docbook-xsl/catalog.xml. The `touch log` sentinel is
+    # what some upstream catalogs check for; we create it directly in
+    # the destination via post_install.
+    #
+    # Skipped vs. brew:
+    #   - `ns` resource (docbook-xsl-1.79.2.tar.bz2) -> second tarball;
+    #     out of scope for a single-source recipe. Add as a sibling
+    #     package later if a downstream needs the namespaced flavor.
+    #   - `doc` resource -> docs only.
+    #   - linuxfromscratch stack_fix-1.patch -> narrow bug fix in a
+    #     stylesheet extension; default builds don't trigger it.
+    #   - `dbtoepub` shim in $bin -> optional Ruby script wrapper.
+    #   - post_install xmlcatalog registration -> host-side glue,
+    #     belongs to a service/profile layer, not the pure recipe.
+    dest = "docbook-xsl"
+    post_install = """
+      touch "$DEST_DIR/log"
+      # Upstream catalog only covers `http://cdn.docbook.org/release/`
+      # URIs, but DocBook downstreams (notably xmlto's bundled
+      # stylesheets) still reference `http://docbook.sourceforge.net/
+      # release/xsl/{current,1.79.2}/...` as the canonical URL. With
+      # `--nonet` xsltproc won't fetch them; with no catalog rewrite
+      # it can't resolve them locally. Inject rewriteURI +
+      # rewriteSystem entries pointing the sourceforge prefixes at
+      # the same `./` (i.e., this very docbook-xsl tree) so resolution
+      # is hermetic. Uses sed `s|</catalog>|...</catalog>|` rather
+      # than line-insertion because BSD vs GNU `sed -i ... i\`
+      # syntax is incompatible and the catalog's a single-line tail.
+      sed -i.bak 's|</catalog>|<rewriteURI uriStartString="http://docbook.sourceforge.net/release/xsl/current/" rewritePrefix="./"/><rewriteSystem systemIdStartString="http://docbook.sourceforge.net/release/xsl/current/" rewritePrefix="./"/><rewriteURI uriStartString="http://docbook.sourceforge.net/release/xsl/1.79.2/" rewritePrefix="./"/><rewriteSystem systemIdStartString="http://docbook.sourceforge.net/release/xsl/1.79.2/" rewritePrefix="./"/></catalog>|' "$DEST_DIR/catalog.xml"
+      rm -f "$DEST_DIR/catalog.xml.bak"
+      """
+  }
+  deps = [docbook.pname]
+  meta = {
+    build_system = "data"
+    description = "XSL stylesheets for processing DocBook XML (non-namespaced flavor)"
+    homepage = "https://github.com/docbook/xslt10-stylesheets"
+    license = "MIT"
+    origin = "brew-import"
+    # TODO[brew-import]: ship `ns` and `doc` resources as sibling
+    # packages (docbook-xsl-ns, docbook-xsl-doc) if needed.
+    # TODO[brew-import]: host-side xmlcatalog wiring (post_install)
+    # belongs to a profile/service layer, not the pure recipe.
+  }
+}

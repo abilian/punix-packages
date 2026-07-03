@@ -1,0 +1,30 @@
+module ruby-build {
+  version = "20260520"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/rbenv/ruby-build/archive/refs/tags/v20260520.tar.gz"
+    hash = "5ff9f795c3c751eec29aaca25f98d371c1c52c3408d76d8aefb8cc2fcdc8f118"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # ruby-build is a pure shell tool — `install.sh` just copies bin/,
+    # share/ruby-build/ definitions, and man pages under $PREFIX. The
+    # autoconf / libyaml / openssl / readline deps are not needed to
+    # install ruby-build itself; they are the runtime libs that the
+    # Ruby builds produced by ruby-build link against. Declaring them
+    # as deps puts their pkgconfig / headers / libs on PATH so users
+    # invoking `ruby-build` against this $OUTPUT pick them up too.
+    command = """
+      cd $SOURCE/ruby-build-20260520
+      PREFIX=$OUTPUT ./install.sh
+      """
+  }
+  deps = [autoconf.pname, libyaml.pname, openssl.pname, pkgconf.pname, readline.pname]
+  meta = {
+    build_system = "shell"
+    description = "Install various Ruby versions and implementations (rbenv plugin / standalone)"
+    homepage = "https://github.com/rbenv/ruby-build"
+    license = "MIT"
+  }
+}

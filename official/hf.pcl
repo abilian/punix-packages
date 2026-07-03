@@ -1,0 +1,22 @@
+module hf {
+  version = "1.16.0"
+  recipe = "std.python_venv"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/68/4a/727bc308b1e4fc5880c6606691d5bdd8ee9c774a0fc3261fb0495c245bfb/huggingface_hub-1.16.0.tar.gz"
+    hash = "05764336d618062c5fc5a7cf3d6b1477c0f6ef1a29f92122a87df7d6651c1b9b"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    packages = ["hf==1.16.0"]
+  }
+  deps = [pip.pname, pkgconf.pname, rustc-bootstrap.pname, certifi.pname, git-lfs.pname, libyaml.pname, python-3-14.pname, openssl.pname]
+  meta = {
+    build_system = "python_venv"
+    description = "Client library for huggingface.co hub"
+    homepage = "https://huggingface.co/docs/huggingface_hub/guides/cli"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    # TODO[brew-import]: brew install block has `inreplace` before virtualenv_install_with_resources; pip-based recipe skips it — patch the wheel via `pre_build` if needed
+  }
+}

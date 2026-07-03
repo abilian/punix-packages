@@ -1,0 +1,32 @@
+module pstree {
+  version = "2.40"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://github.com/FredHucht/pstree/archive/refs/tags/v2.40.tar.gz"
+    hash = "64d613d8f66685b29f13a80e08cddc08616cf3e315a0692cbbf9de0d8aa376b3"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # pstree's Makefile has no `install` target — just builds the
+    # `pstree` binary in the source dir. std.make's `skip_install`
+    # gates the install line; post_install handles the BSD-`install`
+    # copy. The custom `make_target = "pstree"` skips the default
+    # `all` target (which doesn't exist).
+    make_target = "pstree"
+    skip_install = true
+    post_install = """
+      install -d $OUTPUT/bin
+      install -m 755 pstree $OUTPUT/bin/
+    """
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Show ps output as a tree"
+    homepage = "https://github.com/FredHucht/pstree"
+    license = "GPL-3.0-only"
+    origin = "brew-import"
+    # TODO[brew-import]: man pages referenced but not installed
+  }
+}

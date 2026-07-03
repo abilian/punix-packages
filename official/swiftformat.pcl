@@ -1,0 +1,19 @@
+module swiftformat {
+  version = "0.61.1"
+  recipe = "std.swift"
+  source = {
+    type = "url"
+    url = "https://github.com/nicklockwood/SwiftFormat/archive/refs/tags/0.61.1.tar.gz"
+    hash = "c889e21e823313f67bfb4f364afaffc0141e3143fdea44e90d752a3d5cedc9c8"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [swift-bootstrap.pname]
+  meta = {
+    build_system = "swift"
+    description = "Formatting tool for reformatting Swift code"
+    homepage = "https://github.com/nicklockwood/SwiftFormat"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

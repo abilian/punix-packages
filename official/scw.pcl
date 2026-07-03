@@ -1,0 +1,22 @@
+module scw {
+  version = "2.56.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/scaleway/scaleway-cli/archive/refs/tags/v2.56.0.tar.gz"
+    hash = "7d0a0d30dace5238b005a7d2209c6a77bd178f19427f0fbabe945b39dfec221b"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/scw"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Command-line Interface for Scaleway"
+    homepage = "https://www.scaleway.com/en/cli/"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

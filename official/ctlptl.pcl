@@ -1,0 +1,24 @@
+module ctlptl {
+  version = "0.9.4"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/tilt-dev/ctlptl/archive/refs/tags/v0.9.4.tar.gz"
+    hash = "e3b8a1adf6d57803b0cd688fa7c493cbe741fb87b52c04494d57dc9e8fb457b1"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/ctlptl"
+    ldflags = "-s -w -X main.version=0.9.4 -X main.date="
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Making local Kubernetes clusters fun and easy to set up"
+    homepage = "https://github.com/tilt-dev/ctlptl"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "tilt-dev/ctlptl" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

@@ -1,0 +1,22 @@
+module jpeg-turbo {
+  version = "3.1.4.1"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.1.4.1/libjpeg-turbo-3.1.4.1.tar.gz"
+    hash = "ecae8008e2cc9ade2f2c1bb9d5e6d4fb73e7c433866a056bd82980741571a022"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DENABLE_TESTS=OFF"]
+  }
+  deps = [cmake.pname]
+  meta = {
+    build_system = "cmake"
+    description = "JPEG image codec that aids compression and decompression"
+    homepage = "https://www.libjpeg-turbo.org/"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "libjpeg-turbo/libjpeg-turbo" }
+    # TODO[brew-import]: cmake feature flags from brew `args = %w[...]` not translated — copy `-DFOO=BAR` flags by hand into cmake_flags
+  }
+}

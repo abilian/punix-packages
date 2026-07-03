@@ -1,0 +1,21 @@
+module mactop {
+  version = "2.1.3"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/metaspartan/mactop/archive/refs/tags/v2.1.3.tar.gz"
+    hash = "34c8042bbc8ed7de5f8a7bab261d38f82135bde813a7ebff461bde434aed0cfc"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "mactop-2.1.3"
+    cgo_enabled = "1"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Mac-native top — CPU/GPU/network/power monitor for Apple Silicon"
+    homepage = "https://github.com/metaspartan/mactop"
+    license = "MIT"
+  }
+}

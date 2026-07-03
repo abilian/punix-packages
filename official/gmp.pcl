@@ -1,0 +1,32 @@
+module gmp {
+  version = "6.3.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz"
+    hash = "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Pure GNU autotools. We mirror brew's `--enable-cxx --with-pic` and
+    # pin ABI=64 explicitly (brew leaves this to autodetect, which is
+    # fragile in a hermetic env without a host gcc triple already set).
+    # Skip `make check` to keep the build hermetic and quick — same
+    # convention as libsodium / libtasn1.
+    src_dir = "gmp-6.3.0"
+    configure_flags = [
+      "--disable-dependency-tracking",
+      "--disable-silent-rules",
+      "--enable-cxx",
+      "--with-pic",
+      "ABI=64"
+    ]
+  }
+  deps = [m4.pname, autoconf.pname, automake.pname, libtool.pname]
+  meta = {
+    build_system = "autotools"
+    description = "GNU multiple precision arithmetic library (libgmp, libgmpxx)"
+    homepage = "https://gmplib.org/"
+    license = "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  }
+}

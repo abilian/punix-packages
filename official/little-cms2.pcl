@@ -1,0 +1,20 @@
+module little-cms2 {
+  version = "2.19"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://downloads.sourceforge.net/project/lcms/lcms/2.19/lcms2-2.19.tar.gz"
+    hash = "49e7e134e4299733dd0eda434fa468997a28ab3d33fa397c642b03644f552216"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [jpeg-turbo.pname, libtiff.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Color management engine supporting ICC profiles"
+    homepage = "https://www.littlecms.com/"
+    license = "MIT"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

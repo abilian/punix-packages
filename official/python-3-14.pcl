@@ -1,0 +1,52 @@
+module python-3-14 {
+  version = "3.14.5"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://www.python.org/ftp/python/3.14.5/Python-3.14.5.tgz"
+    hash = "9c22bfe9939a6c5418fc74b289a5f1cc41859ae82ac6b163016b5844bd0a86bc"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Three things the translator's generic autotools template can't
+    # know about Python:
+    #
+    # (1) `libmpdec_machine=universal` is autodetected wrong on Apple
+    #     Silicon — we want uint128. (python/cpython#98557).
+    # (2) `--with-openssl-rpath=auto` bakes openssl's store path into
+    #     _ssl/_hashlib as an explicit rpath, so the extensions can
+    #     dlopen libcrypto/libssl before our postinstall fix-up runs.
+    # (3) `make sharedinstall` byte-compiles every freshly-built `.so`
+    #     by importing it. Without DYLD_LIBRARY_PATH = $_PUNIX_DEP_LIBS,
+    #     each extension that links libz/libsqlite/libzstd/etc. fails
+    #     to load. (Postinstall rpath fix-up doesn't help — it runs
+    #     after this step.)
+    command = """
+      cd $SOURCE/Python-3.14.5
+      sed -i.bak 's|libmpdec_machine=universal|libmpdec_machine=uint128|' configure
+      MACOS_VER=$(sw_vers -productVersion | cut -d. -f1-2)
+      # Bake per-dep rpaths into LDFLAGS so each freshly-linked .so can
+      # dlopen its dep before `make install`/`sharedinstall` byte-compiles
+      # it. (Generic _dep_env.py defers this to install_name_tool in
+      # postinstall — too late for Python's import-on-install step.)
+      _saved_ifs="$IFS"
+      IFS=:
+      for _lib in $_PUNIX_DEP_LIBS; do
+        [ -n "$_lib" ] || continue
+        LDFLAGS="$LDFLAGS -Wl,-rpath,$_lib"
+      done
+      IFS="$_saved_ifs"
+      export LDFLAGS
+      ./configure --prefix=$OUTPUT --enable-ipv6 --without-ensurepip --enable-loadable-sqlite-extensions --with-openssl=${DEP:openssl} --with-openssl-rpath=auto --with-system-expat --with-system-libmpdec --with-readline=editline --with-dbmliborder=ndbm MACOSX_DEPLOYMENT_TARGET=$MACOS_VER
+      make
+      make install
+      """
+  }
+  deps = [pkgconf.pname, mpdecimal.pname, openssl.pname, sqlite.pname, xz.pname, zstd.pname, zlib.pname, expat.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Python programming language interpreter (3.14)"
+    homepage = "https://www.python.org/"
+    license = "Python-2.0"
+  }
+}

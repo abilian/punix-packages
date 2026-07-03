@@ -1,0 +1,21 @@
+module html2markdown {
+  version = "2.5.1"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/JohannesKaufmann/html-to-markdown/archive/refs/tags/v2.5.1.tar.gz"
+    hash = "9a4d8337f9456fa757ec0e4690ff720a60aef91ee64461ebba15d87def553da0"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cli/html2markdown"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Convert HTML to Markdown"
+    homepage = "https://html-to-markdown.com"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

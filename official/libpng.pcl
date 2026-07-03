@@ -1,0 +1,20 @@
+module libpng {
+  version = "1.6.58"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://downloads.sourceforge.net/project/libpng/libpng16/1.6.58/libpng-1.6.58.tar.xz"
+    hash = "28eb403f51f0f7405249132cecfe82ea5c0ef97f1b32c5a65828814ae0d34775"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "libpng-1.6.58"
+  }
+  deps = [zlib.pname]
+  meta = {
+    build_system = "autotools"
+    description = "PNG image library (libpng) — read/write PNG files"
+    homepage = "http://www.libpng.org/pub/png/libpng.html"
+    license = "libpng-2.0"
+  }
+}

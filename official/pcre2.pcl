@@ -1,0 +1,29 @@
+module pcre2 {
+  version = "10.47"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.47/pcre2-10.47.tar.bz2"
+    hash = "47fe8c99461250d42f89e6e8fdaeba9da057855d06eb7fc08d9ca03fd08d7bc7"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "pcre2-10.47"
+    # Match brew's enables — JIT for speed, all unicode width variants,
+    # PCRE-compat layer for old consumers.
+    configure_flags = [
+      "--enable-pcre2-16",
+      "--enable-pcre2-32",
+      "--enable-jit",
+      "--enable-pcre2grep-libz",
+      "--enable-pcre2grep-libbz2"
+    ]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Perl-Compatible Regular Expressions library, version 2"
+    homepage = "https://www.pcre.org/"
+    license = "BSD-3-Clause"
+  }
+}

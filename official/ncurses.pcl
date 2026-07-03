@@ -1,0 +1,30 @@
+module ncurses {
+  version = "6.6"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz"
+    hash = "355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "ncurses-6.6"
+    # Wide-character + shared libs are the modern defaults (everything
+    # depends on libncursesw nowadays). pkg-config files emitted so
+    # dependents can use `Requires: ncursesw` cleanly.
+    configure_flags = [
+      "--enable-widec",
+      "--with-shared",
+      "--without-debug",
+      "--enable-pc-files",
+      "--with-pkg-config-libdir=$OUTPUT/lib/pkgconfig"
+    ]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Terminal handling and screen optimization (libncursesw + tic/infocmp)"
+    homepage = "https://invisible-island.net/ncurses/"
+    license = "MIT"
+  }
+}

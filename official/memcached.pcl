@@ -1,0 +1,27 @@
+module memcached {
+  version = "1.6.42"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://www.memcached.org/files/memcached-1.6.42.tar.gz"
+    hash = "50f08b879d4f9d36dea9d905e9eaade15c708e38db7e9a73fc21dc8b45395de7"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Brew passes --disable-coverage --enable-tls. memcached's configure
+    # auto-detects libevent via pkg-config which works once openssl + libevent
+    # are wired in the dep_env (no need for --with-libevent= here).
+    configure_flags = [
+      "--disable-coverage",
+      "--enable-tls",
+      "--with-libevent=${DEP:libevent}"
+    ]
+  }
+  deps = [autoconf.pname, automake.pname, libevent.pname, openssl.pname]
+  meta = {
+    build_system = "autotools"
+    description = "High performance, distributed memory object caching system"
+    homepage = "https://memcached.org/"
+    license = "BSD-3-Clause"
+  }
+}

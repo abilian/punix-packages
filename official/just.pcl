@@ -1,0 +1,20 @@
+module just {
+  version = "1.51.0"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/casey/just/archive/refs/tags/1.51.0.tar.gz"
+    hash = "ed424dcf55ec08e22a0c58f6cfb7333573775d69dac3802bf0c1d96f7557089d"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "just-1.51.0"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "just — a command runner, like Make but simpler"
+    homepage = "https://just.systems"
+    license = "CC0-1.0"
+  }
+}

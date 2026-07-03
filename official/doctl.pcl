@@ -1,0 +1,24 @@
+module doctl {
+  version = "1.162.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/digitalocean/doctl/archive/refs/tags/v1.162.0.tar.gz"
+    hash = "2061a1a10f0717030997d3c083642ddb951d64d86b9476b88f0948bc4cfc4605"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/doctl"
+    ldflags = "-s -w -X github.com/digitalocean/doctl.Major=1.159.0 -X github.com/digitalocean/doctl.Minor=1.159.0 -X github.com/digitalocean/doctl.Patch=1.159.0 -X github.com/digitalocean/doctl.Label=release"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Command-line tool for DigitalOcean"
+    homepage = "https://github.com/digitalocean/doctl"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "digitalocean/doctl" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

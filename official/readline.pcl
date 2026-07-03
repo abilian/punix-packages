@@ -1,0 +1,24 @@
+module readline {
+  version = "8.3"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/readline/readline-8.3.tar.gz"
+    hash = "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "readline-8.3"
+    # `--with-curses` so readline links against system curses (macOS
+    # ships libcurses in libSystem); avoids the alternative termcap
+    # path which is less complete.
+    configure_flags = ["--with-curses"]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "GNU command-line editing library (libreadline + libhistory)"
+    homepage = "https://tiswww.case.edu/php/chet/readline/rltop.html"
+    license = "GPL-3.0-or-later"
+  }
+}

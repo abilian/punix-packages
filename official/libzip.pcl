@@ -1,0 +1,21 @@
+module libzip {
+  version = "1.11.4"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://libzip.org/download/libzip-1.11.4.tar.xz"
+    hash = "8a247f57d1e3e6f6d11413b12a6f28a9d388de110adc0ec608d893180ed7097b"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "libzip-1.11.4"
+    cmake_flags = ["-DENABLE_GNUTLS=OFF", "-DENABLE_MBEDTLS=OFF", "-DENABLE_OPENSSL=OFF", "-DBUILD_REGRESS=OFF", "-DBUILD_EXAMPLES=OFF"]
+  }
+  deps = [cmake.pname, xz.pname, zstd.pname, zlib.pname]
+  meta = {
+    build_system = "cmake"
+    description = "C library for reading, creating, and modifying zip archives"
+    homepage = "https://libzip.org/"
+    license = "BSD-3-Clause"
+  }
+}

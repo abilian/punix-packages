@@ -1,0 +1,25 @@
+module license-eye {
+  version = "0.8.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    # brew uses `apache.org/dyn/closer.lua?path=...` which 302-redirects;
+    # our fetcher doesn't follow Apache's mirror selector. Point directly
+    # at dlcdn.apache.org (the canonical CDN target).
+    url = "https://dlcdn.apache.org/skywalking/eyes/0.8.0/skywalking-license-eye-0.8.0-src.tgz"
+    hash = "cd642a1090ad526fa6517c795c9360916bbb15ed483b3ebc3199ddb9a9821a65"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Tarball extracts flat (no top-level subdir to cd into).
+    src_dir = "."
+    package = "./cmd/license-eye"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Apache SkyWalking Eyes — license header + dependency licence checker"
+    homepage = "https://github.com/apache/skywalking-eyes"
+    license = "Apache-2.0"
+  }
+}

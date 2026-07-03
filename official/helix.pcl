@@ -1,0 +1,26 @@
+module helix {
+  version = "25.07.1"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-source.tar.xz"
+    hash = "2d0cf264ac77f8c25386a636e2b3a09a23dec555568cc9a5b2927f84322f544e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # helix's tarball extracts FLAT (no wrapper subdir), so std.cargo's
+    # auto-detect picks the first `*/` (xtask/) and looks for
+    # helix-term/Cargo.toml inside it. Force CWD = $SOURCE.
+    src_dir = "."
+    manifest_path = "helix-term"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Post-modern modal text editor"
+    homepage = "https://helix-editor.com"
+    license = "MPL-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "helix-editor/helix" }
+  }
+}

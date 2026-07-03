@@ -1,0 +1,22 @@
+module usage {
+  version = "3.3.0"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/jdx/usage/archive/refs/tags/v3.3.0.tar.gz"
+    hash = "632492afeca1b86955d7779ae895085d73837bc4bfce9e4eb94b90b06c825d70"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "usage-3.3.0"
+    manifest_path = "cli"
+    post_install = "mkdir -p $OUTPUT/share/man/man1 && cp cli/assets/usage.1 $OUTPUT/share/man/man1/"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "usage — tool for working with usage-spec CLIs (from jdx, author of mise)"
+    homepage = "https://usage.jdx.dev/"
+    license = "MIT"
+  }
+}

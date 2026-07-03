@@ -1,0 +1,25 @@
+module glab {
+  version = "1.99.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    # GitLab archive (predictable `cli-v<v>/` top-level dir). Brew's
+    # `url ... tag:` git-clone form isn't expressible as a static
+    # tarball, so fetch-source-hashes.sh couldn't auto-populate this;
+    # hand-fixed.
+    url = "https://gitlab.com/gitlab-org/cli/-/archive/v1.99.0/cli-v1.99.0.tar.gz"
+    hash = "a2f32ce3234daaca6dc07db350678f1c733342964b6ed8be85eeb1468a2f4e30"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "cli-v1.99.0"
+    package = "./cmd/glab"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "glab — GitLab's CLI; mirrors gh for GitLab"
+    homepage = "https://gitlab.com/gitlab-org/cli"
+    license = "MIT"
+  }
+}

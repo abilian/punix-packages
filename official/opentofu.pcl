@@ -1,0 +1,24 @@
+module opentofu {
+  version = "1.12.2"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/opentofu/opentofu/archive/refs/tags/v1.12.2.tar.gz"
+    hash = "f1e13ed2c1552ea7828156a10588a544d8b6b0d2c25f801a07fdf666734604fd"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/tofu"
+    install_name = "tofu"
+    ldflags = "-s -w -X github.com/opentofu/opentofu/version.dev=no"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Drop-in replacement for Terraform. Infrastructure as Code Tool"
+    homepage = "https://opentofu.org/"
+    license = "MPL-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "opentofu/opentofu" }
+  }
+}

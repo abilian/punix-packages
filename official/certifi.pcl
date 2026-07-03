@@ -1,0 +1,27 @@
+module certifi {
+  version = "2025.10.5"
+  recipe = "std.python_venv"
+  source = {
+    # Placeholder source — pip pulls certifi from PyPI at build time.
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/source/p/pip/pip-26.1.2-py3-none-any.whl"
+    hash = "382ff9f685ee3bc25864f820aa50505825f10f5458ffff07e30a6d96e5715cab"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    packages = ["certifi==2025.10.5"]
+  }
+  deps = [python-3-14.pname, pip.pname]
+  meta = {
+    build_system = "python"
+    description = "Mozilla's CA bundle for Python"
+    homepage = "https://github.com/certifi/python-certifi"
+    license = "MPL-2.0"
+    origin = "brew-import"
+    # Brew's certifi formula swaps the bundled cacert.pem for a
+    # symlink to ca-certificates. Punix consumers should source the
+    # PEM from `${DEP:ca-certificates}` directly rather than relying
+    # on certifi's bundled path. The pip-installed certifi keeps its
+    # own copy here for code that imports `certifi.where()` directly.
+  }
+}

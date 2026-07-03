@@ -1,0 +1,38 @@
+module meson {
+  version = "1.11.1"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/mesonbuild/meson/releases/download/1.11.1/meson-1.11.1.tar.gz"
+    hash = "6788ae299979643f8d841bcaf64352558436cae45a0355148a3aeeccf7913866"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Meson is pure Python — no compilation. The tarball ships `meson.py`
+    # at the project root, which is a self-contained CLI entry point
+    # that imports the `mesonbuild` package alongside it. We copy the
+    # whole tree to `$OUTPUT/share/meson/` and drop a thin shell wrapper
+    # at `$OUTPUT/bin/meson` that invokes `python3 meson.py "$@"`.
+    #
+    # This assumes a system Python 3.7+ is on PATH (macOS Xcode CLT
+    # ships 3.9+). If we later need to vend our own Python, the wrapper
+    # can swap `python3` → `${PUNIX_PYTHON3:-python3}` and respect an env
+    # override.
+    command = """
+      mkdir -p $OUTPUT/share/meson $OUTPUT/bin
+      cp -r $SOURCE/meson-1.11.1/. $OUTPUT/share/meson/
+      cat > $OUTPUT/bin/meson <<'WRAPPER'
+#!/bin/sh
+exec python3 "$(dirname "$0")/../share/meson/meson.py" "$@"
+WRAPPER
+      chmod +x $OUTPUT/bin/meson
+      """
+  }
+  deps = [ninja.pname]
+  meta = {
+    build_system = "data"
+    description = "Fast and user-friendly build system (Python; uses ninja as the backend)"
+    homepage = "https://mesonbuild.com/"
+    license = "Apache-2.0"
+  }
+}

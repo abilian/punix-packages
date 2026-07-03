@@ -1,0 +1,20 @@
+module socat {
+  version = "1.8.1.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://distfiles.alpinelinux.org/distfiles/edge/socat-1.8.1.1.tar.gz"
+    hash = "f68b602c80e94b4b7498d74ec408785536fe33534b39467977a82ab2f7f01ddb"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [openssl.pname]
+  meta = {
+    build_system = "autotools"
+    description = "SOcket CAT: netcat on steroids"
+    homepage = "http://www.dest-unreach.org/socat/"
+    license = "GPL-2.0-only"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

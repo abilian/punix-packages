@@ -1,0 +1,27 @@
+module clang-format {
+  version = "22.1.6"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.6/llvm-project-22.1.6.src.tar.xz"
+    hash = "6e0b376a1f6d9873e7dfb09ae6e04b9c7024400f01733fa4c29be69d5c138bc2"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # CMakeLists is in `llvm/`, not the repo root. Build only the
+    # clang-format target and install only that component.
+    command = """
+      cd $SOURCE/llvm-project-22.1.6.src
+      cmake -S llvm -B build -DCMAKE_INSTALL_PREFIX=$OUTPUT -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_PROJECTS=clang -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_TESTS=OFF -DLLVM_INCLUDE_EXAMPLES=OFF
+      cmake --build build --target clang-format
+      cmake --install build --component clang-format
+      """
+  }
+  deps = [cmake.pname, ninja.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Formatting tool for C, C++, Obj-C, Java, JavaScript, TypeScript"
+    homepage = "https://clang.llvm.org/docs/ClangFormat.html"
+    license = "Apache-2.0"
+  }
+}

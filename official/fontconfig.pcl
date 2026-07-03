@@ -1,0 +1,39 @@
+module fontconfig {
+  version = "2.17.1"
+  recipe = "std.meson"
+  source = {
+    type = "url"
+    url = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.17.1/fontconfig-2.17.1.tar.gz"
+    hash = "82e73b26adad651b236e5f5d4b3074daf8ff0910188808496326bd3449e5261d"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "fontconfig-2.17.1"
+    # Disable docs (asciidoc/docbook dep chain we don't have) + tests
+    # (they require network access to download font files). Default
+    # locale data + cache layout matches brew's defaults.
+    meson_flags = [
+      "-Ddoc=disabled",
+      "-Dtests=disabled",
+      "-Dtools=enabled",
+      "-Ddoc-pdf=disabled",
+      "-Dcache-build=disabled"
+    ]
+  }
+  deps = [
+    meson.pname,
+    ninja.pname,
+    pkgconf.pname,
+    gettext.pname,
+    freetype.pname,
+    expat.pname,
+    libpng.pname,
+    zlib.pname
+  ]
+  meta = {
+    build_system = "meson"
+    description = "Library for configuring and customizing font access (libfontconfig + fc-* CLIs)"
+    homepage = "https://fontconfig.org/"
+    license = "MIT"
+  }
+}

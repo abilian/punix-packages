@@ -1,0 +1,23 @@
+module k9s {
+  version = "0.50.18"
+  recipe = "std.go"
+  source = {
+    type = "git"
+    url = "https://github.com/derailed/k9s.git"
+    hash = "v0.50.18"
+    hashType = "git"
+  }
+  recipeArgs = {
+    src_dir = "."
+    ldflags = "-s -w -X github.com/derailed/k9s/cmd.version=0.50.18 -X github.com/derailed/k9s/cmd.commit="
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Kubernetes CLI To Manage Your Clusters In Style!"
+    homepage = "https://k9scli.io/"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

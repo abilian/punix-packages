@@ -1,0 +1,21 @@
+module scalingo {
+  version = "1.44.1"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/Scalingo/cli/archive/refs/tags/1.44.1.tar.gz"
+    hash = "c9178d944a13159df2c16ebe79be14e4e2cfa48877a5d5e4a15986d3f6e5ad3a"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "scalingo/main.go"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "CLI for working with Scalingo's PaaS"
+    homepage = "https://doc.scalingo.com/cli"
+    license = "BSD-4-Clause"
+    origin = "brew-import"
+  }
+}

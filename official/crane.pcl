@@ -1,0 +1,24 @@
+module crane {
+  version = "0.21.6"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/google/go-containerregistry/archive/refs/tags/v0.21.6.tar.gz"
+    hash = "7ce44d0da35a4c4fd1db24d50fde075bec38d744a016b91b2d5c116e59d156a5"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/crane"
+    ldflags = "-s -w -X github.com/google/go-containerregistry/cmd/crane/cmd.Version=0.21.6"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Tool for interacting with remote images and registries"
+    homepage = "https://github.com/google/go-containerregistry"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "google/go-containerregistry" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

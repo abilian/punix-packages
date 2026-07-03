@@ -1,0 +1,23 @@
+module stripe-cli {
+  version = "1.41.2"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/stripe/stripe-cli/archive/refs/tags/v1.41.2.tar.gz"
+    hash = "00c217fed44d41dd8546f4292057178a510ffb32abdfad1a1947bf64e473a4d0"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "cmd/stripe/main.go"
+    install_name = "stripe"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Command-line tool for Stripe"
+    homepage = "https://docs.stripe.com/stripe-cli"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

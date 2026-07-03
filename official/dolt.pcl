@@ -1,0 +1,22 @@
+module dolt {
+  version = "2.0.5"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/dolthub/dolt/archive/refs/tags/v2.0.5.tar.gz"
+    hash = "4145885ddc4bdf255fa82af824ddf121c9c4bf428103150d371f13e403b59eef"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "dolt-2.0.5/go"
+    package = "./cmd/dolt"
+    cgo_enabled = "1"
+  }
+  deps = [go-bootstrap.pname, icu4c.pname]
+  meta = {
+    build_system = "go"
+    description = "Versioned SQL database — git for data"
+    homepage = "https://www.dolthub.com/"
+    license = "Apache-2.0"
+  }
+}

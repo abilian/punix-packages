@@ -1,0 +1,23 @@
+module supabase {
+  version = "2.107.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/supabase/cli/archive/refs/tags/v2.107.0.tar.gz"
+    hash = "74e054bda82d2337bdc09b47eb31e5bf0009bb5e38ad79267d1d75804b7af062"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    ldflags = "-s -w -X github.com/supabase/cli/internal/utils.Version=2.98.2"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Open source Firebase alternative"
+    homepage = "https://supabase.com/docs/reference/cli/about"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "supabase/cli" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

@@ -1,0 +1,21 @@
+module jq {
+  version = "1.8.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/jqlang/jq/releases/download/jq-1.8.1/jq-1.8.1.tar.gz"
+    hash = "2be64e7129cecb11d5906290eba10af694fb9e3e7f9fc208a311dc33ca837eb0"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [autoconf.pname, automake.pname, libtool.pname, oniguruma.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Lightweight and flexible command-line JSON processor"
+    homepage = "https://jqlang.github.io/jq/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "jqlang/jq" }
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

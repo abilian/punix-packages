@@ -1,0 +1,28 @@
+module hut {
+  version = "0.8.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://git.sr.ht/~xenrox/hut/archive/v0.8.0.tar.gz"
+    hash = "f7994375673f253705ed7499f44b712b2d9fcec8a5a42f1d0408002552b7d0e7"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      make
+      make install PREFIX=$OUTPUT prefix=$OUTPUT
+      """
+  }
+  deps = [go-bootstrap.pname, scdoc.pname]
+  meta = {
+    build_system = "make"
+    description = "CLI tool for sr.ht"
+    homepage = "https://sr.ht/~xenrox/hut"
+    license = "AGPL-3.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: make-based formula: install layout may need review
+  }
+}

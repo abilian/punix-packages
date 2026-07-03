@@ -1,0 +1,22 @@
+module topgrade {
+  version = "17.6.1"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/topgrade-rs/topgrade/archive/refs/tags/v17.6.1.tar.gz"
+    hash = "c25274461f61b8fa469c1645a892bb5b52236bb64dc448152c6f485f9ec1cb1d"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Upgrade all the things"
+    homepage = "https://github.com/topgrade-rs/topgrade"
+    license = "GPL-3.0-or-later"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "topgrade-rs/topgrade" }
+    # TODO[brew-import]: shell completions not generated
+    # TODO[brew-import]: man pages not generated
+  }
+}

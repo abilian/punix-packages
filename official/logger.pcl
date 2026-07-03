@@ -1,0 +1,26 @@
+module logger {
+  version = "1.7.0"
+  recipe = "std.ruby_gem"
+  source = {
+    # The `logger` library was removed from Ruby's stdlib in Ruby 3.5
+    # and lives on rubygems.org as a standalone gem. Recipes that
+    # depend on logger at runtime (asciidoctor, sass, …) declare this
+    # as a Punix dep; std.ruby_gem threads sibling-gem-deps into the
+    # wrapper's GEM_PATH so the dependent ruby_gem can find it.
+    type = "url"
+    url = "https://rubygems.org/downloads/logger-1.7.0.gem"
+    hash = "196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    ruby_deps = [ruby.pname]
+    # No console_scripts — logger is library-only.
+  }
+  deps = [ruby.pname]
+  meta = {
+    build_system = "ruby"
+    description = "Simple but sophisticated logging utility for Ruby (default gem)"
+    homepage = "https://github.com/ruby/logger"
+    license = "Ruby"
+  }
+}

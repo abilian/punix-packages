@@ -1,0 +1,21 @@
+module qrencode {
+  version = "4.1.1"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/fukuchi/libqrencode/archive/refs/tags/v4.1.1.tar.gz"
+    hash = "5385bc1b8c2f20f3b91d258bf8ccc8cf62023935df2d2676b5b67049f31a049c"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "libqrencode-4.1.1"
+    cmake_flags = ["-DCMAKE_POLICY_VERSION_MINIMUM=3.5"]
+  }
+  deps = [cmake.pname, pkgconf.pname, libpng.pname]
+  meta = {
+    build_system = "cmake"
+    description = "QR Code encoding library + CLI (qrencode)"
+    homepage = "https://fukuchi.org/works/qrencode/"
+    license = "LGPL-2.1-or-later"
+  }
+}

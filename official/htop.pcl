@@ -1,0 +1,21 @@
+module htop {
+  version = "3.5.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/htop-dev/htop/archive/refs/tags/3.5.1.tar.gz"
+    hash = "dfc4a09845e9bc86f466a722e62b8f87d59028ff39689077ff2257a6a605061d"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [autoconf.pname, automake.pname, libtool.pname, pkgconf.pname, ncurses.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Improved top (interactive process viewer)"
+    homepage = "https://htop.dev/"
+    license = "GPL-2.0-or-later"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "htop-dev/htop" }
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

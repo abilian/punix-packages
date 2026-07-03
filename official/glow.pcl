@@ -1,0 +1,21 @@
+module glow {
+  version = "2.1.2"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/charmbracelet/glow/archive/refs/tags/v2.1.2.tar.gz"
+    hash = "1b933139da1d08647bf5b3f112cab9548fdc2b40c056c7fa3d84d8706de5265a"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Render markdown on the CLI"
+    homepage = "https://github.com/charmbracelet/glow"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "charmbracelet/glow" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

@@ -1,0 +1,22 @@
+module git-cliff {
+  version = "2.13.1"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/orhun/git-cliff/archive/refs/tags/v2.13.1.tar.gz"
+    hash = "3dd3138a009ade1085dd2f001f836c2bb406462a99512dbcb573bda1f2166274"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    manifest_path = "git-cliff"
+  }
+  deps = [rustc-bootstrap.pname, pkgconf.pname, libgit2.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Highly customizable changelog generator"
+    homepage = "https://git-cliff.org/"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "orhun/git-cliff" }
+    # TODO[brew-import]: man pages not generated
+  }
+}

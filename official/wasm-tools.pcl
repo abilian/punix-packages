@@ -1,0 +1,20 @@
+module wasm-tools {
+  version = "1.250.0"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/bytecodealliance/wasm-tools/archive/refs/tags/v1.250.0.tar.gz"
+    hash = "ca4d1aacd85df1f00b932d1a1ce3e2676c64e3156dbc20ef405bb12cac4b18f9"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Low level tooling for WebAssembly in Rust"
+    homepage = "https://github.com/bytecodealliance/wasm-tools"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

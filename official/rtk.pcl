@@ -1,0 +1,20 @@
+module rtk {
+  version = "dev-0.43.0-rc.278"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/rtk-ai/rtk/archive/refs/tags/dev-0.43.0-rc.278.tar.gz"
+    hash = "c7ece0ce61be7bbbf3d71ffdaaed4ec2417bae2318bfcd7db4feaa5089996ed0"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "CLI proxy to minimize LLM token consumption"
+    homepage = "https://www.rtk-ai.app/"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "rtk-ai/rtk" }
+  }
+}

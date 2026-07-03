@@ -1,0 +1,25 @@
+module xctesthtmlreport {
+  version = "2.5.1"
+  recipe = "std.swift"
+  source = {
+    type = "url"
+    url = "https://github.com/XCTestHTMLReport/XCTestHTMLReport/archive/refs/tags/2.5.1.tar.gz"
+    hash = "8d5a35bb8eccd8eb49f923c8169e46dc3a669aa274bbdb75cc92d97ae1e76b36"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Brew: `bin.install ".build/release/xchtmlreport"` — the
+    # produced binary is named `xchtmlreport`, not the formula
+    # name. std.swift's `install_name` picks both the source path
+    # under .build/release/ and the install path under $OUTPUT/bin/.
+    install_name = "xchtmlreport"
+  }
+  deps = [swift-bootstrap.pname]
+  meta = {
+    build_system = "swift"
+    description = "Xcode-like HTML report for Unit and UI Tests"
+    homepage = "https://github.com/XCTestHTMLReport/XCTestHTMLReport"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

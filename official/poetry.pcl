@@ -1,0 +1,21 @@
+module poetry {
+  version = "2.4.1"
+  recipe = "std.python_venv"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/c0/02/a309e58943f77f1947e4a658a9606933ab4a7b9f040025f4e25daf5fafbb/poetry-2.4.1.tar.gz"
+    hash = "189399b80347ecf908244b2564a7b1d92b648fa1fe2a204888f94a472fec0cac"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    packages = ["poetry==2.4.1"]
+  }
+  deps = [pip.pname, cmake.pname, ninja.pname, rustc-bootstrap.pname, python-3-14.pname, zstd.pname]
+  meta = {
+    build_system = "python_venv"
+    description = "Python package management tool"
+    homepage = "https://python-poetry.org/"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

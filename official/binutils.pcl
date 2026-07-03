@@ -1,0 +1,40 @@
+module binutils {
+  version = "2.46.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/binutils/binutils-2.46.0.tar.bz2"
+    hash = "0f3152632a2a9ce066f20963e9bb40af7cf85b9b6c409ed892fd0676e84ecd12"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "binutils-2.46.0"
+    # Match brew's configure surface. `--with-system-zlib` keeps binutils
+    # off its bundled copy; `--with-zstd` picks up our zstd via the
+    # auto-wired CPPFLAGS/LDFLAGS env. `--disable-nls` skips gettext.
+    # Brew is keg_only on macOS because it shadows the host toolchain;
+    # in our store every package lives under its own prefix so the brew
+    # `g`-prefix symlink dance is unnecessary.
+    configure_flags = [
+      "--enable-deterministic-archives",
+      "--disable-werror",
+      "--enable-interwork",
+      "--enable-multilib",
+      "--enable-64-bit-bfd",
+      "--enable-plugins",
+      "--enable-targets=all",
+      "--with-system-zlib",
+      "--with-zstd",
+      "--disable-nls"
+    ]
+  }
+  # pkgconf + bison are build-only (brew tags them :build / uses_from_macos);
+  # zstd is the lone runtime dep on darwin.
+  deps = [pkgconf.pname, bison.pname, zstd.pname]
+  meta = {
+    build_system = "autotools"
+    description = "GNU binary tools (ld, as, ar, objdump, nm, strings, ...) for native development"
+    homepage = "https://www.gnu.org/software/binutils/"
+    license = "GPL-3.0-or-later"
+  }
+}

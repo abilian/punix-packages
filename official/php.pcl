@@ -1,0 +1,38 @@
+module php {
+  version = "8.5.6"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://www.php.net/distributions/php-8.5.6.tar.xz"
+    hash = "826c600b7c6f956bd335558ca3bdbcab23b22126c1cc8d9348be2280a2204bb7"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Hand-port: php's configure DEMANDS `--with-iconv=<DIR>` for the
+    # macOS system iconv path. Brew uses `headers_path = "=#{sdk_path}/usr"`
+    # where sdk_path is the active Command Line Tools SDK. We hardcode
+    # the canonical path that ships with Xcode CLT on this Mac. openssl
+    # comes from the std.shell dep-env (CPPFLAGS/LDFLAGS/PKG_CONFIG_PATH
+    # auto-set per declared dep) — `--with-openssl` picks it up via
+    # pkg-config.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      SDK=$(xcrun --sdk macosx --show-sdk-path)
+      ICONV_DIR=$SDK/usr
+      if [ ! -f ./configure ]; then ./buildconf --force; fi
+      ./configure --prefix=$OUTPUT --with-iconv=$ICONV_DIR --disable-all --enable-cli --with-openssl
+      make -j$(sysctl -n hw.ncpu 2>/dev/null || echo 4)
+      make install
+      """
+  }
+  deps = [openssl.pname]
+  meta = {
+    build_system = "autotools"
+    description = "General-purpose scripting language"
+    homepage = "https://www.php.net/"
+    license = "PHP-3.01"
+    origin = "hand-port"
+  }
+}

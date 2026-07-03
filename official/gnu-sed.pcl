@@ -1,0 +1,20 @@
+module gnu-sed {
+  version = "4.10"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/sed/sed-4.10.tar.xz"
+    hash = "b8e72182b2ec96a3574e2998c47b7aaa64cc20ce000d8e9ac313cc07cecf28c7"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "GNU implementation of the famous stream editor"
+    homepage = "https://www.gnu.org/software/sed/"
+    license = "GPL-3.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

@@ -1,0 +1,22 @@
+module re2 {
+  version = "05"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/google/re2/releases/download/2025-11-05/re2-2025-11-05.tar.gz"
+    hash = "87f6029d2f6de8aa023654240a03ada90e876ce9a4676e258dd01ea4c26ffd67"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DENABLE_TESTS=OFF", "-DRE2_BUILD_TESTING=OFF", "-DBUILD_SHARED_LIBS=ON"]
+  }
+  deps = [cmake.pname, abseil.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Alternative to backtracking PCRE-style regular expression engines"
+    homepage = "https://github.com/google/re2"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "google/re2" }
+  }
+}

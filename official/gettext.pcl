@@ -1,0 +1,33 @@
+module gettext {
+  version = "0.22.5"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftp.gnu.org/gnu/gettext/gettext-0.22.5.tar.xz"
+    hash = "fe10c37353213d78a5b83d48af231e005c4da84db5ce88037d88355938259640"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "gettext-0.22.5"
+    # Trim the install: skip Java/C#/Emacs/Git/CVS integrations + the
+    # bzip2/xz compressors (none are wired up in our corpus). The
+    # `libintl` runtime + `msgfmt` / `gettext` CLI tools are what
+    # everything downstream actually uses.
+    configure_flags = [
+      "--disable-java",
+      "--disable-csharp",
+      "--without-emacs",
+      "--without-git",
+      "--without-cvs",
+      "--without-bzip2",
+      "--without-xz"
+    ]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "GNU internationalization (libintl + msgfmt/gettext CLIs)"
+    homepage = "https://www.gnu.org/software/gettext/"
+    license = "GPL-3.0-or-later"
+  }
+}

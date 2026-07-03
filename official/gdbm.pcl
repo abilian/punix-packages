@@ -1,0 +1,23 @@
+module gdbm {
+  version = "1.26"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/gdbm/gdbm-1.26.tar.gz"
+    hash = "6a24504a14de4a744103dcb936be976df6fbe88ccff26065e54c1c47946f4a5e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "gdbm-1.26"
+    # --enable-libgdbm-compat exposes the legacy dbm/ndbm APIs that
+    # python's dbm.gnu and several CPAN modules expect.
+    configure_flags = ["--enable-libgdbm-compat", "--without-readline"]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "GNU dbm database library (libgdbm + gdbm_dump/gdbm_load CLIs)"
+    homepage = "https://www.gnu.org/software/gdbm/"
+    license = "GPL-3.0-or-later"
+  }
+}

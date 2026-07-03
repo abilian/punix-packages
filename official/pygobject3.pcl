@@ -1,0 +1,49 @@
+module pygobject3 {
+  version = "3.56.3"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://download.gnome.org/sources/pygobject/3.56/pygobject-3.56.3.tar.gz"
+    hash = "12760e4a0e3d04b6eb95e06f7a27e362c826d567ea613373a92c003b6c70d2d6"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Same shape as py3cairo: meson build, single python (3.14) instead
+    # of the brew formula's `pythons.each`. Needs pycairo + gobject-
+    # introspection + glib at build/runtime; declared via deps wiring.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "${_PUNIX_SUBDIR:-}" ] && cd "$_PUNIX_SUBDIR"
+      _PYROOT=${DEP:python-3-14}
+      _PYVER=$($_PYROOT/bin/python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')
+      _SITE=$OUTPUT/lib/python$_PYVER/site-packages
+      export PATH=$_PYROOT/bin:${DEP:meson}/bin:${DEP:ninja}/bin:$PATH
+      export PKG_CONFIG_PATH=${DEP:cairo}/lib/pkgconfig:${DEP:glib}/lib/pkgconfig:${DEP:gobject-introspection}/lib/pkgconfig:${DEP:py3cairo}/lib/python$_PYVER/site-packages:${PKG_CONFIG_PATH:-}
+      export PYTHONPATH=${DEP:py3cairo}/lib/python$_PYVER/site-packages:${PYTHONPATH:-}
+      # Meson's link line ends with `-lintl` (libintl from gettext) but
+      # doesn't add the right -L. Inject -L and a runtime rpath so both
+      # the link succeeds AND meson's compiler-check test binary can
+      # execute. (Adding `-lintl` here would force every linkage to pull
+      # libintl, breaking meson's bare `cc hello.c` runnability check.)
+      export LDFLAGS="-L${DEP:gettext}/lib -Wl,-rpath,${DEP:gettext}/lib ${LDFLAGS:-}"
+      meson setup build \
+        --prefix=$OUTPUT \
+        -Dpycairo=enabled \
+        -Dpython=$_PYROOT/bin/python3 \
+        -Dpython.platlibdir=$_SITE \
+        -Dpython.purelibdir=$_SITE \
+        -Dtests=false
+      meson compile -C build --verbose
+      meson install -C build
+      """
+  }
+  deps = [python-3-14.pname, cairo.pname, glib.pname, gobject-introspection.pname, py3cairo.pname, gettext.pname, meson.pname, ninja.pname, pkgconf.pname]
+  meta = {
+    build_system = "meson"
+    description = "GNOME Python bindings (based on GObject Introspection)"
+    homepage = "https://pygobject.gnome.org"
+    license = "LGPL-2.1-or-later"
+    origin = "brew-import"
+  }
+}

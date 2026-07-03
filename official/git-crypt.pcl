@@ -1,0 +1,34 @@
+module git-crypt {
+  version = "0.8.0"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://www.agwa.name/projects/git-crypt/downloads/git-crypt-0.8.0.tar.gz"
+    hash = "540d424f87bed7994a4551a8c24b16e50d3248a5b7c3fd8ceffe94bfd4af0ad9"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Two fixes vs the translated default:
+    # (1) Drop `ENABLE_MAN=yes` — the docbook xsl template loads via
+    #     HTTP at build time, which our sandbox can't reach (and brew
+    #     works around with a local catalog).
+    # (2) `-DOPENSSL_API_COMPAT=0x30000000L` silences the AES_set_*
+    #     deprecation warnings that the cxx flags treat as errors
+    #     under OpenSSL 3.
+    # CXXFLAGS dep `-I` paths come from std.make automatically (it
+    # exports CFLAGS + CXXFLAGS with dep includes since the std.make
+    # CXXFLAGS-auto-export fix); only the API-compat define needs to
+    # be appended explicitly here.
+    env = {
+      CXXFLAGS = "${CXXFLAGS:-} -DOPENSSL_API_COMPAT=0x30000000L"
+    }
+    install_flags = ["PREFIX=$OUTPUT"]
+  }
+  deps = [openssl.pname]
+  meta = {
+    build_system = "make"
+    description = "Transparent file encryption in git (using OpenSSL)"
+    homepage = "https://www.agwa.name/projects/git-crypt/"
+    license = "GPL-3.0-or-later"
+  }
+}

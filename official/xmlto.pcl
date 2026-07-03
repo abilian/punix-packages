@@ -1,0 +1,54 @@
+module xmlto {
+  version = "0.0.29"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://pagure.io/xmlto/archive/0.0.29/xmlto-0.0.29.tar.gz"
+    hash = "40504db68718385a4eaa9154a28f59e51e59d006d1aa14f5bc9d6fded1d6017a"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # xmlto is a thin shell wrapper around xsltproc / xmllint that knows
+    # how to apply DocBook stylesheets. The C parts (xmlif) are tiny.
+    # Build deps: autoconf/automake (autoreconf bootstrap), gnu-getopt
+    # (macOS getopt(1) lacks longopts in the optstring).
+    # Runtime deps: libxslt (xsltproc), docbook, docbook-xsl — wired in
+    # for catalog resolution; xmlto itself only needs them to *do*
+    # anything useful at runtime.
+    #
+    # `make` re-renders the man pages by invoking the freshly-resolved
+    # xsltproc. Two structural fixes that took several attempts to find:
+    #   (1) XML_CATALOG_FILES — brew points this at /etc/xml/catalog
+    #       wired up by a post-install hook on docbook; we don't run
+    #       host-side post-install steps, so we point it directly at
+    #       the docbook-xsl + docbook catalog files in the store.
+    #   (2) xsltproc dlopens libxml2 → libicuuc. dyld resolves
+    #       @rpath via the EXECUTABLE's rpath, not the library's, so
+    #       xsltproc itself needs icu4c in its LC_RPATH. Fixed in
+    #       libxslt.pcl (added icu4c.pname to deps); the postinstall
+    #       RPATH sweep now wires icu4c into xsltproc.
+    #   (3) docbook-xsl's catalog only covers `cdn.docbook.org`
+    #       URLs but xmlto's stylesheets reference `http://docbook.
+    #       sourceforge.net/release/xsl/{current,1.79.2}/...`. Fixed
+    #       in docbook-xsl.pcl (post_install sed injects sourceforge
+    #       rewrite rules into the in-store catalog.xml).
+    # See notes/dogfooding/unconvertible-packages-w23.md §B2 +
+    # Cross-cutting findings for the full debugging arc.
+    command = """
+      cd $SOURCE/xmlto-0.0.29
+      export GETOPT=${DEP:gnu-getopt}/bin/getopt
+      export XML_CATALOG_FILES="${DEP:docbook-xsl}/docbook-xsl/catalog.xml ${DEP:docbook}/docbook/xml/5.2/docbook-5.2/catalog.xml"
+      autoreconf --force --install --verbose
+      ./configure --disable-silent-rules --prefix=$OUTPUT
+      make
+      make install
+      """
+  }
+  deps = [autoconf.pname, automake.pname, libtool.pname, gnu-getopt.pname, libxslt.pname, libxml2.pname, icu4c.pname, docbook.pname, docbook-xsl.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Convert XML to another format (based on XSL or other tools)"
+    homepage = "https://pagure.io/xmlto/"
+    license = "GPL-2.0-or-later"
+  }
+}

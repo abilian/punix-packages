@@ -1,0 +1,35 @@
+module libvmaf {
+  version = "3.1.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/Netflix/vmaf/archive/refs/tags/v3.1.0.tar.gz"
+    hash = "80090e29d7fd0db472ddc663513f5be89bc936815e62b767e630c1d627279fe2"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "${_PUNIX_SUBDIR:-}" ] && cd "$_PUNIX_SUBDIR"
+      export PATH=${DEP:meson}/bin:${DEP:ninja}/bin:${DEP:nasm}/bin:$PATH
+      # libvmaf's meson.build is under libvmaf/ — point setup at it.
+      meson setup build libvmaf --prefix=$OUTPUT --buildtype=release
+      meson compile -C build --verbose
+      meson install -C build
+      # Models live at model/ at the repo root (not under libvmaf/).
+      if [ -d "model" ]; then
+        mkdir -p $OUTPUT/share/libvmaf
+        cp -r model $OUTPUT/share/libvmaf/
+      fi
+      """
+  }
+  deps = [meson.pname, ninja.pname, nasm.pname, pkgconf.pname]
+  meta = {
+    build_system = "meson"
+    description = "Perceptual video quality assessment based on multi-method fusion"
+    homepage = "https://github.com/Netflix/vmaf"
+    license = "BSD-2-Clause-Patent"
+    origin = "brew-import"
+  }
+}

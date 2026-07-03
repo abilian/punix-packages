@@ -1,0 +1,29 @@
+module xmlstarlet {
+  version = "1.6.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://downloads.sourceforge.net/project/xmlstar/xmlstarlet/1.6.1/xmlstarlet-1.6.1.tar.gz"
+    hash = "15d838c4f3375332fd95554619179b69e4ec91418a3a5296e7c631b7ed19e7ca"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Build with the macOS SDK libxml2: the hash-scanner callback type
+    # changed in libxml2 ≥ 2.14, which clang ≥ 1500 treats as a hard
+    # error. We work around it via -Wno-error= instead of the Gentoo
+    # patch; harmless on the older C source.
+    src_dir = "xmlstarlet-1.6.1"
+    env = {
+      CFLAGS = "-Wno-error=incompatible-function-pointer-types -Wno-incompatible-function-pointer-types"
+    }
+    configure_flags = ["--disable-dependency-tracking"]
+    post_install = "ln -sf xml $OUTPUT/bin/xmlstarlet"
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "XML command-line utilities (xml / xmlstarlet)"
+    homepage = "https://xmlstar.sourceforge.net/"
+    license = "MIT"
+  }
+}

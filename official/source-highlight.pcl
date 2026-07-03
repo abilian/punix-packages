@@ -1,0 +1,40 @@
+module source-highlight {
+  version = "3.1.9"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/src-highlite/source-highlight-3.1.9.tar.gz"
+    hash = "3a7fd28378cb5416f8de2c9e77196ec915145d44e30ff4e0ee8beb3fe6211c91"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Standard GNU autotools. Brew sets ENV.cxx11 (force C++11); we set
+    # CXXFLAGS explicitly to keep the build hermetic. Wires boost via
+    # --with-boost so the configure script finds the headers/libs in the
+    # store path.
+    command = """
+      cd $SOURCE/source-highlight-3.1.9
+      export CXXFLAGS="-std=c++11 ${CXXFLAGS:-}"
+      ./configure --disable-dependency-tracking --disable-silent-rules --prefix=$OUTPUT --with-boost=${DEP:boost}
+      # Skip docs+examples — those subdirs RUN the freshly-built
+      # source-highlight binary on sample input, which crashes inside
+      # Boost's regex engine on Apple Silicon. Build/install just the
+      # SUBDIRS we care about (lib, src) explicitly.
+      make -C gl
+      make -C lib
+      make -C src
+      make -C gl install
+      make -C lib install
+      make -C src install
+      install -d $OUTPUT/etc/bash_completion.d
+      install -m 0644 completion/source-highlight $OUTPUT/etc/bash_completion.d/source-highlight
+      """
+  }
+  deps = [boost.pname]
+  meta = {
+    build_system = "autotools"
+    description = "GNU source-code syntax highlighter"
+    homepage = "https://www.gnu.org/software/src-highlite/"
+    license = "GPL-3.0-or-later"
+  }
+}

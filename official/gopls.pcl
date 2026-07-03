@@ -1,0 +1,21 @@
+module gopls {
+  version = "0.22.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/golang/tools/archive/refs/tags/gopls/v0.22.0.tar.gz"
+    hash = "249dc0c4b9f3e853f6a7fb6f3528db2f48793e7c54323f3b32aa38f6432f088a"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "tools-gopls-v0.22.0/gopls"
+    ldflags = "-s -w -X main.version=v0.22.0"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Go language server (LSP) — official from the Go team"
+    homepage = "https://pkg.go.dev/golang.org/x/tools/gopls"
+    license = "BSD-3-Clause"
+  }
+}

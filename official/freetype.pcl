@@ -1,0 +1,28 @@
+module freetype {
+  version = "2.14.3"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://downloads.sourceforge.net/project/freetype/freetype2/2.14.3/freetype-2.14.3.tar.xz"
+    hash = "36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "freetype-2.14.3"
+    # Skip harfbuzz/brotli/bzip2 (we don't have them yet). PNG via libpng,
+    # zlib via zlib — already in declared deps; configure auto-detects
+    # via PKG_CONFIG_PATH (set by std.shell's dep-env).
+    configure_flags = [
+      "--with-harfbuzz=no",
+      "--with-brotli=no",
+      "--with-bzip2=no"
+    ]
+  }
+  deps = [libpng.pname, zlib.pname]
+  meta = {
+    build_system = "autotools"
+    description = "TrueType / OpenType font rendering library (libfreetype)"
+    homepage = "https://www.freetype.org/"
+    license = "FTL-1.0"
+  }
+}

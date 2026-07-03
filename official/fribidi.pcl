@@ -1,0 +1,32 @@
+module fribidi {
+  version = "1.0.16"
+  recipe = "std.meson"
+  source = {
+    type = "url"
+    url = "https://github.com/fribidi/fribidi/releases/download/v1.0.16/fribidi-1.0.16.tar.xz"
+    hash = "1b1cde5b235d40479e91be2f0e88a309e3214c8ab470ec8a2744d82a5a9ea05c"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "fribidi-1.0.16"
+    # Disable docs (require c2man/texinfo chain we don't ship) and tests
+    # (run-time charset fixtures). Keep bin to install the `fribidi` CLI
+    # used by harfbuzz/pango integration tests downstream.
+    meson_flags = [
+      "-Ddocs=false",
+      "-Dtests=false",
+      "-Dbin=true"
+    ]
+  }
+  deps = [
+    meson.pname,
+    ninja.pname,
+    pkgconf.pname
+  ]
+  meta = {
+    build_system = "meson"
+    description = "Implementation of the Unicode Bidirectional Algorithm (libfribidi + fribidi CLI)"
+    homepage = "https://github.com/fribidi/fribidi"
+    license = "LGPL-2.1-or-later"
+  }
+}

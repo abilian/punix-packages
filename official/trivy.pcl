@@ -1,0 +1,23 @@
+module trivy {
+  version = "0.70.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/aquasecurity/trivy/archive/refs/tags/v0.70.0.tar.gz"
+    hash = "ff9ac06468aab89802388f16d1d179f4680db714afbf6a8132a417d288aa008e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "trivy-0.70.0"
+    package = "./cmd/trivy"
+    ldflags = "-s -w -X github.com/aquasecurity/trivy/pkg/version/app.ver=0.70.0"
+    env = { GOEXPERIMENT = "jsonv2" }
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Vulnerability scanner for container images, file systems, and Git repos"
+    homepage = "https://trivy.dev/"
+    license = "Apache-2.0"
+  }
+}

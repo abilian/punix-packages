@@ -1,0 +1,20 @@
+module fswatch {
+  version = "1.21.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/emcrisostomo/fswatch/releases/download/1.21.0/fswatch-1.21.0.tar.gz"
+    hash = "881945bbe218d057c465e0cb0d8fe682df088918ee047295159616d700e67a2f"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Monitor a directory for changes and run a shell command"
+    homepage = "https://github.com/emcrisostomo/fswatch"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "emcrisostomo/fswatch" }
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

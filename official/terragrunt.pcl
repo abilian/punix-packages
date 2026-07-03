@@ -1,0 +1,22 @@
+module terragrunt {
+  version = "1.1.0-rc1"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/gruntwork-io/terragrunt/archive/refs/tags/v1.1.0-rc1.tar.gz"
+    hash = "1373def6e8400c3b303945e74197ce4401f4109af1daebfaa32974c059f7ac62"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    ldflags = "-s -w -X github.com/gruntwork-io/go-commons/version.Version=1.0.5"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Thin wrapper for Terraform e.g. for locking state"
+    homepage = "https://terragrunt.gruntwork.io/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "gruntwork-io/terragrunt" }
+  }
+}

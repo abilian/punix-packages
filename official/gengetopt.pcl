@@ -1,0 +1,20 @@
+module gengetopt {
+  version = "0.9.5"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/gengetopt/gengetopt-2.23.tar.xz"
+    hash = "b941aec9011864978dd7fdeb052b1943535824169d2aa2b0e7eae9ab807584ac"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [texinfo.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Generate C code to parse command-line arguments via getopt_long"
+    homepage = "https://www.gnu.org/software/gengetopt/"
+    license = "GPL-3.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

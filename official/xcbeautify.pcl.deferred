@@ -1,0 +1,34 @@
+# .deferred 2026-06-04: xcbeautify 3.2.1's Package.swift declares
+# `swift-tools-version: 6.1.0`. The host on this dev machine is Xcode 15
+# (Swift 5.10), so SwiftPM rejects the package outright with:
+#   error: 'xcbeautify-3.2.1': package 'xcbeautify-3.2.1' is using Swift
+#   tools version 6.1.0 but the installed version is 5.10.0
+# The brew formula even comments `# needs Swift tools version 6.1.0`
+# and on Sequoia gates the build on Xcode 26's linker via
+# `depends_on xcode: :build`. Same blocker class as xcodegen.pcl.deferred
+# (host-Swift-too-old), but the bar here is higher: xcbeautify wants
+# Swift 6.1, not just 6.0, so even a Sequoia+Xcode-16 (Swift 6.0) host
+# would still refuse. Unblock options: (a) bump the dev host to Xcode 26
+# / Swift 6.1+; OR (b) downgrade `version` to an older xcbeautify tag
+# that targeted Swift 5.x — last 5.x-compatible release is far back in
+# the 1.x line and the codebase has diverged enough that pinning that
+# old isn't a useful port. Deferring rather than pinning ancient.
+module xcbeautify {
+  version = "3.2.1"
+  recipe = "std.swift"
+  source = {
+    type = "url"
+    url = "https://github.com/cpisciotta/xcbeautify/archive/refs/tags/3.2.1.tar.gz"
+    hash = "7575dcb90e4650f8d8f66b92ca2f3eaa5ad9feddda7bf3c63aeb0edca199aa80"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [swift-bootstrap.pname]
+  meta = {
+    build_system = "swift"
+    description = "Little beautifier tool for xcodebuild"
+    homepage = "https://github.com/cpisciotta/xcbeautify"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

@@ -1,0 +1,23 @@
+module jfrog-cli {
+  version = "2.109.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/jfrog/jfrog-cli/archive/refs/tags/v2.109.0.tar.gz"
+    hash = "0d246b65bffab877e0e01c1ac9ddefaa5151e278a0c196406b5843551d2e49d0"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    install_name = "jf"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Command-line interface for JFrog products"
+    homepage = "https://docs.jfrog.com/integrations/docs/jfrog-cli"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "jfrog/jfrog-cli" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

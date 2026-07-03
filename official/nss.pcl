@@ -1,0 +1,46 @@
+module nss {
+  version = "3.124"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://ftp.mozilla.org/pub/security/nss/releases/NSS_3_124_RTM/src/nss-3.124.tar.gz"
+    hash = "80da9f1cbcb267293b2248818d288bc02f874d6a34f1989a2828401d74a0bc9b"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Mozilla NSS uses its own Makefile system (no configure). It cross-
+    # links into ../dist/<os><ver>_DBG.OBJ/, which we hand-copy into
+    # $OUTPUT. The `@executable_path` install_name default is the
+    # Firefox embedding pattern — we rewrite it to a real lib path.
+    command = """
+      cd $SOURCE/nss-3.124
+      sed -i.bak "s|-install_name @executable_path|-install_name $OUTPUT/lib|" nss/coreconf/Darwin.mk
+      sed -i.bak "s|@executable_path|$OUTPUT/lib|" nss/lib/freebl/config.mk
+      cd nss
+      make -j1 all BUILD_OPT=1 NSS_ALLOW_SSLKEYLOGFILE=1 NSS_DISABLE_GTESTS=1 NSS_USE_SYSTEM_SQLITE=1 NSPR_INCLUDE_DIR=${DEP:nspr}/include/nspr NSPR_LIB_DIR=${DEP:nspr}/lib USE_64=1
+      cd ../dist
+      mkdir -p $OUTPUT/bin $OUTPUT/lib $OUTPUT/libexec $OUTPUT/include/nss
+      for f in Darwin*/bin/*; do
+        case "$f" in *.dylib) continue ;; esac
+        cp "$f" $OUTPUT/bin/
+      done
+      for f in public/dbm/* public/nss/*; do
+        [ -f "$f" ] && cp "$f" $OUTPUT/include/nss/
+      done
+      for f in Darwin*/lib/*; do
+        case "$f" in
+          *.chk) cp "$f" $OUTPUT/libexec/ ;;
+          *)     cp "$f" $OUTPUT/lib/ ;;
+        esac
+      done
+      rm -f $OUTPUT/lib/libssl.a
+      """
+  }
+  deps = [nspr.pname, sqlite.pname, zlib.pname]
+  meta = {
+    build_system = "make"
+    description = "Mozilla Network Security Services — TLS/SSL/PKI libraries"
+    homepage = "https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS"
+    license = "MPL-2.0"
+  }
+}

@@ -1,0 +1,24 @@
+module sops {
+  version = "3.13.1"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/getsops/sops/archive/refs/tags/v3.13.1.tar.gz"
+    hash = "60408fa04a024328e6142c7dc67d08810a470aaa440b9f6cb7b3a358359636e9"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/sops"
+    ldflags = "-s -w -X github.com/getsops/sops/v3/version.Version=3.13.1"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Editor of encrypted files"
+    homepage = "https://getsops.io/"
+    license = "MPL-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "getsops/sops" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

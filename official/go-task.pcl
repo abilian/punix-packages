@@ -1,0 +1,22 @@
+module go-task {
+  version = "3.51.1"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/go-task/task/archive/refs/tags/v3.51.1.tar.gz"
+    hash = "ee12bd4bd445df59de17d9b4376f8afb6a623facce34169479af8b0569220034"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/task"
+    install_name = "task"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Task is a task runner/build tool that aims to be simpler and easier to use"
+    homepage = "https://taskfile.dev/"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

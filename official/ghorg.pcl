@@ -1,0 +1,20 @@
+module ghorg {
+  version = "1.11.11"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/gabrie30/ghorg/archive/refs/tags/v1.11.11.tar.gz"
+    hash = "a7970baf8b80b1968a81607f21adc6b19c6febf322889fc3a10f59cb3dfd2cb6"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Quickly clone an entire org's or user's repositories into one directory"
+    homepage = "https://github.com/gabrie30/ghorg"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

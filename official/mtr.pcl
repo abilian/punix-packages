@@ -1,0 +1,37 @@
+module mtr {
+  version = "0.96"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/traviscross/mtr/archive/refs/tags/v0.96.tar.gz"
+    hash = "73e6aef3fb6c8b482acb5b5e2b8fa7794045c4f2420276f035ce76c5beae632d"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # GitHub-archive tarball doesn't ship a generated configure; need
+    # ./bootstrap.sh first (calls autoreconf). ACLOCAL_PATH so the
+    # autoconf macros from pkgconf + libtool are found (same pattern
+    # as libyaml). --without-glib/--without-gtk/--without-jansson:
+    # drop optional features whose libs we don't have.
+    src_dir = "mtr-0.96"
+    env = {
+      ACLOCAL_PATH = "${DEP:libtool}/share/aclocal:${DEP:automake}/share/aclocal:${DEP:pkgconf}/share/aclocal"
+    }
+    pre_configure = """
+      ./bootstrap.sh
+      """
+    configure_flags = [
+      "--without-glib",
+      "--without-gtk",
+      "--without-jansson",
+      "--disable-silent-rules"
+    ]
+  }
+  deps = [autoconf.pname, automake.pname, libtool.pname, pkgconf.pname]
+  meta = {
+    build_system = "autotools"
+    description = "'traceroute' and 'ping' in a single tool"
+    homepage = "https://www.bitwizard.nl/mtr/"
+    license = "GPL-2.0-or-later"
+  }
+}

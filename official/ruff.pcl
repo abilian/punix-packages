@@ -1,0 +1,23 @@
+module ruff {
+  version = "0.15.14"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/astral-sh/ruff/archive/refs/tags/0.15.14.tar.gz"
+    hash = "35d50bf820ee54bf5a9d4fd1f74d196ef44b9c34ea7c18dd8acbd4708c0ab496"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    manifest_path = "crates/ruff"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Extremely fast Python linter, written in Rust"
+    homepage = "https://docs.astral.sh/ruff/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "astral-sh/ruff" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

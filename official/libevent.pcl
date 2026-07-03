@@ -1,0 +1,32 @@
+module libevent {
+  version = "2.1.12"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/libevent/libevent/archive/refs/tags/release-2.1.12-stable.tar.gz"
+    hash = "7180a979aaa7000e1264da484f712d403fcf7679b1e9212c4e3d09f5c93efc24"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # GitHub archive unpacks into libevent-release-2.1.12-stable/, not
+    # the canonical <pname>-<version>, so pin src_dir explicitly.
+    # No checked-in `configure` — std.autotools' autodetect runs
+    # ./autogen.sh first, matching the brew recipe.
+    # openssl include/lib/pkg-config wiring is provided by the
+    # std.* dep-env (CPPFLAGS / LDFLAGS / PKG_CONFIG_PATH) from
+    # the declared deps list — no manual env exports needed.
+    src_dir = "libevent-release-2.1.12-stable"
+    configure_flags = [
+      "--disable-debug-mode",
+      "--disable-dependency-tracking",
+      "--disable-silent-rules"
+    ]
+  }
+  deps = [openssl.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Asynchronous event notification library (event2/event.h)"
+    homepage = "https://libevent.org/"
+    license = "BSD-3-Clause"
+  }
+}

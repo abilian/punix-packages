@@ -1,0 +1,26 @@
+module uv {
+  version = "0.11.16"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/astral-sh/uv/archive/refs/tags/0.11.16.tar.gz"
+    hash = "6708e3f5c12759bc2d7c9a9d2c60887bd64bc8e855f1338e3b20e5a44f009e7e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd $SOURCE/uv-0.11.16
+      export PATH=${DEP:rustc-bootstrap}/bin:$PATH
+      cargo build --release --locked --bin uv --bin uvx
+      mkdir -p $OUTPUT/bin
+      cp target/release/uv target/release/uvx $OUTPUT/bin/
+      """
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "uv — an extremely fast Python package and project manager (Punix uses it internally)"
+    homepage = "https://github.com/astral-sh/uv"
+    license = "Apache-2.0 OR MIT"
+  }
+}

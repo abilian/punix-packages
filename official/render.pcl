@@ -1,0 +1,19 @@
+module render {
+  version = "2.18.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/render-oss/cli/archive/refs/tags/v2.18.0.tar.gz"
+    hash = "9e34fb095b4f960ad62593a66d1511ab46db525780a9abbd737db03e34a2a29d"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Command-line interface for Render"
+    homepage = "https://render.com/docs/cli"
+    license = "Apache-2.0"
+    origin = "brew-import"
+  }
+}

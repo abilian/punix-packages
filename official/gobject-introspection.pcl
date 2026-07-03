@@ -1,0 +1,115 @@
+module gobject-introspection {
+  version = "1.86.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://download.gnome.org/sources/gobject-introspection/1.86/gobject-introspection-1.86.0.tar.xz"
+    hash = "920d1a3fcedeadc32acff95c2e203b319039dd4b4a08dd1a2dfd283d19c0b9ae"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # gobject-introspection is the canonical glib<->bindings bridge. Notes:
+    #
+    # (1) The build hard-requires glib-2.0 (and gobject/gio-2.0) via
+    #     pkg-config, and at runtime the produced `g-ir-scanner` needs
+    #     glib + the target lib it's introspecting. The brew formula
+    #     breaks the gi<->glib cycle by treating gi as :test-only of
+    #     glib; we follow suit (glib is a runtime dep here).
+    # (2) The brew formula pip-installs mako/markdown/setuptools into a
+    #     venv to build docs and rewrites shebangs at the end. We skip
+    #     that whole chain by passing `-Ddoctool=disabled` and not
+    #     building gtk-doc, which removes the runtime mako/markdown
+    #     requirement entirely. setuptools is still needed at configure
+    #     time for python>=3.12 (meson.build line ~30); we widen
+    #     PYTHONPATH manually so meson finds it.
+    # (3) `-Dtests=false` because tests pull in cairo + run-time GIR
+    #     fixtures we don't have yet.
+    # (4) g-ir-scanner generates each .gir by compiling and EXECUTING
+    #     a tiny introspection dumper in a tmp dir OUTSIDE $OUTPUT.
+    #     The dumper links libglib (→ libintl via gettext); dyld fails
+    #     at exec because:
+    #       - DYLD_LIBRARY_PATH workaround DEAD on macOS Sequoia
+    #         (kernel strips DYLD_* at exec of signed Mach-Os; W23
+    #         Plan 1 codesign sweep signs every $OUTPUT binary —
+    #         see notes/dogfooding/unconvertible-packages-w23.md §1).
+    #       - W23 transitive-dep wiring in _dep_env.py only fires on
+    #         $OUTPUT binaries via postinstall RPATH sweep; the
+    #         transient dumper lives in tmp-introspect*/ outside
+    #         $OUTPUT and never sees the sweep (Finding 3).
+    #     Fix: build per-transitive-dep `-Wl,-rpath,<lib>` LDFLAGS
+    #     BEFORE meson runs, so cc bakes the rpaths into the
+    #     transient dumper at LINK time. The dumper then has every
+    #     transitive lib dir on its LC_RPATH and dyld resolves
+    #     libintl from gettext's store dir natively at exec.
+    command = """
+      cd $SOURCE/gobject-introspection-1.86.0
+      # python-setuptools installs into its OWN store/lib/pythonX.Y/site-packages.
+      # python-3-14 only sees its own site-packages, so make setuptools importable
+      # by widening PYTHONPATH manually for the meson configure step.
+      export PYTHONPATH=${DEP:python-setuptools}/lib/python3.14/site-packages:${PYTHONPATH:-}
+      # Python doesn't process .pth files in PYTHONPATH directories
+      # (only in "site directories"). g-i-scanner imports distutils,
+      # which Python 3.12+ removed; setuptools ships the shim but
+      # _distutils_hack only runs via .pth. Force-register it via a
+      # sitecustomize.py written into the build sandbox.
+      _SC_DIR=$(mktemp -d)
+      printf 'import site\nsite.addsitedir("%s/lib/python3.14/site-packages")\n' "${DEP:python-setuptools}" > $_SC_DIR/sitecustomize.py
+      export PYTHONPATH=$_SC_DIR:$PYTHONPATH
+      # bison binary has its build-temp prefix baked into BISON_PKGDATADIR
+      # — override at runtime. (Same workaround as packages/official/doxygen.pcl.)
+      export BISON_PKGDATADIR=${DEP:bison}/share/bison
+      # Build `-Wl,-rpath,<lib>` LDFLAGS for every transitive dep so cc bakes
+      # the rpaths into ANY linked binary — including the transient dumpers
+      # g-ir-scanner creates outside $OUTPUT. `_PUNIX_DEP_LIBS` is the
+      # colon-joined transitive closure populated by `_dep_env.py`.
+      _LDFLAGS_RPATH=""
+      _saved_ifs="$IFS"
+      IFS=:
+      for _lib in $_PUNIX_DEP_LIBS; do
+        [ -n "$_lib" ] || continue
+        _LDFLAGS_RPATH="$_LDFLAGS_RPATH -Wl,-rpath,$_lib"
+      done
+      IFS="$_saved_ifs"
+      export LDFLAGS="${LDFLAGS:-} $_LDFLAGS_RPATH"
+      meson setup build --prefix=$OUTPUT --wrap-mode=nofallback -Dpython=${DEP:python-3-14}/bin/python3 -Ddoctool=disabled -Dcairo=disabled -Dgtk_doc=false -Dtests=false
+      meson compile -C build
+      meson install -C build
+      """
+  }
+  deps = [
+    meson.pname,
+    ninja.pname,
+    pkgconf.pname,
+    bison.pname,
+    libffi.pname,
+    python-3-14.pname,
+    python-setuptools.pname,
+    glib.pname,
+    pcre2.pname,
+    gettext.pname,
+    zlib.pname
+  ]
+  meta = {
+    build_system = "meson"
+    description = "Generate introspection data (GIR/typelib) for GObject libraries"
+    homepage = "https://gi.readthedocs.io/en/latest/"
+    license = "GPL-2.0-or-later AND LGPL-2.0-or-later AND MIT"
+    # TODO[runtime]: g-ir-scanner at RUNTIME fails with
+    # `ModuleNotFoundError: No module named 'distutils'` because
+    # giscanner/utils.py does `import distutils.cygwinccompiler` and
+    # Python 3.12+ removed distutils from stdlib. The build-time
+    # sitecustomize.py trampoline this recipe sets is only in effect
+    # while THIS recipe builds (it activates _distutils_hack from
+    # python-setuptools). At runtime, PYTHONPATH isn't set, the
+    # trampoline doesn't fire, and the import fails. g-ir-compiler
+    # (the C tool) works fine. libgirepository (the library) works.
+    # The 9+ .gir files this recipe ships also work. Only
+    # g-ir-scanner — which is needed by downstreams that GENERATE
+    # new .gir files from headers — is broken at runtime. Fix:
+    # write a wrapper at $OUTPUT/bin/g-ir-scanner that sets
+    # PYTHONPATH to include python-setuptools' site-packages
+    # + sitecustomize.py, then exec's the underlying Python
+    # script. (Same pattern as std.python_wheel's wrapper
+    # generation, manually applied here.)
+  }
+}

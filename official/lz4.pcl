@@ -1,0 +1,23 @@
+module lz4 {
+  version = "1.10.0"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://github.com/lz4/lz4/archive/refs/tags/v1.10.0.tar.gz"
+    hash = "537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Both casings: lz4's Makefile honors lowercase `prefix=`; the
+    # `make_args` slot appends to both build + install invocations
+    # so PREFIX lands wherever the Makefile looks.
+    make_args = ["PREFIX=$OUTPUT", "prefix=$OUTPUT"]
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Extremely fast compression algorithm (liblz4 + lz4 CLI)"
+    homepage = "https://lz4.github.io/lz4/"
+    license = "BSD-2-Clause"
+  }
+}

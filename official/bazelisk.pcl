@@ -1,0 +1,19 @@
+module bazelisk {
+  version = "1.29.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/bazelbuild/bazelisk/archive/refs/tags/v1.29.0.tar.gz"
+    hash = "7e4c7b8ade016052e63c1553cb4fbe0c4fe921e1e66913d49eef074ed894e933"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "User-friendly launcher for Bazel"
+    homepage = "https://github.com/bazelbuild/bazelisk/"
+    license = "Apache-2.0"
+    origin = "brew-import"
+  }
+}

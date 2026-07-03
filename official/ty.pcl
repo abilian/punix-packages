@@ -1,0 +1,26 @@
+module ty {
+  version = "0.0.40"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/5a/f8/a754c96967b71de8723f88be17df8738216bd382ffed229cd500b7a24d13/ty-0.0.40.tar.gz"
+    hash = "883b53dd98f6e5b33ab1c8e1a3cd94b0f29c762ef22cdf1e86aaffb4fd711c67"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # The PyPI sdist nests the ruff workspace under ty-0.0.40/ruff/.
+    # Build the workspace from there with --bin ty (--locked is off
+    # because driving a workspace member requires lock re-resolution).
+    src_dir = "ty-0.0.40/ruff"
+    bin = "ty"
+    locked = false
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Extremely fast Python type checker, written in Rust"
+    homepage = "https://docs.astral.sh/ty/"
+    license = "MIT"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

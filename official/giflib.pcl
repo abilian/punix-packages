@@ -1,0 +1,28 @@
+module giflib {
+  version = "6.1.3"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://downloads.sourceforge.net/project/giflib/giflib-6.x/giflib-6.1.3.tar.gz"
+    hash = "b65b66b99f0424b93525f987386f22fc5efb9da2bfc92ad4a532249aaffbab0e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # `LIBUTILSO=` empty disables the shared libutil build (upstream
+    # bug sourceforge.net/p/giflib/bugs/189/ — brew works around this
+    # the same way; binaries link to libutil.a anyway).
+    make_args = ["PREFIX=$OUTPUT", "LIBUTILSO="]
+    # `-j1` only at install: giflib's `install-static-lib` and
+    # `install-shared` races on `install -d $(PREFIX)/lib` under BSD
+    # `install` + parallel make (same shape as zstd). Surfaced by
+    # the rebuild after the transitive PKG_CONFIG_PATH change.
+    install_flags = ["-j1"]
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "GIF image library + gifclrmp/giffix/giftext/giftool/gifbuild CLIs"
+    homepage = "https://giflib.sourceforge.io/"
+    license = "MIT"
+  }
+}

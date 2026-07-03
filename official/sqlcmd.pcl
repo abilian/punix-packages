@@ -1,0 +1,24 @@
+module sqlcmd {
+  version = "1.10.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/microsoft/go-sqlcmd/archive/refs/tags/v1.10.0.tar.gz"
+    hash = "47fa2637d492c39ea75a0b41da4bbd127bf1891116f04861a96fba8bc5e654b6"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/modern"
+    ldflags = "-s -w -X main.version=1.10.0"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Microsoft SQL Server command-line interface"
+    homepage = "https://github.com/microsoft/go-sqlcmd"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "microsoft/go-sqlcmd" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

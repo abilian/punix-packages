@@ -1,0 +1,21 @@
+module cycode {
+  version = "3.15.2"
+  recipe = "std.python_venv"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/0c/7b/4959bfa39310ea7bfd9ee51aec212f443b2b1002276a663cd3d5723d9e73/cycode-3.15.2.tar.gz"
+    hash = "4058a91648ca7416f089bff125fd728a219ceeff43c00989e2abadbd114b0c40"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    packages = ["cycode==3.15.2"]
+  }
+  deps = [pip.pname, certifi.pname, cryptography.pname, libyaml.pname, pydantic.pname, python-3-14.pname, rpds-py.pname]
+  meta = {
+    build_system = "python_venv"
+    description = "Boost security in your dev lifecycle via SAST, SCA, Secrets & IaC scanning"
+    homepage = "https://github.com/cycodehq/cycode-cli"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

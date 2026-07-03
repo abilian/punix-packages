@@ -1,0 +1,21 @@
+module oci-cli {
+  version = "3.83.0"
+  recipe = "std.python_venv"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/f8/56/1bfa4fca77ee8ad4fee72e9ba8ad3cd439f070773784ba20be7bb98ed3c2/oci_cli-3.83.0.tar.gz"
+    hash = "dfed75408b3faa5edab1107b1026d7bd51024efd1f34763fd8dd4791491a22ca"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    packages = ["oci-cli==3.83.0"]
+  }
+  deps = [pip.pname, certifi.pname, cryptography.pname, libyaml.pname, python-3-14.pname]
+  meta = {
+    build_system = "python_venv"
+    description = "Oracle Cloud Infrastructure CLI"
+    homepage = "https://docs.cloud.oracle.com/iaas/Content/API/Concepts/cliconcepts.htm"
+    origin = "brew-import"
+    # TODO[brew-import]: brew install block has `inreplace` before virtualenv_install_with_resources; pip-based recipe skips it — patch the wheel via `pre_build` if needed
+  }
+}

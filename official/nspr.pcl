@@ -1,0 +1,31 @@
+module nspr {
+  version = "4.39"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://archive.mozilla.org/pub/nspr/releases/v4.39/src/nspr-4.39.tar.gz"
+    hash = "bbd02ee87a55676063a63e5bc819e0227de2666b47307b2a0134414cdf42368e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # NSPR's build is racy — brew runs it serially. The `inreplace`
+    # patches the @executable_path install_name (default targets
+    # Firefox) to point at our $OUTPUT/lib instead.
+    command = """
+      cd $SOURCE/nspr-4.39/nspr
+      MACOS_VER=$(sw_vers -productVersion | cut -d. -f1-2)
+      ./configure --disable-debug --prefix=$OUTPUT --enable-strip --with-pthreads --enable-ipv6 --enable-64bit --enable-macos-target=$MACOS_VER
+      sed -i.bak "s|-install_name @executable_path/\\\$@ |-install_name $OUTPUT/lib/\\\$@ |" config/autoconf.mk
+      make -j1
+      make install
+      rm -f $OUTPUT/bin/compile-et.pl $OUTPUT/bin/prerr.properties
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Mozilla Netscape Portable Runtime — platform-neutral system/libc-like API"
+    homepage = "https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSPR"
+    license = "MPL-2.0"
+  }
+}

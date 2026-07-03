@@ -1,0 +1,34 @@
+module wget {
+  version = "1.25.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/wget/wget-1.25.0.tar.gz"
+    hash = "766e48423e79359ea31e41db9e5c289675947a7fcf2efdcedb726ac9d0da3784"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # `--without-libidn` (we don't yet ship libidn2) — wget falls back
+    # to its built-in non-IDN parser. `--without-libpsl` skips the
+    # public-suffix list. `--disable-pcre*` and `--without-included-regex`
+    # match brew. `--with-ssl=openssl` picks OpenSSL over GnuTLS.
+    configure_flags = ["--with-ssl=openssl", "--with-libssl-prefix=${DEP:openssl}", "--without-libidn", "--without-libpsl", "--disable-pcre", "--disable-pcre2", "--without-included-regex"]
+    # `--sysconfdir=$prefix/etc` bakes the store path of wgetrc into the
+    # binary; without final_prefix=true, that's the build-temp dir.
+    final_prefix = true
+    # SSL trust: wget reads CA bundle from `--ca-certificate=FILE` or
+    # the `ca_certificate=FILE` directive in `~/.wgetrc`. Point at
+    # the ca-certificates store path:
+    #   echo 'ca_certificate = '"$HOME"'/.punix/current/share/ca-certificates/cacert.pem' >> ~/.wgetrc
+    # (Once `punix install ca-certificates` lands its cacert.pem under
+    # the active profile.)
+  }
+  deps = [pkgconf.pname, openssl.pname, gettext.pname, libunistring.pname, zlib.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Internet file retriever"
+    homepage = "https://www.gnu.org/software/wget/"
+    license = "GPL-3.0-or-later"
+    origin = "brew-import"
+  }
+}

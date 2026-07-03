@@ -1,0 +1,25 @@
+module openssl {
+  version = "3.4.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://www.openssl.org/source/openssl-3.4.0.tar.gz"
+    hash = "e15dda82fe2fe8139dc2ac21a36d4ca01d5313c75f99f46c4e8a27709b7294bf"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "openssl-3.4.0"
+    # openssl ships its own configure-equivalent named `./config`
+    # (it's a wrapper that picks the right ./Configure target per
+    # platform). std.autotools' default ./configure would fail.
+    configure_command = "./config"
+    configure_flags = ["shared", "no-ssl3", "enable-ec_nistp_64_gcc_128"]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Cryptography and SSL/TLS toolkit (libssl, libcrypto)"
+    homepage = "https://www.openssl.org/"
+    license = "Apache-2.0"
+  }
+}

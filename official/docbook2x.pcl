@@ -1,0 +1,19 @@
+module docbook2x {
+  version = "0.8.8"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://downloads.sourceforge.net/project/docbook2x/docbook2x/0.8.8/docbook2X-0.8.8.tar.gz"
+    hash = "4077757d367a9d1b1427e8d5dfc3c49d993e90deabc6df23d05cfe9cd2fcdc45"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [docbook.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Convert DocBook to UNIX manpages and GNU TeXinfo"
+    homepage = "https://docbook2x.sourceforge.net/"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

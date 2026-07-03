@@ -1,0 +1,21 @@
+module typos-cli {
+  version = "1.47.2"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/crate-ci/typos/archive/refs/tags/v1.47.2.tar.gz"
+    hash = "baf2404aec76101fbe265e058cbe8765dd1dfc802c55c3f5678f075a5b23d998"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    manifest_path = "crates/typos-cli"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Source code spell checker"
+    homepage = "https://github.com/crate-ci/typos"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "crate-ci/typos" }
+  }
+}

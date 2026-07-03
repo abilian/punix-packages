@@ -1,0 +1,29 @@
+module libxslt {
+  version = "1.1.45"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.45.tar.xz"
+    hash = "9acfe68419c4d06a45c550321b3212762d92f41465062ca4ea19e632ee5d216e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "libxslt-1.1.45"
+    configure_flags = ["--disable-silent-rules", "--disable-dependency-tracking", "--without-python", "--without-crypto", "--with-libxml-prefix=${DEP:libxml2}"]
+  }
+  # libxml2 was built `--with-icu`, so libxml2.dylib dlopens libicuuc
+  # at runtime; xsltproc therefore needs icu4c on ITS rpath even
+  # though libxslt doesn't link to libicuuc directly (dyld resolves
+  # @rpath via the executable, not the library). Previously this
+  # required declaring icu4c here manually; now `_dep_env.py`
+  # computes the transitive lib closure from each dep's
+  # derivation.json, so icu4c flows in automatically via libxml2's
+  # inputs. Dep list stays as the DIRECT link contract.
+  deps = [libxml2.pname, pkgconf.pname]
+  meta = {
+    build_system = "autotools"
+    description = "C XSLT library for GNOME (libxslt + libexslt + xsltproc)"
+    homepage = "http://xmlsoft.org/XSLT/"
+    license = "X11"
+  }
+}

@@ -1,0 +1,22 @@
+module clamav {
+  version = "1.5.2"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.2/clamav-1.5.2.tar.gz"
+    hash = "f34018cf22f05bdd9d1a1574ca07193e3e030ca52050c3e5c220e23a32314965"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DENABLE_TESTS=OFF"]
+  }
+  deps = [cmake.pname, pkgconf.pname, rustc-bootstrap.pname, openssl.pname, pcre2.pname, zlib.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Anti-virus software"
+    homepage = "https://www.clamav.net/"
+    license = "GPL-2.0-or-later"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "Cisco-Talos/clamav" }
+  }
+}

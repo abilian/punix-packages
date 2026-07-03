@@ -1,0 +1,21 @@
+module libsodium {
+  version = "1.0.22"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.gz"
+    hash = "adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "libsodium-1.0.22"
+    configure_flags = ["--disable-debug", "--disable-dependency-tracking"]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "NaCl-based cryptography library, portable + cross-compilable"
+    homepage = "https://libsodium.org/"
+    license = "ISC"
+  }
+}

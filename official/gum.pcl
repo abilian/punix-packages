@@ -1,0 +1,22 @@
+module gum {
+  version = "0.17.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/charmbracelet/gum/archive/refs/tags/v0.17.0.tar.gz"
+    hash = "763a7f89dfebf8e77f86e680bace48a09423cfb9e4b4f4ba22d2c9836d311f95"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Tool for glamorous shell scripts"
+    homepage = "https://github.com/charmbracelet/gum"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "charmbracelet/gum" }
+    # TODO[brew-import]: shell completions not generated
+    # TODO[brew-import]: man pages not generated
+  }
+}

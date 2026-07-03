@@ -1,0 +1,34 @@
+module actionlint {
+  version = "1.7.12"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/rhysd/actionlint/archive/refs/tags/v1.7.12.tar.gz"
+    hash = "454800bd4f854592bcfe79b161f71d56e35940eb7016e48a26dd356adc9d400a"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      export PATH=${DEP:go-bootstrap}/bin:$PATH
+      export GOCACHE=$PWD/.gocache
+      export GOPATH=$PWD/.gopath
+      export CGO_ENABLED=0
+      export GOWORK=off
+      mkdir -p $OUTPUT/bin
+      go build -mod=mod -ldflags='-s -w -X "github.com/rhysd/actionlint.version=1.7.12" -X "github.com/rhysd/actionlint.installedFrom=installed from Homebrew"' -o $OUTPUT/bin/actionlint ./cmd/actionlint
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Static checker for GitHub Actions workflow files"
+    homepage = "https://rhysd.github.io/actionlint/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "rhysd/actionlint" }
+    # TODO[brew-import]: man pages not generated
+  }
+}

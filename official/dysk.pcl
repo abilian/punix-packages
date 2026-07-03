@@ -1,0 +1,20 @@
+module dysk {
+  version = "3.6.1"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/Canop/dysk/archive/refs/tags/v3.6.1.tar.gz"
+    hash = "a712ce25f8c5867a29b699e5e22fed58b8884fb7ca112f01845c7a99b111dce5"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Linux utility to get information on filesystems, like df but better"
+    homepage = "https://dystroy.org/dysk/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "Canop/dysk" }
+  }
+}

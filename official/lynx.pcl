@@ -1,0 +1,27 @@
+module lynx {
+  version = "2.9.2"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://invisible-mirror.net/archives/lynx/tarballs/lynx2.9.2.tar.bz2"
+    hash = "7374b89936d991669e101f4e97f2c9592036e1e8cdaa7bafc259a77ab6fb07ce"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    configure_flags = ["--with-ssl=${DEP:openssl}", "--with-curses-dir=${DEP:ncurses}", "--with-zlib", "--with-bzlib"]
+    # lynx bakes `$prefix/etc/lynx.cfg` into the binary at compile
+    # time. Without this opt-in, the installed binary points at the
+    # build-temp dir (gone after store ingest) and prints
+    # "Configuration file ... is not available." on every run.
+    final_prefix = true
+  }
+  deps = [ncurses.pname, openssl.pname, zlib.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Text-based web browser"
+    homepage = "https://invisible-island.net/lynx/"
+    license = "GPL-2.0-only"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

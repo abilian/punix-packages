@@ -1,0 +1,26 @@
+module protobuf {
+  version = "35.0"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/protocolbuffers/protobuf/releases/download/v35.0/protobuf-35.0.tar.gz"
+    hash = "8f907baca4b34a3b4854103ba5811e418fb6e2ff11fe0d8df9e8280b11d79926"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Sequoia DYLD-stripping makes `@rpath/<lib>` lookups fail at exec
+    # time for signed binaries. Bake the actual store-path rpath at
+    # install time so protoc and the shared libs find each other +
+    # their deps without relying on DYLD_LIBRARY_PATH.
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DCMAKE_CXX_STANDARD=17", "-DBUILD_SHARED_LIBS=ON", "-Dprotobuf_BUILD_LIBPROTOC=ON", "-Dprotobuf_BUILD_SHARED_LIBS=ON", "-Dprotobuf_BUILD_TESTS=OFF", "-Dprotobuf_INSTALL_EXAMPLES=ON", "-Dprotobuf_USE_EXTERNAL_GTEST=ON", "-Dprotobuf_ABSL_PROVIDER=package"]
+  }
+  deps = [cmake.pname, googletest.pname, abseil.pname, zlib.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Protocol buffers (Google's data interchange format)"
+    homepage = "https://protobuf.dev/"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "protocolbuffers/protobuf" }
+  }
+}

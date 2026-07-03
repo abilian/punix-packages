@@ -1,0 +1,20 @@
+module s5cmd {
+  version = "2.3.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/peak/s5cmd/archive/refs/tags/v2.3.0.tar.gz"
+    hash = "6910763a7320010aa75fe9ef26f622e440c2bd6de41afdbfd64e78c158ca19d4"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Parallel S3 and local filesystem execution tool"
+    homepage = "https://github.com/peak/s5cmd/"
+    license = "MIT"
+    origin = "brew-import"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

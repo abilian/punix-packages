@@ -1,0 +1,26 @@
+module chibi-scheme {
+  version = "0.12"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://github.com/ashinn/chibi-scheme/archive/refs/tags/0.12.tar.gz"
+    hash = "b70a1147bc70a0f90df3fb6081bc99808237fd17a9accf9ee7a2cc20d95a4df0"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # PREFIX is needed at BUILD time (embedded into chibi for runtime
+    # search paths), not just at install. `make_args` applies to both
+    # invocations. The Makefile honors `prefix=` for install only — we
+    # add it for consistency with the prior recipe.
+    make_args = ["PREFIX=$OUTPUT", "prefix=$OUTPUT"]
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Small footprint Scheme for use as a C Extension Language"
+    homepage = "https://github.com/ashinn/chibi-scheme"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+    # TODO[brew-import]: make-based formula: install layout may need review
+  }
+}

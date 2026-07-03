@@ -1,0 +1,35 @@
+module openshift-cli {
+  version = "4.21.15"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.21.15/openshift-client-src.tar.gz"
+    hash = "569c731976e2fe7db8a357e55afecd4a2410a86236622671d818f95e3fdc5744"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Tarball extracts to oc-<sha>/. Use a wildcard cd to handle the
+    # arbitrary commit-sha suffix. Brew's `cross-build-#{os}-#{arch}`
+    # → hardcode `darwin-arm64` here. `SHELL=/bin/bash` because the
+    # Makefile uses bash-isms.
+    command = """
+      cd $SOURCE
+      cd oc-*
+      export PATH=${DEP:go-bootstrap}/bin:$PATH
+      export GOCACHE=$PWD/.gocache
+      export GOPATH=$PWD/.gopath
+      export CGO_ENABLED=0
+      export GOWORK=off
+      make cross-build-darwin-arm64 OS_GIT_VERSION=4.21.15 SOURCE_GIT_COMMIT=unknown SHELL=/bin/bash
+      mkdir -p $OUTPUT/bin
+      cp _output/bin/darwin_arm64/oc $OUTPUT/bin/oc
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "OpenShift command-line interface tools (oc)"
+    homepage = "https://www.openshift.com/"
+    license = "Apache-2.0"
+  }
+}

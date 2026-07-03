@@ -1,0 +1,22 @@
+module syft {
+  version = "1.44.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/anchore/syft/archive/refs/tags/v1.44.0.tar.gz"
+    hash = "cbb7a58e179901a3bc678e740a71cab9cd5558dd3bddea74f6c4edf4592e8a98"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/syft"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "CLI for generating a Software Bill of Materials from container images"
+    homepage = "https://github.com/anchore/syft"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

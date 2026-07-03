@@ -1,0 +1,19 @@
+module loc {
+  version = "0.4.1"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/cgag/loc/archive/refs/tags/v0.4.1.tar.gz"
+    hash = "1e8403fd9a3832007f28fb389593cd6a572f719cd95d85619e7bbcf3dbea18e5"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Count lines of code quickly"
+    homepage = "https://github.com/cgag/loc"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

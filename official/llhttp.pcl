@@ -1,0 +1,22 @@
+module llhttp {
+  version = "9.4.1"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.4.1.tar.gz"
+    hash = "86a8c16759fdcc7aa2c9841fbe8ba2e77ea98be7d5d45615f2604776d0ff78c7"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # GitHub archives of tag `release/v9.4.1` extract to a directory
+    # where `/` in the tag becomes `-`, prefixed with the repo name.
+    src_dir = "llhttp-release-v9.4.1"
+  }
+  deps = [cmake.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Port of http_parser to llparse (Node.js HTTP parser)"
+    homepage = "https://llhttp.org/"
+    license = "MIT"
+  }
+}

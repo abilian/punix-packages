@@ -1,0 +1,33 @@
+module pyenv {
+  version = "2.7.2"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/pyenv/pyenv/archive/refs/tags/v2.7.2.tar.gz"
+    hash = "06b1953386c06594260a1c3d92a6d7625acc710bb10198de313a8ea7035e43f6"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      cd src && ./configure && make && cd ..
+      mkdir -p $OUTPUT
+      cp -R bin completions libexec plugins src $OUTPUT/
+      mkdir -p $OUTPUT/bin
+      ln -sf $OUTPUT/plugins/python-build/bin/pyenv-install $OUTPUT/bin/pyenv-install
+      ln -sf $OUTPUT/plugins/python-build/bin/pyenv-uninstall $OUTPUT/bin/pyenv-uninstall
+      ln -sf $OUTPUT/plugins/python-build/bin/python-build $OUTPUT/bin/python-build
+      """
+  }
+  deps = [autoconf.pname, openssl.pname, pkgconf.pname, readline.pname, zlib.pname]
+  meta = {
+    build_system = "make"
+    description = "Python version management"
+    homepage = "https://github.com/pyenv/pyenv"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "pyenv/pyenv" }
+  }
+}

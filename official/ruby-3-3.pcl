@@ -1,0 +1,30 @@
+module ruby-3-3 {
+  version = "3.3.11"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.11.tar.gz"
+    hash = "59f0fafb1a59a05dc3765117af3fa68e153eb48254708549f321c1e9e078d7a0"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Mirror ruby.pcl: drop LDFLAGS to bypass ruby's strict
+    # "checking whether LDFLAGS is valid" link test (treats warnings
+    # as errors via ac_c_werror_flag=yes). Wire deps via --with-opt-dir.
+    command = """
+      cd $SOURCE/ruby-3.3.11
+      MACOS_VER=$(sw_vers -productVersion | cut -d. -f1-2)
+      unset LDFLAGS
+      ./configure --prefix=$OUTPUT --enable-shared --disable-silent-rules --disable-install-doc --disable-yjit --without-gmp --with-opt-dir=${DEP:libyaml}:${DEP:openssl}:${DEP:libffi}:${DEP:zlib} MACOSX_DEPLOYMENT_TARGET=$MACOS_VER
+      make
+      make install
+      """
+  }
+  deps = [autoconf.pname, pkgconf.pname, libyaml.pname, openssl.pname, libffi.pname, zlib.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Powerful, clean, object-oriented scripting language (3.3 series)"
+    homepage = "https://www.ruby-lang.org/"
+    license = "Ruby"
+  }
+}

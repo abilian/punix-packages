@@ -1,0 +1,26 @@
+module qbe {
+  version = "1.2"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://c9x.me/compile/release/qbe-1.2.tar.xz"
+    hash = "a6d50eb952525a234bf76ba151861f73b7a382ac952d985f2b9af1df5368225d"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # qbe's Makefile has no `all` target — `make` builds `obj/qbe` as
+    # the first/default target. Set make_target = "" so std.make
+    # invokes `make` without an explicit target.
+    make_target = ""
+    make_args = ["PREFIX=$OUTPUT", "prefix=$OUTPUT"]
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Compiler Backend"
+    homepage = "https://c9x.me/compile/"
+    license = "MIT"
+    origin = "brew-import"
+    # TODO[brew-import]: make-based formula: install layout may need review
+  }
+}

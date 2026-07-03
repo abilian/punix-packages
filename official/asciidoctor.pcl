@@ -1,0 +1,35 @@
+module asciidoctor {
+  version = "2.0.26"
+  recipe = "std.ruby_gem"
+  source = {
+    # Published .gem from rubygems.org — single deterministic
+    # artifact, no need to build from source-tarball + gemspec the
+    # way brew does. The .gem extension isn't a tarball format
+    # punix's extractor knows, so it falls back to a verbatim copy
+    # (see `sources.extract_archive`); std.ruby_gem then runs
+    # `gem install --local` against it.
+    type = "url"
+    url = "https://rubygems.org/downloads/asciidoctor-2.0.26.gem"
+    hash = "16e3accf1fc206bbd6335848649d7fd65f31d2daa60d85af13d47a8ee4b071c1"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    ruby_deps = [ruby.pname]
+    console_scripts = ["asciidoctor"]
+  }
+  # logger is a runtime dep: asciidoctor 2.0.26 `require 'logger'` at
+  # boot (Ruby 3.5+ removed logger from stdlib, now a default gem).
+  # std.ruby_gem probes each dep's store path for
+  # `lib/ruby/gems/<rb_ver>/` and threads matches into GEM_PATH,
+  # both at install and in the runtime wrapper.
+  deps = [ruby.pname, logger.pname]
+  meta = {
+    build_system = "ruby"
+    description = "Text processor and publishing toolchain for AsciiDoc"
+    homepage = "https://asciidoctor.org/"
+    license = "MIT"
+    origin = "brew-import"
+    # TODO[brew-import]: brew also ships `asciidoctor-pdf` (a separate
+    # gem); not bundled in this recipe — add a sibling .pcl when needed.
+  }
+}

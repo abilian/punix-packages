@@ -1,0 +1,40 @@
+module py3cairo {
+  version = "1.29.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/pygobject/pycairo/releases/download/v1.29.0/pycairo-1.29.0.tar.gz"
+    hash = "f3f7fde97325cae80224c09f12564ef58d0d0f655da0e3b040f5807bd5bd3142"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # pycairo uses meson + a Python interp. The brew formula iterates
+    # over `pythons.each` to install for multiple versions; we ship
+    # against the canonical python-3-14 only.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "${_PUNIX_SUBDIR:-}" ] && cd "$_PUNIX_SUBDIR"
+      _PYROOT=${DEP:python-3-14}
+      _PYVER=$($_PYROOT/bin/python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')
+      _SITE=$OUTPUT/lib/python$_PYVER/site-packages
+      export PATH=$_PYROOT/bin:${DEP:meson}/bin:${DEP:ninja}/bin:$PATH
+      export PKG_CONFIG_PATH=${DEP:cairo}/lib/pkgconfig:${DEP:python-3-14}/lib/pkgconfig:${PKG_CONFIG_PATH:-}
+      meson setup build \
+        --prefix=$OUTPUT \
+        -Dpython=$_PYROOT/bin/python3 \
+        -Dpython.platlibdir=$_SITE \
+        -Dpython.purelibdir=$_SITE
+      meson compile -C build
+      meson install -C build
+      """
+  }
+  deps = [python-3-14.pname, cairo.pname, meson.pname, ninja.pname, pkgconf.pname]
+  meta = {
+    build_system = "meson"
+    description = "Python 3 bindings for the Cairo graphics library"
+    homepage = "https://cairographics.org/pycairo/"
+    license = "LGPL-2.1-only"
+    origin = "brew-import"
+  }
+}

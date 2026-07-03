@@ -1,0 +1,22 @@
+module yazi {
+  version = "26.5.6"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/sxyazi/yazi/archive/refs/tags/v26.5.6.tar.gz"
+    hash = "a18445df86a20068f7b17609d12d6f635de488958579ae7a2b143a244ba7e63f"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    manifest_path = "yazi-fm"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Blazing fast terminal file manager written in Rust, based on async I/O"
+    homepage = "https://github.com/sxyazi/yazi"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "sxyazi/yazi" }
+  }
+}

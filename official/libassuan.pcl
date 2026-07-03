@@ -1,0 +1,19 @@
+module libassuan {
+  version = "3.0.2"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://gnupg.org/ftp/gcrypt/libassuan/libassuan-3.0.2.tar.bz2"
+    hash = "d2931cdad266e633510f9970e1a2f346055e351bb19f9b78912475b8074c36f6"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Assuan IPC Library"
+    homepage = "https://www.gnupg.org/related_software/libassuan/"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

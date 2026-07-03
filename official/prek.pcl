@@ -1,0 +1,23 @@
+module prek {
+  version = "0.4.5"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/j178/prek/archive/refs/tags/v0.4.5.tar.gz"
+    hash = "16126573633d4b1f1034a2a96ac7d628784e85ce3a82dc08bbd7301718259fd8"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    manifest_path = "crates/prek"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Fast Git hook manager written in Rust, drop-in alternative to pre-commit"
+    homepage = "https://github.com/j178/prek"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "j178/prek" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

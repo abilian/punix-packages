@@ -1,0 +1,23 @@
+module bdw-gc {
+  version = "8.2.12"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/bdwgc/bdwgc/releases/download/v8.2.12/gc-8.2.12.tar.gz"
+    hash = "42e5194ad06ab6ffb806c83eb99c03462b495d979cda782f3c72c08af833cd4e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DENABLE_TESTS=OFF", "-Dbuild_tests=ON", "-DBUILD_SHARED_LIBS=OFF"]
+  }
+  deps = [cmake.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Garbage collector for C and C++"
+    homepage = "https://www.hboehm.info/gc/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "bdwgc/bdwgc" }
+    # TODO[brew-import]: cmake feature flags from brew `args = %w[...]` not translated — copy `-DFOO=BAR` flags by hand into cmake_flags
+  }
+}

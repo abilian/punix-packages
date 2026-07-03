@@ -1,0 +1,37 @@
+module exiftool {
+  version = "13.55"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/exiftool/exiftool/archive/refs/tags/13.55.tar.gz"
+    hash = "5c9d422ad128fab728aacc5cc0aa77095d14cde74931389dd961d3d720e6b316"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Upstream supports `make install` via `perl Makefile.PL`. We bind
+    # the install layout to $OUTPUT and let exiftool's own Makefile place
+    # the script, modules, and man page. Rewrites of /usr/bin/perl in
+    # the wrapper are unnecessary on macOS (system perl is at the same
+    # path); brew's `inreplace` dance is brew-specific.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d exiftool-*/ Image-ExifTool-*/ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      perl Makefile.PL INSTALL_BASE=$OUTPUT
+      make
+      make install
+      # The exiftool script's `unshift @INC, $incDir` (where $incDir =
+      # script_dir . "/lib") expects modules under bin/lib/. INSTALL_BASE
+      # actually puts them under lib/perl5/. Symlink so @INC resolves.
+      ln -s ../lib/perl5 $OUTPUT/bin/lib
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "perl-makemaker"
+    description = "Reader/writer for EXIF metadata in image, audio and video files"
+    homepage = "https://exiftool.org/"
+    license = "Artistic-1.0-Perl OR GPL-1.0-or-later"
+    origin = "brew-import"
+  }
+}

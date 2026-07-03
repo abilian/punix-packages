@@ -1,0 +1,38 @@
+# .deferred 2026-06-04: xcresultparser 2.0.1 sources use Swift 6
+# Collection idioms (`count(where:)` on Array<Line>, `reduce(into:)`
+# with the new label-required signature). The host on this dev
+# machine is Xcode 15 / Swift 5.10, which resolves
+# swift-argument-parser 1.6.1 fine but then fails to compile the
+# project sources:
+#   CoberturaCoverageConverter.swift:134:53: error: cannot call value
+#     of non-function type 'Int'
+#   CoberturaCoverageConverter.swift:212:47: error: missing argument
+#     label 'into:' in call
+# Same root cause as xcodegen (host Swift < 6), but surfaced as
+# compile errors in project sources rather than the SwiftPM
+# tools-version-6.0 rejection xcodegen hits.
+# Unblock options: (a) host upgrades to Xcode 16+ (Swift 6) and the
+# recipe is re-enabled as-is; OR (b) downgrade `version` to a tag
+# that predates the Swift 6 idioms (pre-2.0.x). Deferring rather
+# than chasing (b); W23 scope is shipping std.swift itself + a
+# working caller (swiftformat), not version-pinning every Xcode
+# tool down to a Swift-5-compatible release.
+module xcresultparser {
+  version = "2.0.1"
+  recipe = "std.swift"
+  source = {
+    type = "url"
+    url = "https://github.com/a7ex/xcresultparser/archive/refs/tags/2.0.1.tar.gz"
+    hash = "cd479e6770abf4c390d01ebca7d4727db79d00244351b5adbb2aab2e4d247d01"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [swift-bootstrap.pname]
+  meta = {
+    build_system = "swift"
+    description = "Parse binary .xcresult bundles from Xcode builds and test runs"
+    homepage = "https://github.com/a7ex/xcresultparser"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

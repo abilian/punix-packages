@@ -1,0 +1,21 @@
+module lzo {
+  version = "2.10"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://www.oberhumer.com/opensource/lzo/download/lzo-2.10.tar.gz"
+    hash = "c0f892943208266f9b6543b3ae308fab6284c5c90e627931446fb49b4221a072"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "lzo-2.10"
+    configure_flags = ["--disable-dependency-tracking", "--enable-shared"]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Real-time data compression library"
+    homepage = "https://www.oberhumer.com/opensource/lzo/"
+    license = "GPL-2.0-or-later"
+  }
+}

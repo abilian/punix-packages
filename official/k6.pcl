@@ -1,0 +1,21 @@
+module k6 {
+  version = "2.0.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/grafana/k6/archive/refs/tags/v2.0.0.tar.gz"
+    hash = "144619fb25dcddc3fad8457497f0ffd8e3f9e19005303a752d4401ec2250036a"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Modern load testing tool, using Go and JavaScript"
+    homepage = "https://k6.io"
+    license = "AGPL-3.0-or-later"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "grafana/k6" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

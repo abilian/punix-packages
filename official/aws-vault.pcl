@@ -1,0 +1,23 @@
+module aws-vault {
+  version = "7.12.2"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/ByteNess/aws-vault/archive/refs/tags/v7.12.2.tar.gz"
+    hash = "754401ecaa247905190930d378c7698b8aab6d7457145bc98953eb9fdac6482d"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    ldflags = "-s -w -X main.Version=7.10.7-"
+    cgo_enabled = "1"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Securely store and access AWS credentials in development environments"
+    homepage = "https://github.com/ByteNess/aws-vault"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "ByteNess/aws-vault" }
+  }
+}

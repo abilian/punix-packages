@@ -1,0 +1,30 @@
+module perl {
+  version = "5.42.2"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://www.cpan.org/src/5.0/perl-5.42.2.tar.xz"
+    hash = "0a585eeb9e363c0f80482ddb3571625250c2c86aeb408853e8ea50805cfb14bb"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # perl uses `./Configure` (capital C), not autoconf. -des = silent,
+    # accept all defaults. -Dprefix sets install location. We skip
+    # brew's complex multi-prefix dance (perl5/, sitelib, vendorlib,
+    # etc.) — those exist so brew can share state across reinstalls;
+    # Punix's content-addressed store makes them irrelevant.
+    command = """
+      cd $SOURCE/perl-5.42.2
+      ./Configure -des -Dprefix=$OUTPUT -Duselargefiles -Dusethreads
+      make
+      make install
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "perl-Configure"
+    description = "Highly capable, feature-rich programming language"
+    homepage = "https://www.perl.org/"
+    license = "Artistic-1.0-Perl OR GPL-1.0-or-later"
+  }
+}

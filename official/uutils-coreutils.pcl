@@ -1,0 +1,24 @@
+module uutils-coreutils {
+  version = "0.9.0"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://github.com/uutils/coreutils/archive/refs/tags/0.9.0.tar.gz"
+    hash = "dafe0126ee4ed55c7cd60c6b559f43724a74751deed3c1b078f4f510311acab2"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    install_target = "install"
+    make_args = ["PREFIX=$OUTPUT", "prefix=$OUTPUT"]
+  }
+  deps = [rustc-bootstrap.pname, sphinx-doc.pname]
+  meta = {
+    build_system = "make"
+    description = "Cross-platform Rust rewrite of the GNU coreutils"
+    homepage = "https://uutils.github.io/coreutils/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "uutils/coreutils" }
+    # TODO[brew-import]: make-install: only PREFIX overridden (no BINDIR)
+  }
+}

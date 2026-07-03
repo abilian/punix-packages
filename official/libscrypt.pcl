@@ -1,0 +1,59 @@
+module libscrypt {
+  version = "1.22"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://github.com/technion/libscrypt/archive/refs/tags/v1.22.tar.gz"
+    hash = "a2d30ea16e6d288772791de68be56153965fe4fd4bcd787777618b8048708936"
+    hashType = "sha256"
+    # W23: declarative patches via `source.patches`. The realise layer
+    # (`punix.realise.sources._apply_patches`) downloads each entry,
+    # verifies the sha256, and runs `patch -p<strip>` after extraction.
+    # The patch URL+sha256 enter the canonical-derivation preimage
+    # alongside the source hash (`§20.8` cache-correctness), so a
+    # patch swap forces a rebuild — no stale-cache hazard.
+    patches = [
+      {
+        type = "url"
+        # Upstream aliasing-fix backport (matches brew's libscrypt
+        # patch). `?full_index=1` makes GitHub serve full SHAs so
+        # the rendered patch is byte-stable across commits.
+        path = "https://github.com/technion/libscrypt/commit/7b574b9c517a3d1f9bd0e265a5f287155293cb85.patch?full_index=1"
+        hashType = "sha256"
+        hash = "5f3b4eaef826191318b57d1c0fe2889d76d18bf17746af2ba5417ccf27ec039f"
+        strip = 1
+      }
+    ]
+  }
+  recipeArgs = {
+    # Tiny Makefile-based C library. Brew patches LDLIBS for macOS via
+    # the dedicated `install-osx` target and clears LDFLAGS/LDFLAGS_EXTRA
+    # to avoid Linux-only linker options leaking in. Three Make steps:
+    #   1. `make check` — build + run tests
+    #   2. `make install-osx` — the macOS install target
+    #   3. `make install-static` — also ship the static lib
+    # std.make natively expresses (1)+(2); (3) goes through post_install.
+    # The make_args list applies to both invocations; the empty LDFLAGS=
+    # / LDFLAGS_EXTRA= override stops std.make's auto-injected
+    # `-Wl,-rpath,…` from leaking into a Makefile that doesn't grok it.
+    make_target = "check"
+    install_target = "install-osx"
+    make_args = [
+      "PREFIX=$OUTPUT",
+      "CFLAGS_EXTRA=-fstack-protector",
+      "LDFLAGS=",
+      "LDFLAGS_EXTRA="
+    ]
+    post_install = """
+      make install-static PREFIX=$OUTPUT CFLAGS_EXTRA=-fstack-protector LDFLAGS= LDFLAGS_EXTRA=
+    """
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Library for scrypt password-based key derivation"
+    homepage = "https://github.com/technion/libscrypt"
+    license = "BSD-2-Clause"
+    origin = "brew-import"
+  }
+}

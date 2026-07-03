@@ -1,0 +1,35 @@
+module fdupes {
+  version = "2.4.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/adrianlopezroche/fdupes/releases/download/v2.4.0/fdupes-2.4.0.tar.gz"
+    hash = "527b27a39d031dcbe1d29a220b3423228c28366c2412887eb72c25473d7b1736"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      if [ ! -x ./configure ]; then
+        if [ -x ./autogen.sh ]; then ./autogen.sh;
+        elif [ -f configure.ac ] || [ -f configure.in ]; then autoreconf -if;
+        fi
+      fi
+      ./configure --prefix=$OUTPUT --without-ncurses
+      make
+      make install
+      """
+  }
+  deps = [pcre2.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Identify or delete duplicate files"
+    homepage = "https://github.com/adrianlopezroche/fdupes"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "adrianlopezroche/fdupes" }
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

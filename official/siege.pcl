@@ -1,0 +1,34 @@
+module siege {
+  version = "4.1.7"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://download.joedog.org/siege/siege-4.1.7.tar.gz"
+    hash = "ec140cedd159979383d60dbe87a0151c2c12ada78791095a8fa84ae635b93026"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      if [ ! -x ./configure ]; then
+        if [ -x ./autogen.sh ]; then ./autogen.sh;
+        elif [ -f configure.ac ] || [ -f configure.in ]; then autoreconf -if;
+        fi
+      fi
+      CFLAGS="${CFLAGS:-} -Wno-error=int-conversion -Wno-error=implicit-function-declaration" ./configure --prefix=$OUTPUT
+      make
+      make install
+      """
+  }
+  deps = [openssl.pname, zlib.pname]
+  meta = {
+    build_system = "autotools"
+    description = "HTTP regression testing and benchmarking utility"
+    homepage = "https://www.joedog.org/siege"
+    license = "GPL-3.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

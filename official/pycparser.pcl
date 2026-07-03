@@ -1,0 +1,21 @@
+module pycparser {
+  version = "3.0"
+  recipe = "std.python_venv"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/source/p/pip/pip-26.1.2-py3-none-any.whl"
+    hash = "382ff9f685ee3bc25864f820aa50505825f10f5458ffff07e30a6d96e5715cab"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    packages = ["pycparser==3.0"]
+  }
+  deps = [python-3-14.pname, pip.pname]
+  meta = {
+    build_system = "python"
+    description = "C parser in Python"
+    homepage = "https://github.com/eliben/pycparser"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+  }
+}

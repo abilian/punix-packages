@@ -1,0 +1,26 @@
+module texinfo {
+  version = "7.3"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/texinfo/texinfo-7.3.tar.xz"
+    hash = "51f74eb0f51cfa9873b85264dfdd5d46e8957ec95b88f0fb762f63d9e164c72e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "texinfo-7.3"
+    # `--disable-install-warnings` matches Homebrew's flag — suppresses
+    # the post-install nag about /usr/local/share/info/dir vs the keg.
+    configure_flags = ["--disable-install-warnings"]
+  }
+  # ncurses + perl are `uses_from_macos` in brew (system on Darwin), so on
+  # macOS the build picks them up from the host; on Linux brew also pulls
+  # in libunistring, which we'd need to add when we have a Linux profile.
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Official documentation format of the GNU project (makeinfo, info, install-info)"
+    homepage = "https://www.gnu.org/software/texinfo/"
+    license = "GPL-3.0-or-later"
+  }
+}

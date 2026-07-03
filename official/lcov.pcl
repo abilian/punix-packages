@@ -1,0 +1,32 @@
+module lcov {
+  version = "2.4"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/linux-test-project/lcov/releases/download/v2.4/lcov-2.4.tar.gz"
+    hash = "3457825c6b2fe4ef77c782b82a23875c84a3c955243823f05d8f2dec0d455820"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # lcov is Perl scripts + a thin Makefile installer. Brew vendors
+    # several CPAN modules (Capture::Tiny, Specio, File::ShareDir, …)
+    # into libexec/ so the scripts work against a clean perl. We rely
+    # on system perl for the runtime modules — works on macOS where
+    # /usr/bin/perl ships most of them; clean Linux would need them
+    # via cpanm. Same trade-off as cloc (see L35 in 09-lessons.md).
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d lcov-*/ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      make install PREFIX=$OUTPUT
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Code coverage report generator for gcov (requires Capture::Tiny + Specio at runtime)"
+    homepage = "https://github.com/linux-test-project/lcov"
+    license = "GPL-2.0-or-later"
+    origin = "brew-import"
+  }
+}

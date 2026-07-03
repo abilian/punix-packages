@@ -1,0 +1,29 @@
+module leptonica {
+  version = "1.87.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/DanBloomberg/leptonica/releases/download/1.87.0/leptonica-1.87.0.tar.gz"
+    hash = "c73363397f96eb1295602bf44d708a994ad42046c791bf03ea0505d829bdb6a7"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # OpenJPEG (JPEG2000) isn't in our corpus; configure auto-detects
+    # and silently disables that format. The other image formats are
+    # picked up via pkg-config.
+    configure_flags = ["--without-libopenjpeg"]
+    # Our webp installs static-only (libwebp.a) — the archive doesn't
+    # carry its libsharpyuv dependency through, so we have to list it
+    # explicitly. Without this, leptonica fails at the link step with
+    # `Undefined symbol: _SharpYuvInit`.
+    pre_configure = "export LIBS=\"-lsharpyuv ${LIBS:-}\""
+  }
+  deps = [pkgconf.pname, giflib.pname, jpeg-turbo.pname, libpng.pname, libtiff.pname, webp.pname, zlib.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Image processing and image-analysis library"
+    homepage = "http://www.leptonica.org/"
+    license = "BSD-2-Clause"
+    origin = "brew-import"
+  }
+}

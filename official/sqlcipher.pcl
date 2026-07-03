@@ -1,0 +1,45 @@
+module sqlcipher {
+  version = "4.16.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/sqlcipher/sqlcipher/archive/refs/tags/v4.16.0.tar.gz"
+    hash = "d687bf981199ac019c6c87b11f92a5900aec777855e7ba5b30e5e1192933ce8a"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # sqlcipher's configure DEMANDS the FTS/JSON/codec defines via CFLAGS
+    # — without them you don't get the encrypted-DB features that
+    # sqlcipher's whole point is. brew also passes `LDFLAGS=-lcrypto`,
+    # which is how sqlcipher links to openssl (sqlcipher's configure
+    # doesn't use pkg-config for the crypto lib). The dep-env supplies
+    # `-L`/`-I` for openssl; we set CFLAGS via env (build_dep_env will
+    # prepend its `-I<openssl>/include` and preserve ours), and append
+    # `-lcrypto` to LDFLAGS the same way.
+    env = {
+      CFLAGS = "-DSQLITE_HAS_CODEC -DSQLITE_ENABLE_JSON1 -DSQLITE_ENABLE_FTS3 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_EXTRA_INIT=sqlcipher_extra_init -DSQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutdown"
+      LDFLAGS = "-lcrypto"
+    }
+    # Pre-create install dirs — sqlcipher's `make install` uses BSD
+    # `install -d` flags that fail (Error 71) if the target tree doesn't
+    # already exist (same shape as sloccount).
+    pre_configure = """
+      mkdir -p $OUTPUT/bin $OUTPUT/lib $OUTPUT/include/sqlcipher $OUTPUT/share/man/man1
+    """
+    configure_flags = [
+      "--disable-tcl",
+      "--dll-basename=libsqlcipher",
+      "--enable-load-extension",
+      "--includedir=$OUTPUT/include/sqlcipher",
+      "--with-tempstore=yes"
+    ]
+  }
+  deps = [openssl.pname]
+  meta = {
+    build_system = "autotools"
+    description = "SQLite extension with full-database AES-256 encryption"
+    homepage = "https://www.zetetic.net/sqlcipher/"
+    license = "BSD-3-Clause"
+    origin = "hand-port"
+  }
+}

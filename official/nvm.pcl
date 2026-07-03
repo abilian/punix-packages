@@ -1,0 +1,44 @@
+module nvm {
+  version = "0.40.4"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/nvm-sh/nvm/archive/refs/tags/v0.40.4.tar.gz"
+    hash = "5949b50e4640f2be2263f963952673d7f1a8745a83f05365e99f032fe78307fd"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # nvm is a shell-script Node version manager. Brew lays out the bare
+    # nvm.sh + nvm-exec under libexec/, then ships a thin top-level
+    # nvm.sh that sources libexec/nvm.sh — we follow the same shape.
+    # Users source `$PREFIX/share/nvm/nvm.sh` from their shell rc.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d nvm-*/ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      install -d $OUTPUT/libexec $OUTPUT/share/nvm $OUTPUT/share/bash-completion/completions
+      install -m 644 nvm.sh nvm-exec $OUTPUT/libexec/
+      install -m 644 bash_completion $OUTPUT/share/bash-completion/completions/nvm
+      # The quoted heredoc 'EOF' suppresses all expansion. We then
+      # patch the $OUTPUT placeholder with sed using a non-`/` delimiter.
+      cat > $OUTPUT/share/nvm/nvm.sh <<'EOF'
+[ -z "$NVM_DIR" ] && export NVM_DIR="$HOME/.nvm"
+. @PUNIX_OUT@/libexec/nvm.sh
+[ -e "$NVM_DIR" ] || mkdir -p "$NVM_DIR"
+[ -e "$NVM_DIR/nvm.sh" ]   || ln -s @PUNIX_OUT@/libexec/nvm.sh   "$NVM_DIR/nvm.sh"
+[ -e "$NVM_DIR/nvm-exec" ] || ln -s @PUNIX_OUT@/libexec/nvm-exec "$NVM_DIR/nvm-exec"
+EOF
+      _PUNIX_OUT_FINAL="${FINAL_STORE_PATH:-$OUTPUT}"
+      sed -i.bak "s|@PUNIX_OUT@|$_PUNIX_OUT_FINAL|g" $OUTPUT/share/nvm/nvm.sh
+      rm -f $OUTPUT/share/nvm/nvm.sh.bak
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "shell"
+    description = "Manage multiple Node.js versions"
+    homepage = "https://github.com/nvm-sh/nvm"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

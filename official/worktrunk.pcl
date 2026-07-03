@@ -1,0 +1,20 @@
+module worktrunk {
+  version = "0.59.0"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/max-sixty/worktrunk/archive/refs/tags/v0.59.0.tar.gz"
+    hash = "38fb3321111fb67dcf7a4218c4aeede795bee8168f3f4e8f59a5234629e896da"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "CLI for Git worktree management, designed for parallel AI agent workflows"
+    homepage = "https://worktrunk.dev"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "max-sixty/worktrunk" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

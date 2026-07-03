@@ -1,0 +1,20 @@
+module nushell {
+  version = "0.113.1"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/nushell/nushell/archive/refs/tags/0.113.1.tar.gz"
+    hash = "d2b514b9ec7c1cc5930025528987d730cadcaa0f063227691c837516093328fd"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname, pkgconf.pname, openssl.pname, libgit2.pname, zlib.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Modern shell for the GitHub era"
+    homepage = "https://www.nushell.sh"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "nushell/nushell" }
+  }
+}

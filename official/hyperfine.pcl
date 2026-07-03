@@ -1,0 +1,19 @@
+module hyperfine {
+  version = "1.20.0"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/sharkdp/hyperfine/archive/refs/tags/v1.20.0.tar.gz"
+    hash = "f90c3b096af568438be7da52336784635a962c9822f10f98e5ad11ae8c7f5c64"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Command-line benchmarking tool"
+    homepage = "https://github.com/sharkdp/hyperfine"
+    origin = "brew-import"
+    # TODO[brew-import]: man pages not generated
+  }
+}

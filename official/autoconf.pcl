@@ -1,0 +1,20 @@
+module autoconf {
+  version = "2.73"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/autoconf/autoconf-2.73.tar.gz"
+    hash = "259ddfa3bddc799cfb81489cc0f17dfdf1bd6d1505dda53c0f45ff60d6a4f9a7"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "autoconf-2.73"
+  }
+  deps = [m4.pname]
+  meta = {
+    build_system = "autotools"
+    description = "GNU autoconf — produces shell scripts to configure source code packages"
+    homepage = "https://www.gnu.org/software/autoconf/"
+    license = "GPL-3.0-or-later"
+  }
+}

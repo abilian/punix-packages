@@ -1,0 +1,27 @@
+module iperf {
+  version = "2.2.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://downloads.sourceforge.net/project/iperf2/iperf-2.2.1.tar.gz"
+    hash = "754ab0a7e28033dbea81308ef424bc7df4d6e2fe31b60cc536b61b51fefbd8fb"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    pre_configure = """
+      if [ ! -x ./configure ]; then
+        if [ -x ./autogen.sh ]; then ./autogen.sh;
+        elif [ -f configure.ac ] || [ -f configure.in ]; then autoreconf -if;
+        fi
+      fi
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Tool to measure maximum TCP and UDP bandwidth"
+    homepage = "https://sourceforge.net/projects/iperf2/"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+  }
+}

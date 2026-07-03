@@ -1,0 +1,23 @@
+module fzf {
+  version = "0.73.1"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/junegunn/fzf/archive/refs/tags/v0.73.1.tar.gz"
+    hash = "ae4f49f8606a7d28498208fa1b93c5d3b890719eea97e02559e66160138b750c"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    ldflags = "-s -w -X main.version=0.73.1 -X main.revision="
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Command-line fuzzy finder written in Go"
+    homepage = "https://github.com/junegunn/fzf"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "junegunn/fzf" }
+    # TODO[brew-import]: man pages not generated
+  }
+}

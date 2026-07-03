@@ -1,0 +1,29 @@
+module icu4c {
+  version = "78.3"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/unicode-org/icu/releases/download/release-78.3/icu4c-78.3-sources.tgz"
+    hash = "3a2e7a47604ba702f345878308e6fefeca612ee895cf4a5f222e7955fabfe0c0"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # ICU's tarball extracts to `icu/` (not `icu4c-78.3/`) and its
+    # configure is wrapped by `./runConfigureICU <platform>` which
+    # picks platform-specific defaults. MacOSX is the canonical
+    # platform name for darwin builds (see icu/source/runConfigureICU).
+    command = """
+      cd $SOURCE/icu/source
+      ./runConfigureICU MacOSX --prefix=$OUTPUT --disable-samples --disable-tests
+      make
+      make install
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "ICU — International Components for Unicode (libicuuc, libicui18n, libicudata + uconv CLI)"
+    homepage = "https://icu.unicode.org/"
+    license = "ICU"
+  }
+}

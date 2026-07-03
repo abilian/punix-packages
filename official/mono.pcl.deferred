@@ -1,0 +1,36 @@
+module mono {
+  version = "6.14.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://dl.winehq.org/mono/sources/mono/mono-6.14.1.tar.xz"
+    hash = "3024c97c0bc8cbcd611c401d5f994528704108ceb31f31b28dea4783004d0820"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # mono's tarball ships no pre-generated ./configure — must run
+    # ./autogen.sh first (the brew formula does the same). autogen.sh
+    # IS the configure script: it autoreconf's then forwards args to
+    # the generated ./configure, so configure_command points at it.
+    configure_command = "./autogen.sh"
+    configure_flags = [
+      "--disable-nls",
+      "--disable-silent-rules"
+    ]
+  }
+  deps = [
+    autoconf.pname,
+    automake.pname,
+    libtool.pname,
+    pkgconf.pname,
+    python-3-14.pname,
+    ca-certificates.pname,
+    zlib.pname
+  ]
+  meta = {
+    build_system = "autotools"
+    description = "Cross platform, open source .NET development framework"
+    homepage = "https://www.mono-project.com/"
+    license = "MIT"
+  }
+}

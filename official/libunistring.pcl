@@ -1,0 +1,32 @@
+module libunistring {
+  version = "1.4.2"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/libunistring/libunistring-1.4.2.tar.gz"
+    hash = "e82664b170064e62331962126b259d452d53b227bb4a93ab20040d846fec01d8"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # macOS iconv is slightly broken since Sonoma; gnulib's
+    # iconv-feature probe fails inside the sandbox. Forcing
+    # `am_cv_func_iconv_works=yes` matches the brew workaround
+    # (https://savannah.gnu.org/bugs/?65686). We skip `make check`
+    # for the same reason.
+    src_dir = "libunistring-1.4.2"
+    env = {
+      am_cv_func_iconv_works = "yes"
+    }
+    configure_flags = [
+      "--disable-silent-rules",
+      "--disable-static"
+    ]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "GNU C library for manipulating Unicode strings (libunistring)"
+    homepage = "https://www.gnu.org/software/libunistring/"
+    license = "GPL-2.0-or-later OR LGPL-3.0-or-later"
+  }
+}

@@ -1,0 +1,22 @@
+module kubeconform {
+  version = "0.8.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/yannh/kubeconform/archive/refs/tags/v0.8.0.tar.gz"
+    hash = "c345de9c3207f2d24628c64fe3cb9bed55c4248b12c181efe81ee907d6c994f2"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/kubeconform"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "FAST Kubernetes manifests validator, with support for Custom Resources!"
+    homepage = "https://github.com/yannh/kubeconform"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "yannh/kubeconform" }
+  }
+}

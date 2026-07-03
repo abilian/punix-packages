@@ -1,0 +1,75 @@
+module tor {
+  version = "0.4.9.8"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://www.torproject.org/dist/tor-0.4.9.8.tar.gz"
+    hash = "ac1f394e2dd2ab0877d27d928fd0d9e86662fe3ca6afdffb9fd9b6f0f96d05de"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Two related macOS gotchas converge on tor's autoconf probes:
+    #
+    # (1) Bare `-rpath <path>` injected by `_dep_env.py`.
+    #     `TOR_SEARCH_LIBRARY` (acinclude.m4) does a LINK test followed by
+    #     a RUN test ("checking whether we need extra options to link
+    #     libevent..."). The bare `-rpath` token is the same form ruby's
+    #     configure rejects ("checking whether LDFLAGS is valid... no"):
+    #     tor's run-test binary either fails to link or fails to launch
+    #     when LDFLAGS contains a path whose dir does not yet exist
+    #     ($OUTPUT/lib at configure time), so the system libevent on
+    #     /opt/homebrew is found-but-not-runnable and configure aborts
+    #     with "Found linkable libevent in (system), but it does not
+    #     seem to run, even with -R". Same surgery as ruby.pcl: strip
+    #     the bare `-rpath PATH` pair, then re-bake per-dep rpaths in
+    #     proper `-Wl,-rpath,<lib>` form so the AC_RUN_IFELSE probe
+    #     resolves dyld lookups against the dep store paths.
+    #
+    # (2) `AC_CHECK_SIZEOF(socklen_t)` returning 0.
+    #     When the probe fails to link (because of #1), tor's
+    #     `src/lib/net/nettypes.h` falls through to `typedef int
+    #     socklen_t;` because `SIZEOF_SOCKLEN_T == 0`. That clashes with
+    #     Apple's `typedef __darwin_socklen_t socklen_t` in <sys/socket.h>
+    #     ("4 errors generated"). Fixing #1 makes the probe succeed and
+    #     the typedef is then guarded out — no separate workaround
+    #     needed.
+    #
+    # `--with-libevent-dir` / `--with-openssl-dir` / `--with-zlib-dir`
+    # are tor's standard knobs for forcing a specific install root
+    # (brew sets --with-openssl-dir for the same reason); we point each
+    # at the corresponding Punix store path so configure prefers the
+    # Punix-built dep over any system Homebrew copy. `--disable-asciidoc`
+    # skips the man pages (asciidoc is not in our corpus yet).
+    src_dir = "tor-0.4.9.8"
+    pre_configure = """
+      # (1a) Strip the bare `-rpath <path>` pair injected by _dep_env.py.
+      LDFLAGS=$(printf '%s' "${LDFLAGS:-}" | sed -E -e 's|-rpath[[:space:]]+[^[:space:]]+||g' -e 's|[[:space:]]+| |g' -e 's|^[[:space:]]+||' -e 's|[[:space:]]+$||')
+      # (1b) Re-bake per-dep rpaths in -Wl,-rpath form so AC_RUN_IFELSE
+      # link tests can dlopen the deps from their store paths.
+      _saved_ifs="${IFS:-}"
+      IFS=:
+      for _lib in ${_PUNIX_DEP_LIBS:-}; do
+        [ -n "$_lib" ] || continue
+        LDFLAGS="$LDFLAGS -Wl,-rpath,$_lib"
+      done
+      IFS="$_saved_ifs"
+      export LDFLAGS
+      """
+    configure_flags = [
+      "--disable-silent-rules",
+      "--disable-asciidoc",
+      "--sysconfdir=$OUTPUT/etc",
+      "--localstatedir=$OUTPUT/var",
+      "--with-libevent-dir=${DEP:libevent}",
+      "--with-openssl-dir=${DEP:openssl}",
+      "--with-zlib-dir=${DEP:zlib}"
+    ]
+  }
+  deps = [libevent.pname, libscrypt.pname, openssl.pname, pkgconf.pname, zlib.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Anonymizing overlay network for TCP"
+    homepage = "https://www.torproject.org/"
+    license = "BSD-3-Clause"
+  }
+}

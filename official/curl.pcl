@@ -1,0 +1,46 @@
+module curl {
+  version = "8.20.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://curl.se/download/curl-8.20.0.tar.xz"
+    hash = "63fe2dc148ba0ceae89922ef838f7e5c946272c2e78b7c59fab4b79d3ce2b896"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Build the common feature set against deps we ship. Features that
+    # need libs we don't have are disabled (--without-libpsl/brotli/
+    # zstd/librtmp/libidn2/nghttp{2,3}). HTTP/HTTPS/FTP/file/proxy/
+    # cookies cover the typical CLI use; `--disable-manual` skips
+    # building the in-binary man pages.
+    configure_flags = ["--with-openssl=${DEP:openssl}", "--with-zlib=${DEP:zlib}", "--with-ca-bundle=${DEP:ca-certificates}/share/ca-certificates/cacert.pem", "--without-libpsl", "--without-brotli", "--without-zstd", "--without-librtmp", "--without-libidn2", "--without-nghttp2", "--without-nghttp3", "--disable-ldap", "--disable-ldaps", "--disable-manual"]
+    # curl's `runtime libs availability` configure check runs a test
+    # binary that needs to dyld-load libssl/libcrypto/libz. On Sequoia
+    # the launcher strips DYLD_LIBRARY_PATH for new processes, so the
+    # check fails even though -Wl,-rpath,<dep>/lib is in LDFLAGS.
+    # Workaround: explicitly link against the static archives — no
+    # runtime resolution needed for the check or the final binary.
+    # curl's `runtime libs availability` check tries to RUN a test
+    # binary against the dep dylibs. On Sequoia, DYLD_LIBRARY_PATH is
+    # stripped for ad-hoc-signed processes, so the test always fails
+    # — even though -Wl,-rpath,<dep>/lib is in LDFLAGS and the
+    # installed binary works fine (rpath isn't stripped, just DYLD_*).
+    # Patch the check out of configure — the installed binary IS fine
+    # because its rpath holds the dep store paths permanently.
+    # curl's configure does an AC_TRY_RUN of `int main(){return 0;}`
+    # linked with `-lssl -lcrypto -lz` and fails when dyld can't
+    # resolve the dylibs at the conftest binary's runtime. The
+    # installed curl is fine (it has `-Wl,-rpath,<dep>/lib` baked in),
+    # so the check is asking the wrong question. Neutralise just that
+    # one `as_fn_error` — leaves all the other autoconf checks intact.
+    pre_configure = "sed -i.bak '/libs available at link-time are not available runtime/d' configure"
+  }
+  deps = [pkgconf.pname, openssl.pname, zlib.pname, ca-certificates.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Command-line tool and library for transferring data with URLs"
+    homepage = "https://curl.se/"
+    license = "curl"
+    origin = "brew-import"
+  }
+}

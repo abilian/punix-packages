@@ -1,0 +1,19 @@
+module bgpq4 {
+  version = "1.16"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/bgp/bgpq4/archive/refs/tags/1.16.tar.gz"
+    hash = "c228e44bb62141851e7213563b5800b9b7b56d183f71563d5f0fe1ecdf57709e"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "BGP filtering automation for Cisco, Juniper, BIRD and OpenBGPD routers"
+    homepage = "https://github.com/bgp/bgpq4"
+    license = "BSD-2-Clause"
+    origin = "brew-import"
+  }
+}

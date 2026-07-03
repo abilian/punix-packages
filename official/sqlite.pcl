@@ -1,0 +1,33 @@
+module sqlite {
+  version = "3.53.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://www.sqlite.org/2026/sqlite-autoconf-3530100.tar.gz"
+    hash = "83e6b2020a034e9a7ad4a72feea59e1ad52f162e09cbd26735a3ffb98359fc4f"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # The tarball's version encoding is XYYZZAA (here 3-53-01-00 = 3.53.1.0)
+    # so src_dir doesn't match the human version.
+    src_dir = "sqlite-autoconf-3530100"
+    # FTS5/session/R-tree — extra libsqlite3 features dependents
+    # commonly need. NOT --enable-readline: sqlite's autoconf check
+    # for readline runs a configure-test program that #includes
+    # <malloc.h> (a Linux-ism), which fails to compile on macOS even
+    # when readline IS available. The sqlite3 CLI then falls back to
+    # libedit / no line editing; libsqlite3 itself doesn't need readline.
+    configure_flags = [
+      "--enable-session",
+      "--enable-fts5",
+      "--enable-rtree"
+    ]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Self-contained embeddable SQL database (libsqlite3 + sqlite3 CLI)"
+    homepage = "https://www.sqlite.org/"
+    license = "blessing"
+  }
+}

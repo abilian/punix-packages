@@ -1,0 +1,22 @@
+module bash {
+  version = "5.3.9"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/bash/bash-5.3.tar.gz"
+    hash = "0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    configure_flags = ["--with-libintl-prefix=${DEP:gettext}", "--with-curses", "--with-installed-readline"]
+  }
+  deps = [ncurses.pname, readline.pname, gettext.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Bourne-Again SHell, a UNIX command interpreter"
+    homepage = "https://www.gnu.org/software/bash/"
+    license = "GPL-3.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

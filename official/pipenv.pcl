@@ -1,0 +1,22 @@
+module pipenv {
+  version = "2026.6.1"
+  recipe = "std.python_venv"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/a7/ec/7f4b692962c2ac364b95adda43b3de753f4f4b7984bc21e8ca70c1d591a8/pipenv-2026.6.1.tar.gz"
+    hash = "2b68298377fd141db42ddd55e38c188c846651aa6e17ac6b75ba9f1fb4c3bc9d"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    packages = ["pipenv==2026.6.1"]
+  }
+  deps = [pip.pname, certifi.pname, python-3-14.pname]
+  meta = {
+    build_system = "python_venv"
+    description = "Python dependency management tool"
+    homepage = "https://github.com/pypa/pipenv"
+    license = "MIT"
+    origin = "brew-import"
+    # TODO[brew-import]: brew install block has `inreplace` before virtualenv_install_with_resources; pip-based recipe skips it — patch the wheel via `pre_build` if needed
+  }
+}

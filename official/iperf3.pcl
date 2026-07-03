@@ -1,0 +1,22 @@
+module iperf3 {
+  version = "3.21"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://downloads.es.net/pub/iperf/iperf-3.21.tar.gz"
+    hash = "656e4405ebd620121de7ceca3eaf43a88f79ea1b857d041a6a0b1314801acdd8"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    configure_flags = ["--with-openssl=${DEP:openssl}"]
+  }
+  deps = [autoconf.pname, automake.pname, libtool.pname, openssl.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Update of iperf: measures TCP, UDP, and SCTP bandwidth"
+    homepage = "https://github.com/esnet/iperf"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

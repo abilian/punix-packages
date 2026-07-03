@@ -1,0 +1,26 @@
+module tmux {
+  version = "3.6b"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/tmux/tmux/releases/download/3.6b/tmux-3.6b.tar.gz"
+    # NB: this hash is the CURRENT tarball at that URL. Upstream re-uploaded
+    # the tag (brew's hash is the original release; it'll go stale soon too).
+    hash = "390759d25fdba016887ec982b808927e637070fd7d03a8021f8ef3102b9ae3c7"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "tmux-3.6b"
+    configure_flags = [
+      "--sysconfdir=$OUTPUT/etc",
+      "--enable-utf8proc"
+    ]
+  }
+  deps = [pkgconf.pname, libevent.pname, ncurses.pname, utf8proc.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Terminal multiplexer"
+    homepage = "https://tmux.github.io/"
+    license = "ISC"
+  }
+}

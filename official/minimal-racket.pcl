@@ -1,0 +1,37 @@
+module minimal-racket {
+  version = "9.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://mirror.racket-lang.org/installers/9.1/racket-minimal-9.1-src.tgz"
+    hash = "d68e7f392cc842cf29daee2a8a9297a52881ba280c6a4c6108c02ae8c77357d5"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # The tarball extracts to racket-minimal-9.1/ but configure lives
+    # one level deeper in src/. std.autotools' src_dir fallback enters
+    # the auto-detected top dir then descends into "src".
+    src_dir = "src"
+    # racket's configure on macOS REQUIRES `--enable-macprefix` (otherwise
+    # it builds for the wrong prefix layout and the install step exits
+    # silently). Brew's formula sets it conditionally; we hardcode for
+    # this macOS dogfood. CPPFLAGS/LDFLAGS/PKG_CONFIG_PATH for openssl
+    # come from the dep-env (auto-set per declared dep) — no brew bridge
+    # needed.
+    configure_flags = [
+      "--disable-debug",
+      "--disable-dependency-tracking",
+      "--enable-origtree=no",
+      "--enable-macprefix",
+      "--enable-useprefix"
+    ]
+  }
+  deps = [openssl.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Modern programming language in the Lisp/Scheme family (minimal)"
+    homepage = "https://racket-lang.org/"
+    license = "Apache-2.0 OR MIT"
+    origin = "hand-port"
+  }
+}

@@ -1,0 +1,20 @@
+module overmind {
+  version = "2.5.1"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/DarthSim/overmind/archive/refs/tags/v2.5.1.tar.gz"
+    hash = "d616b89465d488878ed2e1f79e66f8af5b5c2f1d3cf75c2b08e04fb04752d187"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [go-bootstrap.pname, tmux.pname]
+  meta = {
+    build_system = "go"
+    description = "Process manager for Procfile-based applications and tmux"
+    homepage = "https://github.com/DarthSim/overmind"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "DarthSim/overmind" }
+  }
+}

@@ -1,0 +1,23 @@
+module ncdu {
+  # ncdu 2.x is a full Zig rewrite that needs the Zig toolchain to
+  # build. Punix doesn't yet ship Zig (its own bootstrap is a separate
+  # project). The 1.x branch is the C-only line; 1.20 is the latest.
+  # Brew's `ncdu` is 2.x with Zig — we ship the C line instead.
+  version = "1.20"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://dev.yorhel.nl/download/ncdu-1.20.tar.gz"
+    hash = "5fe2bb841abe72374bb242dbb93293c4ae053078432d896a7481b2ff10be9572"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [ncurses.pname]
+  meta = {
+    build_system = "autotools"
+    description = "NCurses Disk Usage analyser (C edition; 1.x branch)"
+    homepage = "https://dev.yorhel.nl/ncdu"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

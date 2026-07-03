@@ -1,0 +1,28 @@
+module luajit {
+  version = "2.1.0-2026-03-15"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://github.com/LuaJIT/LuaJIT/archive/18b087cd2cd4ddc4a79782bf155383a689d5093d.tar.gz"
+    hash = "88a592afa9907d6b0c6e1e7ac9b39982622e3ca086f0646d4ea89b0e4e81f093"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # LuaJIT's Makefile takes PREFIX as a single var that propagates
+    # into both build and install. The brew formula `inreplace`s
+    # `-march=i686` out for portability; we don't need to (we're on
+    # arm64 anyway, the i686 flag doesn't fire). MACOSX_DEPLOYMENT_TARGET
+    # gets picked up from the host (or 11.0+ by default on Apple Silicon).
+    env = {
+      MACOSX_DEPLOYMENT_TARGET = "11.0"
+    }
+    make_args = ["PREFIX=$OUTPUT"]
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Just-In-Time Compiler for the Lua programming language"
+    homepage = "https://luajit.org/"
+    license = "MIT"
+  }
+}

@@ -1,0 +1,40 @@
+module zstd {
+  version = "1.5.7"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://github.com/facebook/zstd/archive/refs/tags/v1.5.7.tar.gz"
+    hash = "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Both casings: zstd's Makefile honors `prefix=` (lowercase) for
+    # install paths; we pass both so the install lands under $OUTPUT
+    # regardless of which convention the Makefile picks.
+    make_args = ["PREFIX=$OUTPUT", "prefix=$OUTPUT"]
+    # `make all` (the std.make default) recurses into contrib/, which
+    # builds a Docker-image-based pzstd benchmark and fails when the
+    # docker daemon isn't running. Restrict to lib + the CLI — the
+    # parts we actually want — and skip contrib/.
+    make_target = "lib zstd"
+    # `-j1` only at install: zstd's Makefile install-shared races
+    # with install-static on `install -d $(PREFIX)/lib` (BSD
+    # `install -d` errors when the dir already exists rather than
+    # mkdir-p semantics). Surfaces under parallel make + BSD
+    # coreutils — first time we hit it was the full-rebuild after
+    # the transitive-dep wiring change forced every std.make
+    # recipe to rebuild from scratch.
+    install_flags = ["-j1"]
+  }
+  # Brew also lists lz4 + xz as deps, used by the optional lzma/lz4
+  # compression-format support in zstd's CLI. The plain Makefile build
+  # auto-detects them from the env — `_dep_env.py` sets CPPFLAGS/LDFLAGS
+  # so the auto-detect succeeds.
+  deps = [lz4.pname, xz.pname]
+  meta = {
+    build_system = "make"
+    description = "Zstandard — fast real-time compression algorithm (libzstd + zstd CLI)"
+    homepage = "https://facebook.github.io/zstd/"
+    license = "BSD-3-Clause"
+  }
+}

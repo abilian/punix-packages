@@ -1,0 +1,35 @@
+module kind {
+  version = "0.31.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/kubernetes-sigs/kind/archive/refs/tags/v0.31.0.tar.gz"
+    hash = "f4aaa1f572f9965eea3f7513d166f545f41b61ab5efeed953048bdcb13c51032"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Docker is a *runtime* requirement (kind needs a docker daemon to
+    # boot the cluster nodes) — not a build requirement, so it doesn't
+    # need to be on PATH here. CGO disabled = pure-Go static binary.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d kind-*/ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      export PATH=${DEP:go-bootstrap}/bin:$PATH
+      export GOCACHE=$PWD/.gocache
+      export GOPATH=$PWD/.gopath
+      export CGO_ENABLED=0
+      export GOWORK=off
+      mkdir -p $OUTPUT/bin
+      go build -mod=mod -ldflags='-s -w' -o $OUTPUT/bin/kind .
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Run local Kubernetes cluster in Docker"
+    homepage = "https://kind.sigs.k8s.io/"
+    license = "Apache-2.0"
+    origin = "brew-import"
+  }
+}

@@ -1,0 +1,21 @@
+module jpegoptim {
+  version = "1.5.6"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/tjko/jpegoptim/archive/refs/tags/v1.5.6.tar.gz"
+    hash = "661a808dfffa933d78c6beb47a2937d572b9f03e94cbaaab3d4c0d72f410e9be"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [jpeg-turbo.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Utility to optimize JPEG files"
+    homepage = "https://github.com/tjko/jpegoptim"
+    license = "GPL-3.0-or-later"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "tjko/jpegoptim" }
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

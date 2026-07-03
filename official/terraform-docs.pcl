@@ -1,0 +1,32 @@
+module terraform-docs {
+  version = "0.24.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/terraform-docs/terraform-docs/archive/refs/tags/v0.24.0.tar.gz"
+    hash = "e3c971a1f2a02732d964e19e65c901b4e02cca62c4b748c05d22e9690d055540"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # The project's Makefile builds into `bin/<os>-<cpu>/terraform-docs`.
+    # Hardcode darwin/arm64 — Punix isn't cross-compiling today.
+    command = """
+      cd $SOURCE/terraform-docs-0.24.0
+      export PATH=${DEP:go-bootstrap}/bin:$PATH
+      export GOCACHE=$PWD/.gocache
+      export GOPATH=$PWD/.gopath
+      export CGO_ENABLED=0
+      export GOWORK=off
+      make build
+      mkdir -p $OUTPUT/bin
+      cp bin/darwin-arm64/terraform-docs $OUTPUT/bin/terraform-docs
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Tool to generate documentation from Terraform modules"
+    homepage = "https://terraform-docs.io/"
+    license = "MIT"
+  }
+}

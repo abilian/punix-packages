@@ -1,0 +1,32 @@
+module llvm {
+  version = "22.1.5"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.5/llvm-project-22.1.5.src.tar.xz"
+    hash = "7972b87b705a003ce70ab55f9f0fb495d156887cba0eb296d284731139118e2c"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # CMakeLists lives in `llvm/`, not the repo root (same layout as clang-format).
+    # Brew builds clang+lld+lldb+mlir+polly+compiler-rt+libcxx+libcxxabi+libunwind
+    # +openmp+flang+bolt which takes 1-2 hours; we restrict to clang+lld which
+    # satisfies ~99% of downstream consumers and stays under ~30 min on M-series.
+    # -DCMAKE_OSX_SYSROOT=$(xcrun --show-sdk-path) ensures system headers resolve
+    # on macOS without requiring a separate sysroot.
+    command = """
+      cd $SOURCE/llvm-project-22.1.5.src
+      SDK=$(xcrun --show-sdk-path 2>/dev/null || true)
+      cmake -S llvm -B build -DCMAKE_INSTALL_PREFIX=$OUTPUT -DCMAKE_BUILD_TYPE=Release "-DLLVM_ENABLE_PROJECTS=clang;lld" -DLLVM_TARGETS_TO_BUILD=Native -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_TESTS=OFF -DLLVM_INCLUDE_EXAMPLES=OFF -DLLVM_INCLUDE_DOCS=OFF -DLLVM_ENABLE_RTTI=ON -DLLVM_OPTIMIZED_TABLEGEN=ON ${SDK:+-DCMAKE_OSX_SYSROOT=$SDK}
+      cmake --build build
+      cmake --install build
+      """
+  }
+  deps = [cmake.pname, ninja.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Next-gen compiler infrastructure (clang + lld)"
+    homepage = "https://llvm.org/"
+    license = "Apache-2.0 WITH LLVM-exception"
+  }
+}

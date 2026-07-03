@@ -1,0 +1,21 @@
+module sphinx-doc {
+  version = "9.1.0"
+  recipe = "std.python_venv"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/cd/bd/f08eb0f4eed5c83f1ba2a3bd18f7745a2b1525fad70660a1c00224ec468a/sphinx-9.1.0.tar.gz"
+    hash = "7741722357dd75f8190766926071fed3bdc211c74dd2d7d4df5404da95930ddb"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    packages = ["Sphinx==9.1.0"]
+  }
+  deps = [pip.pname, certifi.pname, python-3-14.pname]
+  meta = {
+    build_system = "python_venv"
+    description = "Tool to create intelligent and beautiful documentation"
+    homepage = "https://www.sphinx-doc.org/"
+    license = "BSD-2-Clause"
+    origin = "brew-import"
+  }
+}

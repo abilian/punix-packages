@@ -1,0 +1,22 @@
+module scdoc {
+  version = "1.11.4"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://git.sr.ht/~sircmpwn/scdoc/archive/1.11.4.tar.gz"
+    hash = "e1a9c2000f855123a1a50c8f897073e0ee95fc41787431efe3864c2f1c2e7092"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # scdoc is a tiny Makefile-only project (no configure step). Honors
+    # PREFIX at install time.
+    make_args = ["PREFIX=$OUTPUT"]
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Tool for generating roff manual pages from a simple Markdown-ish syntax"
+    homepage = "https://git.sr.ht/~sircmpwn/scdoc"
+    license = "MIT"
+  }
+}

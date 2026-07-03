@@ -1,0 +1,21 @@
+module libunibreak {
+  version = "7.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/adah1972/libunibreak/releases/download/libunibreak_7_0/libunibreak-7.0.tar.gz"
+    hash = "8c9a6e121736cd0d5c890ae3ae96f3f4010a19aa040f1dbded833a62a87717d3"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Implementation of the Unicode line- and word-breaking algorithms"
+    homepage = "https://github.com/adah1972/libunibreak"
+    license = "Zlib"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "adah1972/libunibreak" }
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

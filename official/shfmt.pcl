@@ -1,0 +1,24 @@
+module shfmt {
+  version = "3.13.1"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/mvdan/sh/archive/refs/tags/v3.13.1.tar.gz"
+    hash = "b31aad2d4c26b0c6e8ebe894d59022520bbebce33e082d7d29e4325eee35d308"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/shfmt"
+    ldflags = "-s -w -extldflags=-static"
+  }
+  deps = [go-bootstrap.pname, scdoc.pname]
+  meta = {
+    build_system = "go"
+    description = "Autoformat shell script source code"
+    homepage = "https://github.com/mvdan/sh"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "mvdan/sh" }
+    # TODO[brew-import]: man pages not generated
+  }
+}

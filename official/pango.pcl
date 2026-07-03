@@ -1,0 +1,61 @@
+module pango {
+  version = "1.57.1"
+  recipe = "std.meson"
+  source = {
+    type = "url"
+    url = "https://download.gnome.org/sources/pango/1.57/pango-1.57.1.tar.xz"
+    hash = "e65d6d117080dc3aeeb7d8b4b3b518f7383aa2e6cfce23117c623cd624764c2f"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "pango-1.57.1"
+    # Build WITHOUT introspection. gobject-introspection requires Python's
+    # `distutils` (removed in 3.12), and glib here is also built without
+    # introspection (see glib.pcl). Disabling matches the glib choice and
+    # produces a fully functional libpango; introspection can be revisited
+    # once gobject-introspection is packaged separately.
+    meson_flags = [
+      "-Ddefault_library=both",
+      "--wrap-mode=nofallback",
+      "-Dintrospection=disabled",
+      "-Dfontconfig=enabled",
+      "-Dcairo=enabled",
+      "-Dfreetype=enabled",
+      "-Dlibthai=enabled"
+    ]
+    # Earlier attempt (2026-06-01) hit `meson setup` failing to find
+    # fontconfig despite PKG_CONFIG_PATH being correct. Meson's
+    # dependency probe respects the `PKG_CONFIG` env var to pick a
+    # pkg-config binary; without it, meson may pick the FIRST
+    # pkg-config on PATH — which on a dev host with Homebrew can be
+    # the system pkg-config (not knowing our store layout) instead
+    # of the store's pkgconf. Force the store's binary explicitly.
+    env = {
+      PKG_CONFIG = "${DEP:pkgconf}/bin/pkgconf"
+    }
+  }
+  deps = [
+    meson.pname,
+    ninja.pname,
+    pkgconf.pname,
+    glib.pname,
+    harfbuzz.pname,
+    cairo.pname,
+    fribidi.pname,
+    libthai.pname,
+    libdatrie.pname,
+    fontconfig.pname,
+    freetype.pname,
+    expat.pname,
+    pcre2.pname,
+    libffi.pname,
+    gettext.pname,
+    zlib.pname
+  ]
+  meta = {
+    build_system = "meson"
+    description = "Framework for layout and rendering of i18n text (libpango + pango-view)"
+    homepage = "https://www.gtk.org/docs/architecture/pango"
+    license = "LGPL-2.0-or-later"
+  }
+}

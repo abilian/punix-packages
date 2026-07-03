@@ -1,0 +1,38 @@
+module cloc {
+  version = "2.08"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/AlDanial/cloc/archive/refs/tags/v2.08.tar.gz"
+    hash = "8099b6275c124f662690f2db3581cd2ad4e9ad4e08332288719838ded00d1da5"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Brew vendors 7 CPAN modules (Regexp::Common, Algorithm::Diff,
+    # Parallel::ForkManager, Sub::Quote, Moo, Module::Runtime, Try::Tiny)
+    # because the shebang is `#!/usr/bin/env perl` and a stray system perl
+    # may not have them. Punix doesn't yet have a multi-source story —
+    # we install the script bare and rely on the user's perl having the
+    # needed CPAN modules. macOS system perl ships most of these.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d cloc-*/ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      # `make install` runs `make test-perl` which dies if vendored CPAN
+      # modules aren't present. Just install the script directly — cloc
+      # is a single Perl file and a man page.
+      install -d $OUTPUT/bin $OUTPUT/share/man/man1
+      install -m 755 cloc $OUTPUT/bin/cloc
+      install -m 644 Unix/cloc.1.pod $OUTPUT/share/man/man1/cloc.1 2>/dev/null || \
+        install -m 644 cloc.1.pod $OUTPUT/share/man/man1/cloc.1 2>/dev/null || true
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "perl-shell"
+    description = "Count lines of code (requires Regexp::Common, Algorithm::Diff at runtime)"
+    homepage = "https://github.com/AlDanial/cloc"
+    license = "GPL-2.0-or-later"
+    origin = "brew-import"
+  }
+}

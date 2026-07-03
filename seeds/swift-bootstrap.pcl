@@ -1,0 +1,86 @@
+# Originally created 2026-06-04 to unblock the Xcode-tool cluster
+# (xcodegen, swiftformat, swiftgen, periphery, xcbeautify,
+# xclogparser, xcodes, xcresultparser, xctesthtmlreport) per
+# notes/dogfooding/unconvertible-packages-w23.md §C3.
+#
+# UNLIKE go-bootstrap and rustc-bootstrap, this isn't a downloaded
+# standalone toolchain — macOS Swift requires Xcode's SDK and
+# frameworks even when shipped via Swift.org's installer, so a
+# hermetic store-resident toolchain isn't realistic on macOS
+# without dragging in all of Xcode. The honest model: ship thin
+# wrappers at `$OUTPUT/bin/{swift,swiftc}` that exec the host's
+# `xcrun`-resolved swift binaries. Trusts the host has Xcode
+# Command Line Tools installed (`xcode-select --install`).
+#
+# Bootstrap-mode contract (ADR-001):
+#   fast      OK — host swift is expected
+#   seeded    OK — host swift is expected
+#   source    NOT OK — violates the "no host tools" rule. A future
+#             swift-source bootstrap would build Swift from scratch
+#             multi-stage (gcc → llvm → swift), a multi-quarter
+#             effort; out of scope.
+#   bootstrappable  NOT OK — same as `source`.
+#
+# The version field is `host-5.10` (Xcode 15-era). Bump when we
+# notice the host has moved (e.g. Xcode 16 ships Swift 6); this
+# invalidates the canonical-derivation hash and forces every Swift
+# recipe to rebuild, which is exactly what we want when the
+# compiler changes.
+
+module swift-bootstrap {
+  version = "host-5.10"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    # No real download — we synthesise the bootstrap from host
+    # state. Use a tiny, stable tarball as a dummy source so the
+    # punix fetcher has something to verify; the recipe's command
+    # ignores $SOURCE entirely.
+    url = "https://files.pythonhosted.org/packages/source/p/pip/pip-25.0.1.tar.gz"
+    hash = "88f96547ea48b940a3a385494e181e29fb8637898f88d88737c5049780f196ea"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Wrappers: emit via quoted heredoc (no expansion inside) with
+    # placeholder tokens, then `sed` in the real paths. Avoids the
+    # echo / unquoted-heredoc escaping rabbit hole — those treat
+    # `\$@` and `\"` differently across bash builtins vs /bin/echo
+    # vs POSIX, and a wrapper that's broken by ONE char is silent
+    # until something downstream tries to run it.
+    command = """
+      _SWIFT=$(xcrun --find swift 2>/dev/null || true)
+      _SWIFTC=$(xcrun --find swiftc 2>/dev/null || true)
+      if [ -z "$_SWIFT" ] || [ -z "$_SWIFTC" ]; then
+        echo "swift-bootstrap: no swift/swiftc on host — install Xcode CLT (\`xcode-select --install\`)" >&2
+        exit 1
+      fi
+      _DEV_DIR=$(xcode-select -p 2>/dev/null || true)
+      mkdir -p $OUTPUT/bin
+      cat > $OUTPUT/bin/swift <<'WRAPPER_EOF'
+#!/bin/sh
+# swift-bootstrap shim. Captures the host-resolved path at bootstrap
+# build time. Xcode upgrades on the host are NOT picked up
+# automatically — bump the recipe's version field to invalidate the
+# store entry when the host's swift moves.
+export DEVELOPER_DIR=__DEV_DIR__
+exec __SWIFT_BIN__ "$@"
+WRAPPER_EOF
+      cat > $OUTPUT/bin/swiftc <<'WRAPPER_EOF'
+#!/bin/sh
+export DEVELOPER_DIR=__DEV_DIR__
+exec __SWIFTC_BIN__ "$@"
+WRAPPER_EOF
+      sed -i.bak "s|__DEV_DIR__|$_DEV_DIR|g; s|__SWIFT_BIN__|$_SWIFT|g; s|__SWIFTC_BIN__|$_SWIFTC|g" $OUTPUT/bin/swift $OUTPUT/bin/swiftc
+      rm -f $OUTPUT/bin/swift.bak $OUTPUT/bin/swiftc.bak
+      chmod 0755 $OUTPUT/bin/swift $OUTPUT/bin/swiftc
+      """
+  }
+  deps = []
+  meta = {
+    bootstrap = true
+    homepage = "https://swift.org/"
+    license = "Apache-2.0"
+    purpose = "Host-resolved Swift toolchain (fast/seeded modes only). Wraps Xcode CLT's swift+swiftc."
+    upstream = "Xcode Command Line Tools (xcode-select --install)"
+  }
+}

@@ -1,0 +1,19 @@
+module xcodes {
+  version = "1.6.2"
+  recipe = "std.swift"
+  source = {
+    type = "url"
+    url = "https://github.com/XcodesOrg/xcodes/archive/refs/tags/1.6.2.tar.gz"
+    hash = "0c38a39ecd527d15c3343da9b9bc57c9f0d5217f4c9d36fc3879c3ae423b1295"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [swift-bootstrap.pname]
+  meta = {
+    build_system = "swift"
+    description = "Best command-line tool to install and switch between multiple versions of Xcode"
+    homepage = "https://github.com/XcodesOrg/xcodes"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

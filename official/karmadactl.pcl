@@ -1,0 +1,22 @@
+module karmadactl {
+  version = "1.17.2"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/karmada-io/karmada/archive/refs/tags/v1.17.2.tar.gz"
+    hash = "33917b21ed768cb70e6cb3eab47c504db6e8b04d2ec564a1d4fc2776e779586b"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/karmadactl"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "CLI for Karmada control plane"
+    homepage = "https://karmada.io/"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

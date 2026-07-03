@@ -1,0 +1,21 @@
+module gh {
+  version = "2.92.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/cli/cli/archive/refs/tags/v2.92.0.tar.gz"
+    hash = "ad18928ce4e2695d7fc1adefa0f5e0496e570a430016cee4c22d7bf87e5d9c1d"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "cli-2.92.0"
+    package = "./cmd/gh"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "gh — GitHub's official command-line tool"
+    homepage = "https://cli.github.com"
+    license = "MIT"
+  }
+}

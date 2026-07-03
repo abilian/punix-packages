@@ -1,0 +1,22 @@
+module libnghttp3 {
+  version = "1.15.0"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/ngtcp2/nghttp3/releases/download/v1.15.0/nghttp3-1.15.0.tar.xz"
+    hash = "6da0cd06b428d32a54c58137838505d9dc0371a900bb8070a46b29e1ceaf2e0f"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DENABLE_TESTS=OFF", "-DENABLE_LIB_ONLY=1"]
+  }
+  deps = [cmake.pname]
+  meta = {
+    build_system = "cmake"
+    description = "HTTP/3 library written in C"
+    homepage = "https://nghttp2.org/nghttp3/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "ngtcp2/nghttp3" }
+  }
+}

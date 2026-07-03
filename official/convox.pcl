@@ -1,0 +1,23 @@
+module convox {
+  version = "3.24.6"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/convox/convox/archive/refs/tags/3.24.6.tar.gz"
+    hash = "d0e5d43b7aaed4206918e43f98ca0524079c47eff38beb666b3422011fcf0e4c"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/convox"
+    ldflags = "-s -w -X main.version=3.24.6"
+  }
+  deps = [go-bootstrap.pname, pkgconf.pname]
+  meta = {
+    build_system = "go"
+    description = "Command-line interface for the Convox PaaS"
+    homepage = "https://convox.com/"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "convox/convox" }
+  }
+}

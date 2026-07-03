@@ -1,0 +1,21 @@
+module restic {
+  version = "0.18.1"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/restic/restic/archive/refs/tags/v0.18.1.tar.gz"
+    hash = "4b8e2b6cb20e9707e14b9b9d92ddb6f2e913523754e1f123e2e6f3321e67f7ca"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "restic-0.18.1"
+    package = "./cmd/restic"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "restic — fast, secure, efficient backup program"
+    homepage = "https://restic.net"
+    license = "BSD-2-Clause"
+  }
+}

@@ -1,0 +1,23 @@
+module atuin {
+  version = "18.16.1"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    # github archive (predictable `atuin-<v>/` top-level dir); the
+    # `releases/download/.../source.tar.gz` URL that brew prefers
+    # extracts to a different layout that breaks `cd $SOURCE/atuin-<v>`.
+    url = "https://github.com/atuinsh/atuin/archive/refs/tags/v18.16.1.tar.gz"
+    hash = "752802d4e8eef4896e9bc779b82f85e3d433c5934df5169e9b0f2537acf7f6e9"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "atuin-18.16.1"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "atuin — replaces your existing shell history with a SQLite database, syncs across machines"
+    homepage = "https://atuin.sh"
+    license = "MIT"
+  }
+}

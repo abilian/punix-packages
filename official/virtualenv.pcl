@@ -1,0 +1,21 @@
+module virtualenv {
+  version = "21.3.3"
+  recipe = "std.python_venv"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/15/ba/1f6e8c957e4932be060dcdc482d339c12e0216351478add3645cdaa53c05/virtualenv-21.3.3.tar.gz"
+    hash = "f5bda277e553b1c2b3c1a8debfc30496e1288cc93ce6b7b71b3280047e317328"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    packages = ["virtualenv==21.3.3"]
+  }
+  deps = [pip.pname, python-3-14.pname]
+  meta = {
+    build_system = "python_venv"
+    description = "Tool for creating isolated virtual python environments"
+    homepage = "https://virtualenv.pypa.io/"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

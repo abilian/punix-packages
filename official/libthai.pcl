@@ -1,0 +1,24 @@
+module libthai {
+  version = "0.1.30"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://linux.thai.net/pub/thailinux/software/libthai/libthai-0.1.30.tar.xz"
+    hash = "ddba8b53dfe584c3253766030218a88825488a51a7deef041d096e715af64bdd"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "libthai-0.1.30"
+    configure_flags = [
+      "--disable-silent-rules",
+      "--disable-doxygen-doc"
+    ]
+  }
+  deps = [pkgconf.pname, libdatrie.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Thai language support library (word break, character class, …)"
+    homepage = "https://linux.thai.net/projects/libthai"
+    license = "LGPL-2.1-or-later"
+  }
+}

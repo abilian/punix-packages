@@ -1,0 +1,44 @@
+module asciidoc {
+  version = "10.2.1"
+  recipe = "std.python_wheel"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/1d/e7/315a82f2d256e9270977aa3c15e8fe281fd7c40b8e2a0b97e0cb61ca8fa0/asciidoc-10.2.1.tar.gz"
+    hash = "d9f13c285981b3c7eb660d02ca0a2779981e88d48105de81bb40445e60dddb83"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # asciidoc-py is a pure-Python package. Brew installs it via
+    # `virtualenv_install_with_resources` (which runs `pip install`),
+    # but our python is built `--without-ensurepip`, so we hand-stage
+    # the package tree via std.python_wheel. The recipe class:
+    #   - discovers python-3-14's site-packages dir at build time
+    #     (no hardcoded version path);
+    #   - copies the `asciidoc` package tree in;
+    #   - emits two console-script wrappers (`asciidoc`, `a2x`) that
+    #     exec python with the right import-and-call snippet.
+    #
+    # asciidoc-py declares two console_scripts in its setup.cfg
+    # (`asciidoc = asciidoc.asciidoc:cli`, `a2x = asciidoc.a2x:cli`),
+    # which we mirror here.
+    python_deps = [python-3-14.pname]
+    src_dir = "asciidoc-10.2.1"
+    packages = ["asciidoc"]
+    console_scripts = {
+      asciidoc = "asciidoc.asciidoc:cli"
+      a2x = "asciidoc.a2x:cli"
+    }
+  }
+  deps = [python-3-14.pname, docbook.pname]
+  meta = {
+    build_system = "python"
+    description = "Formatter/translator for text files to numerous formats"
+    homepage = "https://asciidoc-py.github.io/"
+    license = "GPL-2.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: optional `source-highlight` filter not wired
+    # (source-highlight not yet in the corpus). Brew's caveat about
+    # XML_CATALOG_FILES (a2x XML pipeline) is a deploy-time activation
+    # concern, not a build-time one.
+  }
+}

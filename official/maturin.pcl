@@ -1,0 +1,20 @@
+module maturin {
+  version = "1.14.0"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/PyO3/maturin/archive/refs/tags/v1.14.0.tar.gz"
+    hash = "2737d32e7684a64df4758d7d58d1b19041697733a8bf254d4c987c416796c069"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname, pkgconf.pname, python-3-14.pname, xz.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Build and publish Rust crates as Python packages"
+    homepage = "https://github.com/PyO3/maturin"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "PyO3/maturin" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

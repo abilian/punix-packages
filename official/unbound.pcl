@@ -1,0 +1,21 @@
+module unbound {
+  version = "1.25.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://nlnetlabs.nl/downloads/unbound/unbound-1.25.1.tar.gz"
+    hash = "0fe8b6277b0959cfd17562debac0aa5f71e0b02dc4ffa9c60271c583edab586f"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "unbound-1.25.1"
+    configure_flags = ["--sysconfdir=$OUTPUT/etc", "--enable-event-api", "--enable-tfo-client", "--enable-tfo-server", "--with-ssl=${DEP:openssl}", "--with-libevent=${DEP:libevent}", "--with-libnghttp2=${DEP:libnghttp2}", "--with-libexpat=${DEP:expat}"]
+  }
+  deps = [openssl.pname, libevent.pname, libnghttp2.pname, expat.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Validating, recursive, caching DNS resolver"
+    homepage = "https://www.unbound.net"
+    license = "BSD-3-Clause"
+  }
+}

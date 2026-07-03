@@ -1,0 +1,22 @@
+module qpdf {
+  version = "12.3.2"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/qpdf/qpdf/releases/download/v12.3.2/qpdf-12.3.2.tar.gz"
+    hash = "6cba2f9f2cd887d905faeb99e0e51a307b217920d1bbf3e9cfbb2e8178a2deda"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DENABLE_TESTS=OFF", "-DUSE_IMPLICIT_CRYPTO=0", "-DREQUIRE_CRYPTO_OPENSSL=1"]
+  }
+  deps = [cmake.pname, jpeg-turbo.pname, openssl.pname, zlib.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Tools for and transforming and inspecting PDF files"
+    homepage = "https://github.com/qpdf/qpdf"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "qpdf/qpdf" }
+  }
+}

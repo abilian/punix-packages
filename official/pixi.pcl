@@ -1,0 +1,23 @@
+module pixi {
+  version = "0.70.2"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/prefix-dev/pixi/archive/refs/tags/v0.70.2.tar.gz"
+    hash = "bf584bcf2ab2cd538df34203df2c3dbaf78bb07838139a5a8aeb3646f87dfd30"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    manifest_path = "crates/pixi"
+  }
+  deps = [rustc-bootstrap.pname, cmake.pname, pkgconf.pname, openssl.pname, xz.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Package management made easy"
+    homepage = "https://pixi.sh"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "prefix-dev/pixi" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

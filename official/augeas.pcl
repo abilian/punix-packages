@@ -1,0 +1,22 @@
+module augeas {
+  version = "1.14.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/hercules-team/augeas/releases/download/release-1.14.1/augeas-1.14.1.tar.gz"
+    hash = "368bfdd782e4b9c7163baadd621359c82b162734864b667051ff6bcb57b9edff"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  # augeas's brew formula doesn't list libxml2 (relies on macOS system
+  # libxml2); we have to declare it explicitly for the seeded build.
+  deps = [autoconf.pname, automake.pname, bison.pname, libtool.pname, pkgconf.pname, readline.pname, libxml2.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Configuration editing tool and API"
+    homepage = "https://augeas.net/"
+    license = "LGPL-2.1-or-later"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "hercules-team/augeas" }
+  }
+}

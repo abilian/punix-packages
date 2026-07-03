@@ -1,0 +1,45 @@
+module python-setuptools {
+  version = "82.0.1"
+  recipe = "std.python_wheel"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/4f/db/cfac1baf10650ab4d1c111714410d2fbb77ac5a616db26775db562c8fab2/setuptools-82.0.1.tar.gz"
+    hash = "7d872682c5d01cfde07da7bccc7b65469d3dca203318515ada1de5eda35efbf9"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # setuptools 82 is a pure-Python package with a PEP 517 backend.
+    # The brew recipe runs `pip install .`, but our Python recipes
+    # build with `--without-ensurepip`, so std.python_wheel hand-stages
+    # the package tree from the sdist instead.
+    #
+    # Multi-python: ship for python-3-12, -3-13, -3-14 in one store
+    # path (mirrors the brew "pure-python install works on any
+    # version" semantics). std.python_wheel loops over python_deps,
+    # discovering each interpreter's site-packages at build time.
+    #
+    # The `distutils-precedence.pth` shim lets setuptools' bundled
+    # `_distutils` take priority over the stdlib copy (matches
+    # upstream packaging).
+    #
+    # No console_scripts — setuptools doesn't install entry points;
+    # consumers invoke via `python -m setuptools` / `python -m build`.
+    python_deps = [python-3-12.pname, python-3-13.pname, python-3-14.pname]
+    src_dir = "setuptools-82.0.1"
+    packages = ["setuptools", "_distutils_hack"]
+    pth_files = [
+      { name = "distutils-precedence.pth" content = "import _distutils_hack; _distutils_hack.add_shim()" }
+    ]
+  }
+  deps = [python-3-12.pname, python-3-13.pname, python-3-14.pname]
+  meta = {
+    build_system = "python"
+    description = "Easily download, build, install, upgrade, and uninstall Python packages"
+    homepage = "https://setuptools.pypa.io/"
+    license = "MIT"
+    origin = "brew-import"
+    # TODO[brew-import]: no console_scripts entry points are installed
+    # (no pip available to generate wrappers). Consumers should invoke
+    # via `python -m setuptools` / `python -m build` instead.
+  }
+}

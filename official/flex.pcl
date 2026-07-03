@@ -1,0 +1,33 @@
+module flex {
+  version = "2.6.4"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/westes/flex/releases/download/v2.6.4/flex-2.6.4.tar.gz"
+    hash = "e87aae032bf07c26f85ac0ed3250998c37621d95f8bd748b31f15b33c45ee995"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "flex-2.6.4"
+    # Match brew's invocation: surface compiler warnings/errors and ensure
+    # a shared libfl gets installed (downstream `cc lex.yy.c -lfl` expects it).
+    configure_flags = [
+      "--disable-silent-rules",
+      "--enable-shared"
+    ]
+    # Brew adds a `bin/lex -> flex` compatibility symlink so legacy build
+    # systems looking for `lex(1)` find the GNU flex driver. Mirror that here.
+    post_install = "ln -sf flex $OUTPUT/bin/lex"
+  }
+  # m4 is invoked by flex's generated scanners at parse time
+  # (flex's skeleton expands m4 macros). bison/help2man are build-only
+  # for the upstream tarball (autogen.sh is only needed for the git head),
+  # and aren't required to (re)build 2.6.4 from the release tarball.
+  deps = [m4.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Fast Lexical Analyzer — generates scanners/tokenizers (lex replacement)"
+    homepage = "https://github.com/westes/flex"
+    license = "BSD-2-Clause"
+  }
+}

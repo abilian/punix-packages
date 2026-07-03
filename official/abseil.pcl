@@ -1,0 +1,23 @@
+module abseil {
+  version = "20260526.0"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/abseil/abseil-cpp/archive/refs/tags/20260526.0.tar.gz"
+    hash = "6e1aee535473414164bf83e4ebc40240dec71a4701f8a642d906e95bea1aea0c"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DENABLE_TESTS=OFF", "-DCMAKE_CXX_STANDARD=17", "-DBUILD_SHARED_LIBS=ON", "-DABSL_PROPAGATE_CXX_STD=ON", "-DABSL_ENABLE_INSTALL=ON"]
+  }
+  deps = [cmake.pname, googletest.pname]
+  meta = {
+    build_system = "cmake"
+    description = "C++ Common Libraries"
+    homepage = "https://abseil.io"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "abseil/abseil-cpp" }
+    # TODO[brew-import]: cmake feature flags from brew `args = %w[...]` not translated — copy `-DFOO=BAR` flags by hand into cmake_flags
+  }
+}

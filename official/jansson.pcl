@@ -1,0 +1,20 @@
+module jansson {
+  version = "2.15.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/akheron/jansson/releases/download/v2.15.0/jansson-2.15.0.tar.gz"
+    hash = "070a629590723228dc3b744ae90e965a569efb9c535b3309b52e80e75d8eb3be"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "jansson-2.15.0"
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "C library for encoding/decoding/manipulating JSON (libjansson)"
+    homepage = "https://github.com/akheron/jansson"
+    license = "MIT"
+  }
+}

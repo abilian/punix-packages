@@ -1,0 +1,28 @@
+module lua {
+  version = "5.5.0"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://www.lua.org/ftp/lua-5.5.0.tar.gz"
+    hash = "57ccc32bbbd005cab75bcc52444052535af691789dba2b9016d5c50640d68b3d"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Lua's classic Makefile expects a `PLAT` target (`macosx`, `linux`,
+    # `freebsd`, ...) — it isn't autoconf. `INSTALL_TOP` is the prefix.
+    # We skip brew's `inreplace src/luaconf.h` (which patches
+    # `/usr/local` → brew prefix) — Lua doesn't search those paths at
+    # runtime; the patch is brew's convenience for users who installed
+    # modules into Cellar.
+    make_target = "macosx"
+    make_flags = ["MYCFLAGS=-fPIC"]
+    install_flags = ["INSTALL_TOP=$OUTPUT", "INSTALL_MAN=$OUTPUT/share/man/man1"]
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Powerful, lightweight programming language"
+    homepage = "https://www.lua.org/"
+    license = "MIT"
+  }
+}

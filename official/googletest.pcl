@@ -1,0 +1,22 @@
+module googletest {
+  version = "1.17.0"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/google/googletest/archive/refs/tags/v1.17.0.tar.gz"
+    hash = "65fab701d9829d38cb77c14acdc431d2108bfdbf8979e40eb8ae567edf10b27c"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DENABLE_TESTS=OFF", "-DCMAKE_CXX_STANDARD=17", "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"]
+  }
+  deps = [cmake.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Google Testing and Mocking Framework"
+    homepage = "https://google.github.io/googletest/"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "google/googletest" }
+  }
+}

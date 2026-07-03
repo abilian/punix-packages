@@ -1,0 +1,19 @@
+module nixpacks {
+  version = "1.41.0"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/railwayapp/nixpacks/archive/refs/tags/v1.41.0.tar.gz"
+    hash = "38b1c8a739a7585eb4aff071bd0e8f067ef35eca6af32acc3a2dec0799a78a83"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "App source + Nix packages + Docker = Image"
+    homepage = "https://nixpacks.com/docs/getting-started"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

@@ -1,0 +1,21 @@
+module biome {
+  version = "2.4.15"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/biomejs/biome/archive/refs/tags/@biomejs/biome@2.4.15.tar.gz"
+    hash = "a6195ce3a4575ce316d2253517118f49edcd199a072880748e50170c6993e513"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    manifest_path = "crates/biome_cli"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Toolchain of the web"
+    homepage = "https://biomejs.dev/"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "biomejs/biome" }
+  }
+}

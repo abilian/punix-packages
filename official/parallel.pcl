@@ -1,0 +1,20 @@
+module parallel {
+  version = "20260422"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/parallel/parallel-20260422.tar.bz2"
+    hash = "664cf165d66ea217b2f49cd96a7865ecf90c9d0616599cc2aba8cad481d907bb"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Shell command parallelization utility"
+    homepage = "https://savannah.gnu.org/projects/parallel/"
+    license = "GPL-3.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

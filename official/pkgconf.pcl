@@ -1,0 +1,25 @@
+module pkgconf {
+  version = "2.5.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://distfiles.ariadne.space/pkgconf/pkgconf-2.5.1.tar.xz"
+    hash = "cd05c9589b9f86ecf044c10a2269822bc9eb001eced2582cfffd658b0a50c243"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "pkgconf-2.5.1"
+    # `bin/pkg-config` is a symlink to `bin/pkgconf` (compat alias for
+    # everything that still calls the old freedesktop name).
+    post_install = """
+      ln -sf pkgconf $OUTPUT/bin/pkg-config
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Package compiler/linker metadata toolkit (modern pkg-config drop-in)"
+    homepage = "https://github.com/pkgconf/pkgconf"
+    license = "ISC"
+  }
+}

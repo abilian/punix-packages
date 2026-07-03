@@ -1,0 +1,27 @@
+module swiftgen {
+  version = "6.6.3"
+  recipe = "std.swift"
+  source = {
+    type = "url"
+    url = "https://github.com/SwiftGen/SwiftGen/archive/refs/tags/6.6.3.tar.gz"
+    hash = "f529be194f0ffcc85a76a6770fe3578b49e7e56ba872ce1e3aaba75982b09d32"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [swift-bootstrap.pname]
+  meta = {
+    build_system = "swift"
+    description = "Swift code generator for assets, storyboards, Localizable.strings, etc."
+    homepage = "https://github.com/SwiftGen/SwiftGen"
+    license = "MIT"
+    origin = "brew-import"
+    # NOTE[brew-import]: brew installs via Ruby/Rake (`bundle exec rake
+    # cli:install`) which bundles a `templates/` resource dir into
+    # `libexec` and writes an exec script. The upstream Package.swift
+    # builds a working `swiftgen` binary directly via SwiftPM — that's
+    # what's used here. The `templates/` resources are bundled into the
+    # built binary's `.bundle` via Package.swift's
+    # `resources: [.copy("templates")]`, so the `swiftgen run <command>
+    # --templateName <name>` flow works without the Rake step.
+  }
+}

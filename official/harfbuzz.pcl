@@ -1,0 +1,48 @@
+module harfbuzz {
+  version = "14.2.0"
+  recipe = "std.meson"
+  source = {
+    type = "url"
+    url = "https://github.com/harfbuzz/harfbuzz/releases/download/14.2.0/harfbuzz-14.2.0.tar.xz"
+    hash = "94017020f96d025bb66ae91574e4cf334bcad23e8175a8a40565b3721bc2eaff"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "harfbuzz-14.2.0"
+    # Brew enables cairo/glib/gobject/graphite/introspection, but we don't
+    # have those deps in the corpus yet. Build a stripped libharfbuzz
+    # against freetype + icu + libpng with CoreText shaping on macOS —
+    # still ships the core OpenType shaping engine (libharfbuzz, hb-shape,
+    # hb-view). Disable tests (download fonts at test time) and docs.
+    meson_flags = [
+      "-Dcairo=disabled",
+      "-Dchafa=disabled",
+      "-Dcoretext=enabled",
+      "-Dfreetype=enabled",
+      "-Dglib=disabled",
+      "-Dgobject=disabled",
+      "-Dgraphite=disabled",
+      "-Dicu=enabled",
+      "-Dintrospection=disabled",
+      "-Ddocs=disabled",
+      "-Dtests=disabled",
+      "-Dutilities=enabled",
+      "-Dbenchmark=disabled"
+    ]
+  }
+  deps = [
+    meson.pname,
+    ninja.pname,
+    pkgconf.pname,
+    freetype.pname,
+    icu4c.pname,
+    libpng.pname,
+    zlib.pname
+  ]
+  meta = {
+    build_system = "meson"
+    description = "OpenType text shaping engine (libharfbuzz + hb-shape CLI)"
+    homepage = "https://github.com/harfbuzz/harfbuzz"
+    license = "MIT"
+  }
+}

@@ -1,0 +1,23 @@
+module kubectx {
+  version = "0.11.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/ahmetb/kubectx/archive/refs/tags/v0.11.0.tar.gz"
+    hash = "1c8eb6b30c0067f89e5b2f9480865b0e3229a221fadddb644ce192d663c63907"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/kubectx"
+    ldflags = "-s -w -X main.version=v0.11.0"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Tool that can switch between kubectl contexts easily and create aliases"
+    homepage = "https://github.com/ahmetb/kubectx"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "ahmetb/kubectx" }
+  }
+}

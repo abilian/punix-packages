@@ -1,0 +1,22 @@
+module himalaya {
+  version = "1.2.0"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/pimalaya/himalaya/archive/refs/tags/v1.2.0.tar.gz"
+    hash = "3d04afdf6f753219c2203feb8094a2ec82c77bab7f9acbe1811773e2a4562877"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname, pkgconf.pname, openssl.pname]
+  meta = {
+    build_system = "cargo"
+    description = "CLI email client written in Rust"
+    homepage = "https://github.com/pimalaya/himalaya"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "pimalaya/himalaya" }
+    # TODO[brew-import]: shell completions not generated
+    # TODO[brew-import]: man pages not generated
+  }
+}

@@ -1,0 +1,29 @@
+module act {
+  version = "0.2.89"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/nektos/act/archive/refs/tags/v0.2.89.tar.gz"
+    hash = "649cd5b91cad870871d2283fb3ad95c8fa1d5ced7a1db8d7b346d1a7dcd3ec71"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      make build
+      install -d $OUTPUT/bin
+      install -m 755 dist/local/act $OUTPUT/bin/
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "make"
+    description = "Run your GitHub Actions locally"
+    homepage = "https://github.com/nektos/act"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "nektos/act" }
+  }
+}

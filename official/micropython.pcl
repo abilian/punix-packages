@@ -1,0 +1,29 @@
+module micropython {
+  version = "1.27.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/micropython/micropython/releases/download/v1.27.0/micropython-1.27.0.tar.xz"
+    hash = "9874b20646c3bbe81d524f779a16875e5d088b7065e175ffd2aa2a02f50573c9"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      make -C mpy-cross
+      install -d $OUTPUT/bin
+      install -m 755 mpy-cross/build/mpy-cross $OUTPUT/bin/
+      """
+  }
+  deps = [pkgconf.pname]
+  meta = {
+    build_system = "make"
+    description = "Python implementation for microcontrollers and constrained systems"
+    homepage = "https://www.micropython.org/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "micropython/micropython" }
+  }
+}

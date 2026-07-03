@@ -1,0 +1,23 @@
+module helmfile {
+  version = "1.5.5"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/helmfile/helmfile/archive/refs/tags/v1.5.5.tar.gz"
+    hash = "dc400c139a506281387c0628c5fdcaf03f96c144427258555c57638412944d98"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    ldflags = "-s -w -X go.szostok.io/version.version=v1.5.2 -X go.szostok.io/version.buildDate= -X go.szostok.io/version.commit=\"brew\" -X go.szostok.io/version.commitDate= -X go.szostok.io/version.dirtyBuild=false"
+  }
+  deps = [go-bootstrap.pname, helm.pname]
+  meta = {
+    build_system = "go"
+    description = "Deploy Kubernetes Helm Charts"
+    homepage = "https://github.com/helmfile/helmfile"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "helmfile/helmfile" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

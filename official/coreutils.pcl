@@ -1,0 +1,38 @@
+module coreutils {
+  version = "9.11"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/coreutils/coreutils-9.11.tar.xz"
+    hash = "394024eda0a5955217ceda9cd1201e65dc8fa3aa29c2951135a49521d57c3cc3"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Two macOS-Sequoia workarounds, both rooted in the same problem: the
+    # postinstall RPATH/codesign sweep runs AFTER make+install, but
+    # coreutils' build invokes its own freshly-linked binaries during
+    # `make install` (for help2man-generated man pages, and `ginstall` for
+    # file installation). Those binaries link `@rpath/libintl.8.dylib`
+    # (from gettext) but their LC_RPATH only points to `$OUTPUT/lib`
+    # (empty at build time) — dyld can't resolve, the kernel SIGKILLs.
+    #
+    # (1) Bake gettext's store lib dir into LDFLAGS as a build-time rpath
+    #     so the freshly-linked binaries find libintl when invoked during
+    #     `make install`.
+    # (2) Override `run_help2man` to use coreutils' bundled `dummy-man`
+    #     (the fallback for cross-compile or no-perl), which just copies
+    #     the pre-shipped man pages and avoids re-running help2man at all.
+    env = {
+      LDFLAGS = "-Wl,-rpath,${DEP:gettext}/lib"
+    }
+    make_flags = ["'run_help2man=sh $(srcdir)/man/dummy-man'"]
+  }
+  deps = [autoconf.pname, automake.pname, bison.pname, gettext.pname, texinfo.pname, xz.pname, gmp.pname]
+  meta = {
+    build_system = "autotools"
+    description = "GNU File, Shell, and Text utilities"
+    homepage = "https://www.gnu.org/software/coreutils/"
+    license = "GPL-3.0-or-later"
+    origin = "brew-import"
+  }
+}

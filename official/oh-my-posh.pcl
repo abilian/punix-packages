@@ -1,0 +1,32 @@
+module oh-my-posh {
+  version = "29.14.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/JanDeDobbeleer/oh-my-posh/archive/refs/tags/v29.14.0.tar.gz"
+    hash = "67fcbeed224efe8682ec144b9ba0e6bef1d8ff65f77c6fbbc4340d9b9017359b"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # go.mod is in the `src/` subdir.
+    command = """
+      cd $SOURCE/oh-my-posh-29.14.0/src
+      export PATH=${DEP:go-bootstrap}/bin:$PATH
+      export GOCACHE=$PWD/.gocache
+      export GOPATH=$PWD/.gopath
+      export CGO_ENABLED=0
+      export GOWORK=off
+      mkdir -p $OUTPUT/bin
+      go build -mod=mod -ldflags='-s -w -X github.com/jandedobbeleer/oh-my-posh/src/build.Version=29.14.0' -o $OUTPUT/bin/oh-my-posh .
+      mkdir -p $OUTPUT/share/oh-my-posh
+      cp -r $SOURCE/oh-my-posh-29.14.0/themes $OUTPUT/share/oh-my-posh/
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Prompt theme engine for any shell"
+    homepage = "https://ohmyposh.dev"
+    license = "MIT"
+  }
+}

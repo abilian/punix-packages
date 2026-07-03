@@ -1,0 +1,31 @@
+module boost {
+  version = "1.90.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/boostorg/boost/releases/download/boost-1.90.0/boost-1.90.0-b2-nodocs.tar.xz"
+    hash = "9e6bee9ab529fb2b0733049692d57d10a72202af085e553539a05b4204211a6f"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Boost ships its own build engine (b2). The `-b2-nodocs` tarball
+    # bundles the b2 source so bootstrap.sh can build it. We skip
+    # python/mpi (no deps) and link against our icu4c via --with-icu.
+    # iostreams gets zstd + xz; bzip2 falls back to macOS system libs
+    # (matching brew's `uses_from_macos "bzip2"`).
+    command = """
+      cd $SOURCE/boost-1.90.0
+      ./bootstrap.sh --prefix=$OUTPUT --libdir=$OUTPUT/lib --with-icu=${DEP:icu4c} --without-libraries=python,mpi
+      ./b2 headers
+      ./b2 -d0 -j${PUNIX_JOBS:-2} --prefix=$OUTPUT --libdir=$OUTPUT/lib --layout=system install threading=multi link=shared,static cxxflags=-std=c++17 cxxflags=-stdlib=libc++ linkflags=-stdlib=libc++
+      """
+  }
+  deps = [icu4c.pname, xz.pname, zstd.pname]
+  meta = {
+    build_system = "b2"
+    description = "Collection of portable C++ source libraries"
+    homepage = "https://www.boost.org/"
+    license = "BSL-1.0"
+    origin = "brew-import"
+  }
+}

@@ -1,0 +1,20 @@
+module starship {
+  version = "1.25.1"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/starship/starship/archive/refs/tags/v1.25.1.tar.gz"
+    hash = "521306b14066ee7e332d998ef5b5b6455fdc6085c52e86b6316a7cdc37bae1d8"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "starship-1.25.1"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "starship — minimal, blazing-fast, infinitely customizable prompt for any shell"
+    homepage = "https://starship.rs"
+    license = "ISC"
+  }
+}

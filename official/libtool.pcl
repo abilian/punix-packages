@@ -1,0 +1,28 @@
+module libtool {
+  version = "2.5.4"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/libtool/libtool-2.5.4.tar.xz"
+    hash = "f81f5860666b0bc7d84baddefa60d1cb9fa6fceb2398cc3baca6afaa60266675"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "libtool-2.5.4"
+  }
+  # No m4 in build-time deps: libtool's release tarball ships with
+  # pre-generated configure/Makefile.in (m4 isn't invoked at build
+  # time). Declaring m4 here would put `-L<m4>/lib` in LDFLAGS via
+  # _dep_env, which confuses libtool's own libltdl link step into
+  # looking for `libltdl.7.dylib` in m4's lib dir (it isn't there).
+  # m4 IS needed by libtool's libtoolize script at *use* time, but
+  # downstream recipes that use libtool will need to declare m4
+  # themselves; this recipe is for libtool's own bin/lib.
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "GNU libtool — generic library support script (libtoolize + ltdl)"
+    homepage = "https://www.gnu.org/software/libtool/"
+    license = "GPL-2.0-or-later"
+  }
+}

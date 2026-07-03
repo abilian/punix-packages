@@ -1,0 +1,37 @@
+module python-3-12 {
+  version = "3.12.13"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://www.python.org/ftp/python/3.12.13/Python-3.12.13.tgz"
+    hash = "0816c4761c97ecdb3f50a3924de0a93fd78cb63ee8e6c04201ddfaedca500b0b"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # See python-3-14.pcl for the rationale on the LDFLAGS rpath
+    # hand-stitching, the configure inreplace, and openssl-rpath=auto.
+    command = """
+      cd $SOURCE/Python-3.12.13
+      sed -i.bak 's|libmpdec_machine=universal|libmpdec_machine=uint128|' configure
+      MACOS_VER=$(sw_vers -productVersion | cut -d. -f1-2)
+      _saved_ifs="$IFS"
+      IFS=:
+      for _lib in $_PUNIX_DEP_LIBS; do
+        [ -n "$_lib" ] || continue
+        LDFLAGS="$LDFLAGS -Wl,-rpath,$_lib"
+      done
+      IFS="$_saved_ifs"
+      export LDFLAGS
+      ./configure --prefix=$OUTPUT --enable-ipv6 --without-ensurepip --enable-loadable-sqlite-extensions --with-openssl=${DEP:openssl} --with-openssl-rpath=auto --with-system-expat --with-system-libmpdec --with-readline=editline --with-dbmliborder=ndbm MACOSX_DEPLOYMENT_TARGET=$MACOS_VER
+      make
+      make install
+      """
+  }
+  deps = [pkgconf.pname, mpdecimal.pname, openssl.pname, sqlite.pname, xz.pname, zstd.pname, zlib.pname, expat.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Python programming language interpreter (3.12)"
+    homepage = "https://www.python.org/"
+    license = "Python-2.0"
+  }
+}

@@ -1,0 +1,38 @@
+module docbook {
+  version = "5.2"
+  recipe = "std.copy_tree"
+  source = {
+    type = "url"
+    url = "https://github.com/docbook/docbook/releases/download/5.2/docbook-5.2.zip"
+    hash = "11992554a884786f1b78c6b478d6cec90352caf00bef54731c8d54f26751f2c5"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Pure-data package: DocBook 5.2 XML schemas/DTDs. The .zip is
+    # extracted flat into $SOURCE (no nested top-level subdir), so we
+    # copy from $SOURCE itself into the brew-compatible layout
+    # ($OUTPUT/docbook/xml/5.2/...).
+    #
+    # NB. The upstream brew formula bundles 8 historical DTD
+    # versions (4.1.2, 4.2, 4.3, 4.4, 4.5, 5.0, 5.1, 5.2) via
+    # separate `resource` blocks, and its `post_install` wires an
+    # /etc/xml/catalog via libxml2's `xmlcatalog`. Neither has a
+    # home in our pure-data, hermetic, single-source recipe shape:
+    #   - multi-source recipes aren't supported yet (one URL per
+    #     module);
+    #   - catalog wiring is a host-side mutation (`/etc/xml/catalog`),
+    #     which belongs to deploy, not the pure config layer.
+    # Consumers needing older DTDs should depend on a future
+    # `docbook-xml-4x` module (one per major version) and the
+    # catalog file is the responsibility of the activation step.
+    src_dir = "."
+    dest = "docbook/xml/5.2"
+  }
+  deps = []
+  meta = {
+    build_system = "data"
+    description = "DocBook 5.2 XML schemas (RELAX NG + Schematron)"
+    homepage = "https://docbook.org/"
+    license = "MIT"
+  }
+}

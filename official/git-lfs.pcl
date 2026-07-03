@@ -1,0 +1,30 @@
+module git-lfs {
+  version = "3.7.1"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/git-lfs/git-lfs/releases/download/v3.7.1/git-lfs-v3.7.1.tar.gz"
+    hash = "8f56058622edfea1d111e50e9844ef2f5ce670b2dbe4d55d48e765c943af4351"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      make
+      install -d $OUTPUT/bin
+      install -m 755 bin/git-lfs $OUTPUT/bin/
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "make"
+    description = "Git extension for versioning large files"
+    homepage = "https://git-lfs.com/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "git-lfs/git-lfs" }
+    # TODO[brew-import]: man pages referenced but not installed
+  }
+}

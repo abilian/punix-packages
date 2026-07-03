@@ -1,0 +1,24 @@
+module tree {
+  version = "2.3.2"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://github.com/Old-Man-Programmer/tree/archive/refs/tags/2.3.2.tar.gz"
+    hash = "22cf32e84e3eb508d97a9e991c2c3cc006b9dcf4afed201d96311c5c57d08fcf"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    install_target = "install"
+    make_args = ["PREFIX=$OUTPUT", "prefix=$OUTPUT"]
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Display directories as trees (with optional color/HTML output)"
+    homepage = "https://oldmanprogrammer.net/source.php?dir=projects/tree"
+    license = "GPL-2.0-or-later"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "Old-Man-Programmer/tree" }
+    # TODO[brew-import]: make-install: only PREFIX overridden (no BINDIR)
+  }
+}

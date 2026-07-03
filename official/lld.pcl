@@ -1,0 +1,23 @@
+module lld {
+  version = "22.1.5"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.5/llvm-project-22.1.5.src.tar.xz"
+    hash = "7972b87b705a003ce70ab55f9f0fb495d156887cba0eb296d284731139118e2c"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "lld"
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DENABLE_TESTS=OFF", "-DBUILD_SHARED_LIBS=ON", "-DLLD_BUILT_STANDALONE=ON", "-DLLVM_ENABLE_LTO=ON", "-DLLVM_INCLUDE_TESTS=OFF", "-DLLVM_USE_SYMLINKS=ON"]
+  }
+  deps = [cmake.pname, llvm.pname, zstd.pname, zlib.pname]
+  meta = {
+    build_system = "cmake"
+    description = "LLVM Project Linker"
+    homepage = "https://lld.llvm.org/"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "llvm/llvm-project" }
+  }
+}

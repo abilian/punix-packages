@@ -1,0 +1,21 @@
+module chezscheme {
+  version = "10.4.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/cisco/ChezScheme/releases/download/v10.4.1/csv10.4.1.tar.gz"
+    hash = "2e74952db7bc177f0c3602e2217a341ba677d733eec4cd7726418c3a4e1ef308"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Implementation of the Chez Scheme language"
+    homepage = "https://cisco.github.io/ChezScheme/"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "cisco/ChezScheme" }
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

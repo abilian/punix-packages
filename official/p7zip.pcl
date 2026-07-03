@@ -1,0 +1,31 @@
+module p7zip {
+  version = "17.06"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://github.com/p7zip-project/p7zip/archive/refs/tags/v17.06.tar.gz"
+    hash = "c35640020e8f044b425d9c18e1808ff9206dc7caf77c9720f57eb0849d714cd1"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # p7zip's Makefile uses platform-specific `makefile.*` includes.
+    # On macOS: `makefile.macosx_llvm_64bits`. install hardcodes
+    # /usr/local/lib/p7zip — override via DEST_HOME/DEST_BIN/DEST_SHARE.
+    pre_build = "cp makefile.macosx_llvm_64bits makefile.machine"
+    make_target = "all3"
+    install_flags = [
+      "DEST_HOME=$OUTPUT",
+      "DEST_BIN=$OUTPUT/bin",
+      "DEST_SHARE=$OUTPUT/lib/p7zip",
+      "DEST_MAN=$OUTPUT/share/man",
+      "DEST_SHARE_DOC=$OUTPUT/share/doc/p7zip"
+    ]
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "7-Zip CLI (7z + p7z* utilities) — community port of original 7-Zip"
+    homepage = "https://github.com/p7zip-project/p7zip"
+    license = "LGPL-2.1-or-later"
+  }
+}

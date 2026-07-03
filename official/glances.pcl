@@ -1,0 +1,22 @@
+module glances {
+  version = "4.5.4"
+  recipe = "std.python_venv"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/8a/c1/8801d7646a0fd0eea9b1afa047013b6887f29260fd5886b23d15df52c782/glances-4.5.4.tar.gz"
+    hash = "c7fca4ff414d6a2e177fdc5998b982da8bbe8e77168ef0471d4d8f4b6d47b025"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    packages = ["glances==4.5.4"]
+  }
+  deps = [pip.pname, rustc-bootstrap.pname, certifi.pname, cryptography.pname, pydantic.pname, python-3-14.pname]
+  meta = {
+    build_system = "python_venv"
+    description = "Alternative to top/htop"
+    homepage = "https://nicolargo.github.io/glances/"
+    license = "LGPL-3.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: brew install block has `inreplace` before virtualenv_install_with_resources; pip-based recipe skips it — patch the wheel via `pre_build` if needed
+  }
+}

@@ -1,0 +1,26 @@
+module gpgme {
+  version = "2.1.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.1.0.tar.bz2"
+    hash = "841c5ea53fc26259f4fbf0e8bde982dea1b8a1ca0cb77e681c82b050566bf92b"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # `--enable-static` matches brew so downstream consumers can link
+    # the .a. We disable the language bindings we can't drive (--no-Qt
+    # since we don't ship Qt; --without-{python,gpg-test} for non-core
+    # interop). Runtime requires a `gpg` binary on PATH for actual
+    # signing/decryption (we don't yet ship gnupg).
+    configure_flags = ["--disable-silent-rules", "--enable-static", "--disable-gpg-test", "--disable-gpgsm-test", "--disable-g13-test"]
+  }
+  deps = [pkgconf.pname, libgpg-error.pname, libassuan.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Library access to GnuPG (runtime requires gpg on PATH)"
+    homepage = "https://www.gnupg.org/related_software/gpgme/"
+    license = "LGPL-2.1-or-later"
+    origin = "brew-import"
+  }
+}

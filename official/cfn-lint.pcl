@@ -1,0 +1,21 @@
+module cfn-lint {
+  version = "1.51.0"
+  recipe = "std.python_venv"
+  source = {
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/5e/ea/bc4954dcbff3ecb500e2593e4b64d0e9a552973249b2a27dd22eee3fb5b0/cfn_lint-1.51.0.tar.gz"
+    hash = "05d2a59708c99363afe3af6ac7325de95a5b37f8eef7728f41ae567d088a61f1"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    packages = ["cfn-lint==1.51.0"]
+  }
+  deps = [pip.pname, libyaml.pname, pydantic.pname, python-3-14.pname, rpds-py.pname]
+  meta = {
+    build_system = "python_venv"
+    description = "Validate CloudFormation templates against the CloudFormation spec"
+    homepage = "https://github.com/aws-cloudformation/cfn-lint/"
+    license = "MIT-0"
+    origin = "brew-import"
+  }
+}

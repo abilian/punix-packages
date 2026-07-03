@@ -1,0 +1,22 @@
+module libssh {
+  version = "0.12.0"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://www.libssh.org/files/0.12/libssh-0.12.0.tar.xz"
+    hash = "1a6af424d8327e5eedef4e5fe7f5b924226dd617ac9f3de80f217d82a36a7121"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DENABLE_TESTS=OFF"]
+  }
+  deps = [cmake.pname, openssl.pname, zlib.pname]
+  meta = {
+    build_system = "cmake"
+    description = "C library SSHv1/SSHv2 client and server protocols"
+    homepage = "https://www.libssh.org/"
+    license = "LGPL-2.1-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: cmake feature flags from brew `args = %w[...]` not translated — copy `-DFOO=BAR` flags by hand into cmake_flags
+  }
+}

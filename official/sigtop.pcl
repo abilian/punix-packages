@@ -1,0 +1,34 @@
+module sigtop {
+  version = "0.23.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/tbvdm/sigtop/archive/refs/tags/v0.23.0.tar.gz"
+    hash = "511d05ee590528e31d0426a53606d90125564225a96a41d83c80777c6e64e33a"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # sigtop uses SQLCipher (Signal Desktop's encrypted DB) so it needs
+    # CGO. The repo's top-level main is a Go package that builds straight
+    # from `go build .`.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d sigtop-*/ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      export PATH=${DEP:go-bootstrap}/bin:$PATH
+      export GOCACHE=$PWD/.gocache
+      export GOPATH=$PWD/.gopath
+      export CGO_ENABLED=1
+      export GOWORK=off
+      install -d $OUTPUT/bin
+      go build -ldflags='-s -w' -o $OUTPUT/bin/sigtop .
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Export messages, attachments and other data from Signal Desktop"
+    homepage = "https://github.com/tbvdm/sigtop"
+    license = "ISC"
+  }
+}

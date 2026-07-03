@@ -1,0 +1,20 @@
+module gitleaks {
+  version = "8.30.1"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/gitleaks/gitleaks/archive/refs/tags/v8.30.1.tar.gz"
+    hash = "e90fb266d75837e75894c778bf594ab8e2787f12dce5a62651f21b893eaf9abb"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "gitleaks-8.30.1"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "gitleaks — detect secrets in git repos"
+    homepage = "https://github.com/gitleaks/gitleaks"
+    license = "MIT"
+  }
+}

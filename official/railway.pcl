@@ -1,0 +1,20 @@
+module railway {
+  version = "4.60.0"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/railwayapp/cli/archive/refs/tags/v4.60.0.tar.gz"
+    hash = "916a8709b141c1b8ba4507a7f19672721ec6ba40bbfb74443138354e60b27513"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Develop and deploy code with zero configuration"
+    homepage = "https://railway.com/"
+    license = "MIT"
+    origin = "brew-import"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

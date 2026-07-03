@@ -1,0 +1,23 @@
+module wabt {
+  version = "1.0.41"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/WebAssembly/wabt/releases/download/1.0.41/wabt-1.0.41.tar.xz"
+    hash = "ca9e69cc1de13b4633a3c74fd697319303b21108529d4f10960af4e1f4a65893"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DENABLE_TESTS=OFF"]
+  }
+  deps = [cmake.pname, openssl.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Web Assembly Binary Toolkit"
+    homepage = "https://github.com/WebAssembly/wabt"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "WebAssembly/wabt" }
+    # TODO[brew-import]: cmake feature flags from brew `args = %w[...]` not translated — copy `-DFOO=BAR` flags by hand into cmake_flags
+  }
+}

@@ -1,0 +1,95 @@
+module moreutils {
+  version = "0.70"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    # Upstream is git.joeyh.name/index.cgi/moreutils.git/snapshot/, but
+    # that cgit endpoint serves an Anubis JS challenge to most
+    # User-Agents (and a plain 403 to curl), so it is unusable as a
+    # reproducible source URL. Debian's source pool keeps the upstream
+    # orig tarball at the same byte content (modulo top-level dirname,
+    # which we account for via src_dir below) and is the canonical
+    # mirror referenced from the Debian package page.
+    url = "http://deb.debian.org/debian/pool/main/m/moreutils/moreutils_0.70.orig.tar.xz"
+    hash = "a844c5e3360a73d12c0a5624750ecc1969d64afea2e84925328f137576e2eb55"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # SCOPE
+    # -----
+    # We build *only the binaries and perl scripts*; we deliberately
+    # skip man-page generation. Two upstream toolchains generate the
+    # man pages in `all:` and both are broken under Punix's hermetic
+    # sandbox:
+    #
+    #   1. xsltproc (for *.docbook -> *.1)
+    #      a. xmllint tries to fetch the DocBook 4.4 DTD over HTTP at
+    #         validation time (no network in the sandbox).
+    #      b. xsltproc is dynamically linked against libicuuc via
+    #         libxml2; the rpath wiring only exports the *direct*
+    #         dependency lib dirs, not the transitive icu4c lib dir,
+    #         so xsltproc dies with `Library not loaded:
+    #         @rpath/libicuuc.78.3.dylib`.
+    #   2. pod2man (for vidir/vipe/ts/combine/etc. -> *.1)
+    #      The realise layer exports `PERL5LIB=$OUTPUT/lib/perl5/...`
+    #      to wire dependent Perl packages, which shadows perl's own
+    #      built-in @INC and makes pod2man fail with
+    #      `Can't locate warnings.pm in @INC`.
+    #
+    # Brew avoids (1b) by relying on macOS's system libxml2/libxslt
+    # (uses_from_macos) and (2) by re-deriving PERL5LIB to include
+    # libexec/lib/perl5 *plus* perl core. We don't need man pages at
+    # all for Stage 3 corpus completeness, so the cheapest, most
+    # reproducible fix is: build only $(BINS), install BINS +
+    # PERLSCRIPTS by hand, and accept the gap. The `errno` binary
+    # additionally needs errnos.h to be regenerated.
+    #
+    # Skipped vs. brew (documented gaps):
+    #   - No man pages installed (see above).
+    #   - Time::Duration + IPC::Run CPAN resources. Brew stages them
+    #     into libexec/lib/perl5 and wraps every bin with PERL5LIB.
+    #     Without them, `chronic` (uses IPC::Run) and `ts -r` (uses
+    #     Time::Duration in the -r/relative branch only) will fail at
+    #     runtime; every other tool — sponge, vidir, vipe, ts (default
+    #     mode), pee, ifne, isutf8, errno, ifdata, mispipe, lckdo,
+    #     parallel, combine, zrun — works with core Perl alone.
+    #     TODO[brew-import]: ship the two CPAN resources as a sibling
+    #     `moreutils-perl-runtime` package once we have a Perl-module
+    #     packaging convention.
+    #   - Perl script shebangs (`#!/usr/bin/perl`) are left untouched.
+    #     They resolve to the host perl, which is fine on macOS and
+    #     on any Linux profile that includes coreutils + perl; once
+    #     Punix grows a profile-time wrapper convention we can rewrite
+    #     them to the perl store path.
+    command = """
+      cd $SOURCE/moreutils-0.70
+
+      # We do not need PERL5LIB at build time (we are not running
+      # pod2man), and leaving it set causes the realise-layer wiring
+      # to shadow perl core libs. Drop it explicitly.
+      unset PERL5LIB
+
+      # Build only the C binaries (BINS); skip MANS (the all: target
+      # combines both). errno needs errnos.h which is wired as a
+      # dependency of errno.o, so plain `make errno` regenerates it.
+      make isutf8 ifdata ifne pee sponge mispipe lckdo parallel errno INSTALL_BIN="install"
+
+      # Install by hand — `make install` requires MANS to exist.
+      mkdir -p $OUTPUT/bin
+      install isutf8 ifdata ifne pee sponge mispipe lckdo parallel errno $OUTPUT/bin/
+      install vidir vipe ts combine zrun chronic $OUTPUT/bin/
+      """
+  }
+  deps = [perl.pname]
+  meta = {
+    build_system = "make"
+    description = "Collection of tools that nobody wrote when UNIX was young (sponge, vidir, vipe, ts, ifne, pee, isutf8, errno, ...)"
+    homepage = "https://joeyh.name/code/moreutils/"
+    license = "GPL-2.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: Time::Duration + IPC::Run CPAN resources are
+    # not bundled; `chronic` and `ts -r` will fail until a Perl-module
+    # packaging convention lands. Man pages are not generated; see the
+    # SCOPE comment in recipeArgs.command for the rationale.
+  }
+}

@@ -1,0 +1,21 @@
+module zsh {
+  version = "5.9"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://downloads.sourceforge.net/project/zsh/zsh/5.9/zsh-5.9.tar.xz"
+    hash = "9b8d1ecedd5b5e81fbf1918e876752a7dd948e05c1a0dba10ab863842d45acd5"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    configure_flags = ["--with-tcsetpgrp"]
+  }
+  deps = [autoconf.pname, texinfo.pname, ncurses.pname, pcre2.pname]
+  meta = {
+    build_system = "autotools"
+    description = "UNIX shell (command interpreter)"
+    homepage = "https://www.zsh.org/"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

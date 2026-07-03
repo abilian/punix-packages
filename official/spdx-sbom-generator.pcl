@@ -1,0 +1,40 @@
+module spdx-sbom-generator {
+  version = "0.0.15"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/opensbom-generator/spdx-sbom-generator/archive/refs/tags/v0.0.15.tar.gz"
+    hash = "3811d652de0f27d3bfa7c025aa6815805ef347a35b46f9e2a5093cc6b26f7b08"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Hand-port: brew picks the make target by host arch (Ruby code):
+    #     target = if OS.linux? then "build"
+    #              elsif Hardware::CPU.arm? then "build-mac-arm64"
+    #              else "build-mac"
+    # We hardcode `build-mac-arm64` (this dogfood is on M-series Mac);
+    # the resulting `bin/spdx-sbom-generator` then goes to $OUTPUT/bin.
+    # brew does `prefix.install "bin"` — same as the auto-translator's
+    # `cp -R bin $OUTPUT/`.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      export PATH=${DEP:go-bootstrap}/bin:${PATH:-}
+      export GOCACHE=$PWD/.gocache
+      export GOPATH=$PWD/.gopath
+      export CGO_ENABLED=0
+      export GOWORK=off
+      make build-mac-arm64
+      cp -R bin $OUTPUT/
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "make"
+    description = "SBOM (Software Bill of Materials) generator (SPDX format)"
+    homepage = "https://github.com/opensbom-generator/spdx-sbom-generator"
+    license = "Apache-2.0"
+    origin = "hand-port"
+  }
+}

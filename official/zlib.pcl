@@ -1,0 +1,21 @@
+module zlib {
+  version = "1.3.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz"
+    hash = "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "zlib-1.3.1"
+    configure_flags = ["--shared"]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "General-purpose lossless data-compression library (libz)"
+    homepage = "https://zlib.net/"
+    license = "Zlib"
+  }
+}

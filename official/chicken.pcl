@@ -1,0 +1,25 @@
+module chicken {
+  version = "5.4.0"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://code.call-cc.org/releases/5.4.0/chicken-5.4.0.tar.gz"
+    hash = "3c5d4aa61c1167bf6d9bf9eaf891da7630ba9f5f3c15bf09515a7039bfcdec5f"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # chicken's Makefile picks up PREFIX at install time only; passing
+    # it to the build invocation too is harmless (extra make variables
+    # are inert unless the target references them).
+    make_args = ["PREFIX=$OUTPUT", "prefix=$OUTPUT"]
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Compiler for the Scheme programming language"
+    homepage = "https://www.call-cc.org/"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+    # TODO[brew-import]: make-based formula: install layout may need review
+  }
+}

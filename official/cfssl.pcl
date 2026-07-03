@@ -1,0 +1,40 @@
+module cfssl {
+  version = "1.6.5"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/cloudflare/cfssl/archive/refs/tags/v1.6.5.tar.gz"
+    hash = "b682452402f403b6ee668bb042bd9b753fe48df84fa7a18a1c32606ffd4918af"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # cfssl ships ~12 small CLI tools under `cmd/<name>/`. Brew builds
+    # each one individually and installs to bin/. We do the same; the
+    # `-X version.version=...` ldflag bakes the upstream version into
+    # every binary (so `cfssl version` prints "1.6.5" instead of "dev").
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d cfssl-*/ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      export PATH=${DEP:go-bootstrap}/bin:$PATH
+      export GOCACHE=$PWD/.gocache
+      export GOPATH=$PWD/.gopath
+      export CGO_ENABLED=0
+      export GOWORK=off
+      install -d $OUTPUT/bin
+      LDFLAGS="-s -w -X github.com/cloudflare/cfssl/cli/version.version=1.6.5"
+      for d in cmd/*/; do
+        cmd=$(basename "$d")
+        go build -ldflags="$LDFLAGS" -o "$OUTPUT/bin/$cmd" "./cmd/$cmd"
+      done
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Cloudflare's PKI and TLS toolkit"
+    homepage = "https://github.com/cloudflare/cfssl"
+    license = "BSD-2-Clause"
+    origin = "brew-import"
+  }
+}

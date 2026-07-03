@@ -1,0 +1,20 @@
+module typst {
+  version = "0.14.2"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/typst/typst/archive/refs/tags/v0.14.2.tar.gz"
+    hash = "70a56445020ca05efc571c7b07a1a9f52eb93842d420518693c077ae74e54142"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "typst-0.14.2"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "typst — a modern markup-based typesetting system"
+    homepage = "https://typst.app"
+    license = "Apache-2.0"
+  }
+}

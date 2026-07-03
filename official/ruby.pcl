@@ -1,0 +1,72 @@
+module ruby {
+  version = "4.0.5"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.5.tar.gz"
+    hash = "7d6149079a63f8ae1d326c9fa65c6019ba2dc3155eae7b39159817911c88958e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Ruby's configure mirrors Python's needs (cf. python-3-14.pcl):
+    #
+    # (1) `--with-opt-dir` is Ruby's way of pointing at out-of-tree deps.
+    #     Brew passes libyaml + openssl prefixes there (colon-separated);
+    #     we do the same via ${DEP:...}.
+    # (2) `--disable-install-doc` skips RDoc generation (which would
+    #     re-invoke the freshly-built ruby and dlopen extensions —
+    #     same import-on-install hazard as Python's `sharedinstall`).
+    # (3) `--disable-yjit` because YJIT requires a Rust toolchain we
+    #     don't yet have wired in. Ruby still builds & runs fine.
+    # (4) `--without-gmp` mirrors brew; gmp is optional for Bignum.
+    # (5) LDFLAGS surgery: `_dep_env.py` injects a bare `-rpath <path>`
+    #     token (meant for cc-as-linker-driver). Ruby's configure runs
+    #     a strict LDFLAGS link-test that rejects any unrecognized token
+    #     ("checking whether LDFLAGS is valid... no"), so we must scrub
+    #     the bare `-rpath <path>` pair before invoking configure. We
+    #     then re-bake per-dep rpaths in proper `-Wl,-rpath,<lib>` form
+    #     (same trick python-3-14.pcl uses so freshly-linked .so
+    #     extensions can dlopen libyaml/libssl/etc. before postinstall
+    #     install_name_tool runs).
+    #
+    # Note: at first run the .pcl had been deferred, so this command
+    # body had never actually executed; the failing configure invocation
+    # in the log (`./configure --prefix=...` with no extra flags) was
+    # the std.shell default fallback. Once this command runs, the sed
+    # scrub matches the exact LDFLAGS we observe in the log.
+    command = """
+      cd $SOURCE/ruby-4.0.5
+      MACOS_VER=$(sw_vers -productVersion | cut -d. -f1-2)
+      # Ruby's `checking whether LDFLAGS is valid` test rejects ANY
+      # LDFLAGS that triggers a link warning (`ac_c_werror_flag=yes`
+      # in tool/m4/_ruby_check_setjmp.m4). Per-dep `-Wl,-rpath,X`
+      # flags warn on modern ld for paths that don't exist at link
+      # time. Drop LDFLAGS entirely; pass deps via --with-opt-dir
+      # (colon-separated). Postinstall install_name_tool adds the
+      # right rpaths at the end.
+      unset LDFLAGS
+      # `--enable-load-relative` resolves stdlib paths at runtime
+      # relative to the ruby binary's location (RbConfig::CONFIG[
+      # "exec_prefix"] becomes a path computed from argv[0]).
+      # Without it, `--prefix=$OUTPUT` bakes the build-sandbox temp
+      # dir (`/var/folders/.../punix-build-XXX/output`) into the
+      # ruby binary as a literal string; once the sandbox is torn
+      # down, `ruby -e 1` fails with `RubyGems were not loaded`
+      # because $LOAD_PATH points at a now-deleted directory. (The
+      # postinstall `sed s|$OUTPUT|$FINAL_STORE_PATH|g` only catches
+      # text files — the paths in the ruby binary are in compiled
+      # machine code.) Python's `getpath.c` does this resolution
+      # natively; Ruby needs the flag.
+      ./configure --prefix=$OUTPUT --enable-load-relative --enable-shared --disable-silent-rules --disable-install-doc --disable-yjit --without-gmp --with-opt-dir=${DEP:libyaml}:${DEP:openssl}:${DEP:libffi}:${DEP:zlib} MACOSX_DEPLOYMENT_TARGET=$MACOS_VER
+      make
+      make install
+      """
+  }
+  deps = [autoconf.pname, pkgconf.pname, libyaml.pname, openssl.pname, libffi.pname, zlib.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Powerful, clean, object-oriented scripting language"
+    homepage = "https://www.ruby-lang.org/"
+    license = "Ruby"
+  }
+}

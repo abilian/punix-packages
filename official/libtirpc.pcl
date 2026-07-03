@@ -1,0 +1,33 @@
+module libtirpc {
+  version = "1.3.7"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://downloads.sourceforge.net/project/libtirpc/libtirpc/1.3.7/libtirpc-1.3.7.tar.bz2"
+    hash = "b47d3ac19d3549e54a05d0019a6c400674da716123858cfdb6d3bdd70a66c702"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # macOS-specific CFLAG required for IPv6 advanced socket API support
+    # (-D__APPLE_USE_RFC_3542). Mirrors brew's
+    # `ENV.append_to_cflags "-D__APPLE_USE_RFC_3542" if OS.mac?`.
+    # krb5 paths flow in via build_dep_env (CFLAGS/CPPFLAGS/LDFLAGS/
+    # PKG_CONFIG_PATH); libtirpc's configure picks up krb5 via pkg-config.
+    src_dir = "libtirpc-1.3.7"
+    env = {
+      CFLAGS = "-D__APPLE_USE_RFC_3542"
+    }
+    configure_flags = [
+      "--disable-silent-rules",
+      "--disable-static",
+      "--disable-dependency-tracking"
+    ]
+  }
+  deps = [krb5.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Port of Sun's Transport-Independent RPC library (libtirpc); provides rpc/*.h and xdr APIs"
+    homepage = "https://sourceforge.net/projects/libtirpc/"
+    license = "BSD-3-Clause"
+  }
+}

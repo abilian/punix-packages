@@ -1,0 +1,25 @@
+module yamllint {
+  version = "1.37.1"
+  recipe = "std.python_venv"
+  source = {
+    # No source — pip downloads from PyPI at build time. Use a tiny
+    # stable placeholder for the punix fetcher to verify.
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/source/p/pip/pip-26.1.2-py3-none-any.whl"
+    hash = "382ff9f685ee3bc25864f820aa50505825f10f5458ffff07e30a6d96e5715cab"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Pin exact version — pip will resolve transitive deps
+    # (pathspec, pyyaml) from PyPI.
+    packages = ["yamllint==1.37.1"]
+  }
+  deps = [python-3-14.pname, pip.pname]
+  meta = {
+    build_system = "python"
+    description = "Linter for YAML files"
+    homepage = "https://yamllint.readthedocs.io/"
+    license = "GPL-3.0-or-later"
+    origin = "brew-import"
+  }
+}

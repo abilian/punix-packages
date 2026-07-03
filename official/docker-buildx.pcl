@@ -1,0 +1,24 @@
+module docker-buildx {
+  version = "0.35.0-rc2"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/docker/buildx/archive/refs/tags/v0.35.0-rc2.tar.gz"
+    hash = "f12d84e33bb0d77b0778b25f9a2b827be0de0d62cef3f7872127b1a02bf1b557"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/buildx"
+    ldflags = "-s -w -X github.com/docker/buildx/version.Version=v0.34.1 -X github.com/docker/buildx/version.Revision="
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Docker CLI plugin for extended build capabilities with BuildKit"
+    homepage = "https://docs.docker.com/buildx/working-with-buildx/"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "docker/buildx" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

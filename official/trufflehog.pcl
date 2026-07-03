@@ -1,0 +1,23 @@
+module trufflehog {
+  version = "3.95.5"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/trufflesecurity/trufflehog/archive/refs/tags/v3.95.5.tar.gz"
+    hash = "323ab881ec00c80e787cf57ba2ab8a763dbadbc8607944f36b9cc9f3641473f2"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    ldflags = "-s -w -X github.com/trufflesecurity/trufflehog/v3/pkg/version.BuildVersion=3.95.3"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Find and verify credentials"
+    homepage = "https://trufflesecurity.com/"
+    license = "AGPL-3.0-only"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "trufflesecurity/trufflehog" }
+    # TODO[brew-import]: man pages not generated
+  }
+}

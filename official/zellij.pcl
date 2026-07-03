@@ -1,0 +1,20 @@
+module zellij {
+  version = "0.44.3"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/zellij-org/zellij/archive/refs/tags/v0.44.3.tar.gz"
+    hash = "33ae61fc802b59462fed49b424893596d3aa819646bdce53d5602f714c1264fe"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "zellij-0.44.3"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "zellij — a terminal workspace with batteries included (multiplexer)"
+    homepage = "https://zellij.dev"
+    license = "MIT"
+  }
+}

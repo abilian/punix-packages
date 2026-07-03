@@ -1,0 +1,24 @@
+module tailscale {
+  version = "1.98.3"
+  recipe = "std.go"
+  source = {
+    type = "git"
+    url = "https://github.com/tailscale/tailscale.git"
+    hash = "v1.98.3"
+    hashType = "git"
+  }
+  recipeArgs = {
+    src_dir = "."
+    package = "./cmd/tailscale"
+    ldflags = "-s -w -X tailscale.com/version.longStamp=#{vars.match(/VERSION_LONG=\"(.*)\"/)[1"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Easiest, most secure way to use WireGuard and 2FA"
+    homepage = "https://tailscale.com"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

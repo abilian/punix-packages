@@ -1,0 +1,22 @@
+module lazygit {
+  version = "0.62.2"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/jesseduffield/lazygit/archive/refs/tags/v0.62.2.tar.gz"
+    hash = "0bd1cdbaf1a584d2eb2fd14f068a8eaaeaeb80d3e2713c72005de9e4feaf6844"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    ldflags = "-s -w -X main.version=0.62.2 -X main.buildSource="
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Simple terminal UI for git commands"
+    homepage = "https://github.com/jesseduffield/lazygit/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "jesseduffield/lazygit" }
+  }
+}

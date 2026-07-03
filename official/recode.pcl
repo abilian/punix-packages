@@ -1,0 +1,23 @@
+module recode {
+  version = "3.7.15"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/rrthomas/recode/releases/download/v3.7.15/recode-3.7.15.tar.gz"
+    hash = "f590407fc51badb351973fc1333ee33111f05ec83a8f954fd8cf0c5e30439806"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    configure_flags = ["--with-libintl-prefix=${DEP:gettext}"]
+  }
+  deps = [gettext.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Convert character set (charsets)"
+    homepage = "https://github.com/rrthomas/recode"
+    license = "GPL-3.0-or-later"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "rrthomas/recode" }
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

@@ -1,0 +1,24 @@
+module cosign {
+  version = "3.0.6"
+  recipe = "std.go"
+  source = {
+    type = "git"
+    url = "https://github.com/sigstore/cosign.git"
+    hash = "v3.0.6"
+    hashType = "git"
+  }
+  recipeArgs = {
+    src_dir = "."
+    package = "./cmd/cosign"
+    ldflags = "-s -w -X .gitVersion=3.0.6 -X .gitCommit= -X .gitTreeState=\"clean\" -X .buildDate="
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Container Signing"
+    homepage = "https://github.com/sigstore/cosign"
+    license = "Apache-2.0"
+    origin = "brew-import"
+    # TODO[brew-import]: shell completions not generated
+  }
+}

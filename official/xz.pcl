@@ -1,0 +1,20 @@
+module xz {
+  version = "5.8.3"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz"
+    hash = "3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "xz-5.8.3"
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "XZ Utils — LZMA/XZ compression toolkit (liblzma + xz CLIs)"
+    homepage = "https://tukaani.org/xz/"
+    license = "GPL-2.0-or-later"
+  }
+}

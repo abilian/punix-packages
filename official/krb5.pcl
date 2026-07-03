@@ -1,0 +1,21 @@
+module krb5 {
+  version = "1.22.2"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://kerberos.org/dist/krb5/1.22/krb5-1.22.2.tar.gz"
+    hash = "3243ffbc8ea4d4ac22ddc7dd2a1dc54c57874c40648b60ff97009763554eaf13"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "krb5-1.22.2/src"
+    configure_flags = ["--disable-static", "--without-system-verto", "--without-keyutils"]
+  }
+  deps = [openssl.pname]
+  meta = {
+    build_system = "autotools"
+    description = "MIT Kerberos network authentication system (libkrb5 + kinit/klist/kdestroy CLIs)"
+    homepage = "https://web.mit.edu/kerberos/"
+    license = "MIT"
+  }
+}

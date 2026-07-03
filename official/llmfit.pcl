@@ -1,0 +1,21 @@
+module llmfit {
+  version = "0.9.23"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://static.crates.io/crates/llmfit/llmfit-0.9.23.crate"
+    hash = "0bf5ba7f9980ca8b033296b11ac1fa1dbf5dc5ab8e1721709f31d134d519bbd3"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "llmfit-0.9.23"
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Find what models run on your hardware"
+    homepage = "https://github.com/AlexsJones/llmfit"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

@@ -1,0 +1,20 @@
+module asciinema {
+  version = "3.2.0"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/asciinema/asciinema/archive/refs/tags/v3.2.0.tar.gz"
+    hash = "247c7c87481f38d7788c1fb1be12021c778676c0d0ab37e529ec528f87f487ce"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Record and share terminal sessions"
+    homepage = "https://asciinema.org"
+    license = "GPL-3.0-only"
+    origin = "brew-import"
+    # TODO[brew-import]: man pages not generated
+  }
+}

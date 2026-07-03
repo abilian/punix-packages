@@ -1,0 +1,108 @@
+module git {
+  version = "2.54.0"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.54.0.tar.xz"
+    hash = "f689162364c10de79ef89aa8dbf48731eb057e34edbbd20aca510ce0154681a3"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # git bakes `$prefix/libexec/git-core/` (helper-lookup root) and
+    # `$prefix/share/git-core/templates/` into the `git` binary at
+    # compile time. Without the DESTDIR pattern, that path is the
+    # build-temp dir which is gone after store ingest — git then can't
+    # find git-remote-https / git-remote-http and clone-over-HTTPS
+    # dies with "remote-https is not a git command".
+    #
+    # Pattern: bake the FINAL store path (`prefix=$FINAL_STORE_PATH`),
+    # but install into `DESTDIR=$OUTPUT` so the files actually land in
+    # the build output. Then rebase `$OUTPUT$FINAL_STORE_PATH/*` up to
+    # `$OUTPUT/*`. After ingest, FINAL_STORE_PATH IS where the files
+    # live; the bake resolves correctly.
+    #
+    # Crypto backend differs per OS:
+    #   * Darwin → APPLE_COMMON_CRYPTO (system framework, no openssl
+    #     link). Matches brew; avoids the static-vs-dynamic OpenSSL
+    #     dance we hit with curl.
+    #   * Linux  → OpenSSL (the cross-platform default).
+    #
+    # NO_TCLTK skips gitk/git-gui (no tcl-tk dep); INSTALL_SYMLINKS=1
+    # avoids hardlinks which DESTDIR install can mishandle across the
+    # rebase step.
+    #
+    # Credential helpers (per-OS, see post-install block):
+    #   * Darwin → git-credential-osxkeychain (system Security.framework)
+    #   * Linux  → built-in `cache` + `store` only; the libsecret /
+    #     gnome-keyring helpers need `libsecret` which we don't yet
+    #     ship in the corpus. Users on Linux who want a real
+    #     secure-storage backend either install libsecret separately
+    #     and configure `credential.helper = libsecret`, or fall back
+    #     to `credential.helper = store` (plaintext) / `cache` (memory).
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d git-*/ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+
+      # Per-OS crypto: Apple's CommonCrypto on Darwin, OpenSSL elsewhere.
+      _PUNIX_CRYPTO_ARGS=""
+      if [ "$(uname)" = "Darwin" ]; then
+          _PUNIX_CRYPTO_ARGS="NO_OPENSSL=1 APPLE_COMMON_CRYPTO=1"
+      else
+          _PUNIX_CRYPTO_ARGS="OPENSSLDIR=${DEP:openssl}"
+      fi
+
+      _PUNIX_PREFIX="${FINAL_STORE_PATH:-$OUTPUT}"
+      make install -j1 \
+        prefix=$_PUNIX_PREFIX \
+        DESTDIR=$OUTPUT \
+        $_PUNIX_CRYPTO_ARGS \
+        NO_TCLTK=1 \
+        USE_LIBPCRE2=1 \
+        LIBPCREDIR=${DEP:pcre2} \
+        INSTALL_SYMLINKS=1
+
+      # Rebase the staged tree up out of DESTDIR.
+      if [ -n "${FINAL_STORE_PATH:-}" ]; then
+          _PUNIX_STAGED="$OUTPUT$FINAL_STORE_PATH"
+          if [ -d "$_PUNIX_STAGED" ]; then
+              for _entry in "$_PUNIX_STAGED"/* "$_PUNIX_STAGED"/.[!.]*; do
+                  [ -e "$_entry" ] || continue
+                  mv "$_entry" "$OUTPUT/"
+              done
+              _PUNIX_DIR="$_PUNIX_STAGED"
+              while [ "$_PUNIX_DIR" != "$OUTPUT" ] && [ -d "$_PUNIX_DIR" ]; do
+                  rmdir "$_PUNIX_DIR" 2>/dev/null || break
+                  _PUNIX_DIR=$(dirname "$_PUNIX_DIR")
+              done
+          fi
+      fi
+
+      # macOS credential helper: brew always ships this; users with
+      # `credential.helper = osxkeychain` in their .gitconfig need
+      # the binary in libexec/git-core/ or every HTTPS clone fails
+      # with `'credential-osxkeychain' is not a git command`. On Linux
+      # there's no comparable system-keyring helper we can build
+      # without bringing in libsecret (not in corpus) — see the recipe
+      # header comment.
+      if [ "$(uname)" = "Darwin" ]; then
+          (
+            cd contrib/credential/osxkeychain
+            make CC="${CC:-clang}" CFLAGS="${CFLAGS:-}" LDFLAGS="${LDFLAGS:-} -framework Security -framework CoreFoundation"
+            install -m 755 git-credential-osxkeychain $OUTPUT/libexec/git-core/
+          )
+      fi
+      """
+  }
+  # openssl is a runtime dep on Linux (where APPLE_COMMON_CRYPTO isn't
+  # available) and a transitive pkg-config/build-time dep on Darwin
+  # (curl finds it via pkgconf even if APPLE_COMMON_CRYPTO does the
+  # crypto work). Keeping it in `deps` keeps the closure honest on both.
+  deps = [gettext.pname, pkgconf.pname, pcre2.pname, openssl.pname, zlib.pname]
+  meta = {
+    build_system = "make"
+    description = "Distributed revision control system"
+    homepage = "https://git-scm.com"
+    origin = "brew-import"
+  }
+}

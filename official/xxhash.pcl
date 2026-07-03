@@ -1,0 +1,23 @@
+module xxhash {
+  version = "0.8.3"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/Cyan4973/xxHash/archive/refs/tags/v0.8.3.tar.gz"
+    hash = "aae608dfe8213dfd05d909a57718ef82f30722c392344583d3f39050c7f29a80"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "cmake_unofficial"
+    cmake_flags = ["-DBUILD_TESTING=OFF", "-DENABLE_TESTS=OFF"]
+  }
+  deps = [cmake.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Extremely fast non-cryptographic hash algorithm"
+    homepage = "https://xxhash.com"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "Cyan4973/xxHash" }
+    # TODO[brew-import]: cmake feature flags from brew `args = %w[...]` not translated — copy `-DFOO=BAR` flags by hand into cmake_flags
+  }
+}

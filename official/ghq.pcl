@@ -1,0 +1,42 @@
+module ghq {
+  version = "1.10.1"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/x-motemen/ghq/archive/refs/tags/v1.10.1.tar.gz"
+    hash = "67ff0fc695ba8d82ab1240c8a7be7106294c3d1493807903d3a49004ae56667a"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # `make build` runs `go build` with version-injection ldflags; we let
+    # the Makefile drive so the version string is set the same way brew
+    # does it. Bash/zsh/fish completions ship in misc/.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d ghq-*/ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      export PATH=${DEP:go-bootstrap}/bin:$PATH
+      export GOCACHE=$PWD/.gocache
+      export GOPATH=$PWD/.gopath
+      export CGO_ENABLED=0
+      export GOWORK=off
+      make build VERBOSE=1
+      install -d $OUTPUT/bin
+      install -m 755 ghq $OUTPUT/bin/
+      install -d $OUTPUT/share/bash-completion/completions
+      install -d $OUTPUT/share/zsh/site-functions
+      install -d $OUTPUT/share/fish/vendor_completions.d
+      install -m 644 misc/bash/_ghq    $OUTPUT/share/bash-completion/completions/ghq
+      install -m 644 misc/zsh/_ghq     $OUTPUT/share/zsh/site-functions/_ghq
+      install -m 644 misc/fish/ghq.fish $OUTPUT/share/fish/vendor_completions.d/ghq.fish
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Remote repository management made easy"
+    homepage = "https://github.com/x-motemen/ghq"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

@@ -1,0 +1,20 @@
+module rust-analyzer {
+  version = "2026-05-18"
+  recipe = "std.cargo"
+  source = {
+    type = "git"
+    url = "https://github.com/rust-lang/rust-analyzer.git"
+    hash = "2026-05-18"
+    hashType = "git"
+  }
+  recipeArgs = {
+    src_dir = "."
+  }
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Experimental Rust compiler front-end for IDEs"
+    homepage = "https://rust-analyzer.github.io/"
+    origin = "brew-import"
+  }
+}

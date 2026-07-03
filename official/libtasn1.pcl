@@ -1,0 +1,21 @@
+module libtasn1 {
+  version = "4.21.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/libtasn1/libtasn1-4.21.0.tar.gz"
+    hash = "1d8a444a223cc5464240777346e125de51d8e6abf0b8bac742ac84609167dc87"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "libtasn1-4.21.0"
+    configure_flags = ["--disable-dependency-tracking", "--disable-silent-rules"]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "ASN.1 structure parser library (GNU libtasn1)"
+    homepage = "https://www.gnu.org/software/libtasn1/"
+    license = "LGPL-2.1-or-later"
+  }
+}

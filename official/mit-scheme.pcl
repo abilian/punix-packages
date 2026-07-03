@@ -1,0 +1,22 @@
+module mit-scheme {
+  version = "12.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/mit-scheme/stable.pkg/12.1/mit-scheme-12.1-svm1-64le.tar.gz"
+    hash = "2c5b5bf1f44c7c2458da79c0943e082ae37f1752c7d9d1ce0a61f7afcbf04304"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "src"
+  }
+  deps = [texinfo.pname]
+  meta = {
+    build_system = "autotools"
+    description = "MIT/GNU Scheme development tools and runtime library"
+    homepage = "https://www.gnu.org/software/mit-scheme/"
+    license = "GPL-2.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

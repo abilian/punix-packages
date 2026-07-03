@@ -1,0 +1,43 @@
+# .deferred 2026-06-04: periphery 3.7.4's Package.swift declares
+# `swift-tools-version: 6.0`. The dev-host Swift is 5.10 (Xcode 15),
+# so SwiftPM rejects the package with:
+#   error: 'periphery-3.7.4': package 'periphery-3.7.4' is using
+#   Swift tools version 6.0.0 but the installed version is 5.10.0
+# Same blocker as xcodegen — host-side, not a recipe defect.
+# Unblock options: (a) host upgrades to Xcode 16+ (Swift 6) and the
+# `version` field stays; OR (b) downgrade to periphery 2.x (the
+# last 5.x-compatible line) — would also need to drop the rpath
+# trick since libIndexStore loading was added later.
+# Deferring rather than chasing a 2.x downgrade because W23 scope
+# is shipping std.swift + a working caller (swiftformat), not
+# every Xcode-tool version. The recipe below is correct for a
+# Swift-6 host; no changes needed when un-deferring.
+module periphery {
+  version = "3.7.4"
+  recipe = "std.swift"
+  source = {
+    type = "url"
+    url = "https://github.com/peripheryapp/periphery/archive/refs/tags/3.7.4.tar.gz"
+    hash = "6e3eb93904d4ea3ba346526b3e7dd90d0d258d4eff91977b859b91115f028711"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # brew passes `--product periphery` to scope the build to the
+    # CLI target (the SwiftPM package also defines a library product).
+    # It also wires an rpath to the CLT lib dir so the binary can
+    # find libIndexStore.dylib at runtime — passed via -Xlinker.
+    extra_swift_args = [
+      "--product", "periphery",
+      "-Xlinker", "-rpath",
+      "-Xlinker", "/Library/Developer/CommandLineTools/usr/lib"
+    ]
+  }
+  deps = [swift-bootstrap.pname]
+  meta = {
+    build_system = "swift"
+    description = "Identify unused code in Swift projects"
+    homepage = "https://github.com/peripheryapp/periphery"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

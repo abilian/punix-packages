@@ -1,0 +1,19 @@
+module libksba {
+  version = "1.8.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://gnupg.org/ftp/gcrypt/libksba/libksba-1.8.0.tar.bz2"
+    hash = "296b9db9095749f2aa104202d7ab7fd09ad10710e00780a709c9754b1a1d9292"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "X.509 and CMS library"
+    homepage = "https://www.gnupg.org/related_software/libksba/"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

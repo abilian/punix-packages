@@ -1,0 +1,20 @@
+module mint {
+  version = "0.18.0"
+  recipe = "std.swift"
+  source = {
+    type = "url"
+    url = "https://github.com/yonaskolb/Mint/archive/refs/tags/0.18.0.tar.gz"
+    hash = "e99c0a351cf7452451d72180c8ccd18e1da710dc55d036502809a0db52779a99"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [swift-bootstrap.pname]
+  meta = {
+    build_system = "swift"
+    description = "Dependency manager that installs and runs Swift command-line tool packages"
+    homepage = "https://github.com/yonaskolb/Mint"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "yonaskolb/Mint" }
+  }
+}

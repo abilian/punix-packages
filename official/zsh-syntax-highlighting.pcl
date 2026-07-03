@@ -1,0 +1,24 @@
+module zsh-syntax-highlighting {
+  version = "0.8.0"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://github.com/zsh-users/zsh-syntax-highlighting/archive/refs/tags/0.8.0.tar.gz"
+    hash = "5981c19ebaab027e356fe1ee5284f7a021b89d4405cc53dc84b476c3aee9cc32"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    install_target = "install"
+    make_args = ["PREFIX=$OUTPUT", "prefix=$OUTPUT"]
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Fish shell like syntax highlighting for zsh"
+    homepage = "https://github.com/zsh-users/zsh-syntax-highlighting"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "zsh-users/zsh-syntax-highlighting" }
+    # TODO[brew-import]: make-install: only PREFIX overridden (no BINDIR)
+  }
+}

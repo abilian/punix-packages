@@ -1,0 +1,28 @@
+module libyaml {
+  version = "0.2.5"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/yaml/libyaml/archive/refs/tags/0.2.5.tar.gz"
+    hash = "fa240dbf262be053f3898006d502d514936c818e422afdcf33921c63bed9bf2e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # GitHub tarball doesn't ship a generated ./configure; need to run
+    # autoreconf. autoconf/automake/libtool are declared as deps so
+    # their bin/ goes on PATH via _dep_env.py.
+    src_dir = "libyaml-0.2.5"
+    pre_configure = """
+      export ACLOCAL_PATH=${DEP:libtool}/share/aclocal:${DEP:automake}/share/aclocal
+      autoreconf -i
+      """
+    configure_flags = ["--disable-static"]
+  }
+  deps = [autoconf.pname, automake.pname, libtool.pname]
+  meta = {
+    build_system = "autotools"
+    description = "YAML 1.1 parser and emitter library (libyaml)"
+    homepage = "https://pyyaml.org/wiki/LibYAML"
+    license = "MIT"
+  }
+}

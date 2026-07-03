@@ -1,0 +1,20 @@
+module brotli {
+  version = "1.2.0"
+  recipe = "std.cmake"
+  source = {
+    type = "url"
+    url = "https://github.com/google/brotli/archive/refs/tags/v1.2.0.tar.gz"
+    hash = "816c96e8e8f193b40151dad7e8ff37b1221d019dbcb9c35cd3fadbfe6477dfec"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "brotli-1.2.0"
+  }
+  deps = [cmake.pname]
+  meta = {
+    build_system = "cmake"
+    description = "Generic-purpose lossless compression algorithm by Google"
+    homepage = "https://github.com/google/brotli"
+    license = "MIT"
+  }
+}

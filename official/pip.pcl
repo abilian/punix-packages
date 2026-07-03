@@ -1,0 +1,68 @@
+module pip {
+  version = "26.1.2"
+  recipe = "std.shell"
+  source = {
+    # Pip wheel from PyPI. The .whl is a zip — Punix's source
+    # extractor doesn't know about .whl so it falls back to a
+    # verbatim copy (see `sources.extract_archive`); the recipe
+    # unzips it into the target site-packages.
+    type = "url"
+    url = "https://files.pythonhosted.org/packages/5d/95/6b5cb3461ea5673ba0995989746db58eb18b91b54dbf331e72f569540946/pip-26.1.2-py3-none-any.whl"
+    hash = "382ff9f685ee3bc25864f820aa50505825f10f5458ffff07e30a6d96e5715cab"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # pip is the bootstrap rung for every other PyPI install — std.
+    # python_wheel handles pure-Python sdists but assumes pip is
+    # already on PATH. We can't use std.python_wheel here because
+    # std.python_wheel would call pip; pip's own install IS the
+    # bootstrap. So std.shell with a manual unzip + cp into
+    # python-3-14's site-packages dir.
+    #
+    # Punix's python is built --without-ensurepip (hermetic-build
+    # constraint), so this is the canonical "first pip" for any
+    # downstream recipe that wants to use pip. std.python_venv
+    # will declare pip.pname as a dep and set PYTHONPATH to
+    # include this store's site-packages.
+    command = """
+      cd $SOURCE
+      _PIP_WHL=$(ls *.whl | head -1)
+      if [ -z "$_PIP_WHL" ]; then
+        echo "pip bootstrap: no .whl found in \$SOURCE" >&2
+        ls -la >&2
+        exit 1
+      fi
+      _PYROOT=${DEP:python-3-14}
+      _PYVER=$($_PYROOT/bin/python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')
+      _SITE=$OUTPUT/lib/python$_PYVER/site-packages
+      mkdir -p $_SITE
+      # The wheel is a zip. Use python's stdlib zipfile (always
+      # available, no host `unzip` dependency).
+      $_PYROOT/bin/python3 -c "
+import sys, zipfile
+with zipfile.ZipFile('$_PIP_WHL') as z:
+    z.extractall('$_SITE')
+"
+      # Also emit a thin shell wrapper at $OUTPUT/bin/pip so downstream
+      # recipes can just `${DEP:pip}/bin/pip install ...` without
+      # threading PYTHONPATH manually. The wrapper exports
+      # PYTHONPATH = this-store-site-packages and exec's python -m pip.
+      mkdir -p $OUTPUT/bin
+      cat > $OUTPUT/bin/pip <<WRAPPER_EOF
+#!/bin/sh
+export PYTHONPATH=__SITE__:\${PYTHONPATH:-}
+exec __PYROOT__/bin/python3 -m pip "\$@"
+WRAPPER_EOF
+      sed -i.bak "s|__SITE__|$_SITE|; s|__PYROOT__|$_PYROOT|" $OUTPUT/bin/pip
+      rm -f $OUTPUT/bin/pip.bak
+      chmod 0755 $OUTPUT/bin/pip
+      """
+  }
+  deps = [python-3-14.pname]
+  meta = {
+    build_system = "python"
+    description = "PyPA installer for Python packages (bootstrap rung — Punix python is built --without-ensurepip)"
+    homepage = "https://pip.pypa.io/"
+    license = "MIT"
+  }
+}

@@ -1,0 +1,57 @@
+module glib {
+  version = "2.88.1"
+  recipe = "std.meson"
+  source = {
+    type = "url"
+    url = "https://download.gnome.org/sources/glib/2.88/glib-2.88.1.tar.xz"
+    hash = "51ab804c56f6eab3e5045c774d1290ac5e4c923d4f9a3d8e33123bee45c1840e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "glib-2.88.1"
+    # Build single-stage WITHOUT introspection — brew runs a three-stage
+    # build to break a circular dep with `gobject-introspection`, which
+    # additionally needs `python-setuptools` + `flex` (we don't ship
+    # either yet). Disabling introspection produces a fully functional
+    # libglib-2.0 / libgio-2.0 / libgobject-2.0 + CLIs (glib-mkenums,
+    # gdbus-codegen, glib-genmarshal, gtester-report). Downstream
+    # consumers that need .typelib/.gir files will require gobject-
+    # introspection as a separate package later.
+    #
+    # Flags rationale:
+    #   `-Dgio_module_dir=$OUTPUT/lib/gio/modules` keeps gio module
+    #     lookup inside our prefix (brew points it at HOMEBREW_PREFIX).
+    #   `-Dbsymbolic_functions=false` matches brew (Mach-O ld doesn't
+    #     support `-Bsymbolic-functions`).
+    #   `-Ddtrace=false` — dtrace probe codegen is broken on macOS for
+    #     glib, see https://gitlab.gnome.org/GNOME/glib/-/issues/653 .
+    #   `-Dtests=false` cuts the (network-dependent) test suite.
+    #   `-Dintrospection=disabled` skips gobject-introspection codegen
+    #     (the multi-stage dance) — see above.
+    #   `-Dman-pages=disabled` skips xsltproc/docbook chain we don't have.
+    meson_flags = [
+      "-Dgio_module_dir=$OUTPUT/lib/gio/modules",
+      "-Dbsymbolic_functions=false",
+      "-Ddtrace=false",
+      "-Dtests=false",
+      "-Dintrospection=disabled",
+      "-Dman-pages=disabled"
+    ]
+  }
+  deps = [
+    meson.pname,
+    ninja.pname,
+    pkgconf.pname,
+    gettext.pname,
+    bison.pname,
+    pcre2.pname,
+    libffi.pname,
+    zlib.pname
+  ]
+  meta = {
+    build_system = "meson"
+    description = "Core application library for C — provides GObject, GIO, and the GLib utility types"
+    homepage = "https://docs.gtk.org/glib/"
+    license = "LGPL-2.1-or-later"
+  }
+}

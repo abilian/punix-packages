@@ -1,0 +1,20 @@
+module mpdecimal {
+  version = "4.0.1"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz"
+    hash = "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "mpdecimal-4.0.1"
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Library for arbitrary-precision decimal floating-point arithmetic (libmpdec)"
+    homepage = "https://www.bytereef.org/mpdecimal/"
+    license = "BSD-2-Clause"
+  }
+}

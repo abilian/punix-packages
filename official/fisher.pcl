@@ -1,0 +1,33 @@
+module fisher {
+  version = "4.4.8"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/jorgebucaran/fisher/archive/refs/tags/4.4.8.tar.gz"
+    hash = "6e1b9cdc8a49918b817f87e15bebf5e8af749f856fb10808cdb9a889f77f1eae"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Fisher is shipped as fish-script files. Place them in fish's
+    # vendor_functions.d / vendor_completions.d so that fish autoloads
+    # the `fisher` command/completion when the active profile is on
+    # $fish_complete_path / $fish_function_path.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d fisher-*/ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      install -d $OUTPUT/share/fish/vendor_functions.d
+      install -d $OUTPUT/share/fish/vendor_completions.d
+      install -m 644 functions/fisher.fish   $OUTPUT/share/fish/vendor_functions.d/
+      install -m 644 completions/fisher.fish $OUTPUT/share/fish/vendor_completions.d/
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "shell"
+    description = "Plugin manager for fish (the friendly interactive shell)"
+    homepage = "https://github.com/jorgebucaran/fisher"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

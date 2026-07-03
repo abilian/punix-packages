@@ -1,0 +1,22 @@
+module help2man {
+  version = "1.49.3"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/help2man/help2man-1.49.3.tar.xz"
+    hash = "4d7e4fdef2eca6afe07a2682151cea78781e0a4e8f9622142d9f70c083a2fd4f"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    configure_flags = ["--with-libintl-prefix=${DEP:gettext}"]
+  }
+  deps = [gettext.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Automatically generate simple man pages"
+    homepage = "https://www.gnu.org/software/help2man/"
+    license = "GPL-3.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

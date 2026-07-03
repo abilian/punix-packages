@@ -1,0 +1,41 @@
+module libgit2 {
+  version = "1.9.4"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.4.tar.gz"
+    hash = "824b73bd13647800fe4b566a1008ae77fea0e3e3424edab632fcfd8c0b14ba8b"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Mirror brew's macOS configuration:
+    #   - SecureTransport (no OpenSSL needed on macOS)
+    #   - System regcomp_l via xlocale.h (no PCRE2 needed on macOS)
+    #   - llhttp for HTTP parsing
+    #   - libssh2 for SSH transport
+    #   - System zlib (USE_BUNDLED_ZLIB=OFF)
+    # We strip bundled deps the same way brew does (keep ntlmclient + xdiff).
+    command = """
+      cd $SOURCE/libgit2-1.9.4
+      rm -rf deps/chromium-zlib deps/http-parser deps/llhttp deps/pcre deps/winhttp deps/zlib
+      cmake -S . -B build \
+        -DCMAKE_INSTALL_PREFIX=$OUTPUT \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DBUILD_SHARED_LIBS=ON \
+        -DBUILD_EXAMPLES=OFF \
+        -DBUILD_TESTS=OFF \
+        -DUSE_BUNDLED_ZLIB=OFF \
+        -DUSE_HTTP_PARSER=llhttp \
+        -DUSE_SSH=ON
+      cmake --build build
+      cmake --install build
+      """
+  }
+  deps = [cmake.pname, pkgconf.pname, libssh2.pname, llhttp.pname, zlib.pname]
+  meta = {
+    build_system = "cmake"
+    description = "C library of Git core methods that is re-entrant and linkable"
+    homepage = "https://libgit2.org/"
+    license = "GPL-2.0-only WITH GCC-exception-2.0"
+  }
+}

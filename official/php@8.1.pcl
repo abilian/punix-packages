@@ -1,0 +1,35 @@
+module php-8-1 {
+  version = "8.1.34"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://www.php.net/distributions/php-8.1.34.tar.xz"
+    hash = "ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Hand-port: same as php.pcl — `--with-iconv=$SDK/usr` for macOS
+    # system iconv, plus the minimal CLI-only configure (saves an
+    # hour of build time vs the full apache/cgi/embed combo). openssl
+    # comes from the std.shell dep-env.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      SDK=$(xcrun --sdk macosx --show-sdk-path)
+      ICONV_DIR=$SDK/usr
+      if [ ! -f ./configure ]; then ./buildconf --force; fi
+      ./configure --prefix=$OUTPUT --with-iconv=$ICONV_DIR --disable-all --enable-cli --with-openssl
+      make -j$(sysctl -n hw.ncpu 2>/dev/null || echo 4)
+      make install
+      """
+  }
+  deps = [openssl.pname]
+  meta = {
+    build_system = "autotools"
+    description = "General-purpose scripting language (8.1)"
+    homepage = "https://www.php.net/"
+    license = "PHP-3.01"
+    origin = "hand-port"
+  }
+}

@@ -1,0 +1,33 @@
+module nextdns {
+  version = "1.47.2"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/nextdns/nextdns/archive/refs/tags/v1.47.2.tar.gz"
+    hash = "d4a57f07f51a58ab57f8ff872678fc81be76c3985011ef0960b156df361ea44a"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d nextdns-*/ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      export PATH=${DEP:go-bootstrap}/bin:$PATH
+      export GOCACHE=$PWD/.gocache
+      export GOPATH=$PWD/.gopath
+      # `log_darwin.go` calls the OS service-logging API which needs CGO.
+      export CGO_ENABLED=1
+      export GOWORK=off
+      install -d $OUTPUT/bin
+      go build -mod=mod -ldflags='-s -w -X main.version=1.47.2' -o $OUTPUT/bin/nextdns .
+      """
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "NextDNS CLI client"
+    homepage = "https://nextdns.io/"
+    license = "MIT"
+    origin = "brew-import"
+  }
+}

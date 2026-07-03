@@ -1,0 +1,23 @@
+module redict {
+  version = "7.3.6"
+  recipe = "std.make"
+  source = {
+    type = "url"
+    url = "https://codeberg.org/redict/redict/archive/7.3.6.tar.gz"
+    hash = "3d6aedad01f8137beeb2aabc74c128b4eec9a2d0d4433892b855fb2f4e6f39f2"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    install_target = "install"
+    make_args = ["PREFIX=$OUTPUT", "prefix=$OUTPUT"]
+  }
+  deps = [openssl.pname]
+  meta = {
+    build_system = "make"
+    description = "Distributed key/value database"
+    homepage = "https://redict.io/"
+    license = "LGPL-3.0-only"
+    origin = "brew-import"
+    # TODO[brew-import]: make-install: only PREFIX overridden (no BINDIR)
+  }
+}

@@ -1,0 +1,37 @@
+module gnu-getopt {
+  version = "2.42"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.tar.xz"
+    hash = "3452b260bbaa775d6e749ac3bb22111785003fc1f444970025c8da26dfa758e9"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # util-linux ships dozens of binaries, almost all Linux-only.
+    # On macOS only the `getopt` slice is interesting — that's what
+    # gnu-getopt actually means. Build/install just that.
+    command = """
+      cd $SOURCE/util-linux-2.42
+      # Upstream fix for lib/pidfd-utils.c on Darwin — sys/vfs.h is
+      # Linux-only; macOS keeps the same definitions in sys/mount.h.
+      # https://github.com/util-linux/util-linux/commit/d22edc2f
+      # We swap unconditionally (macOS-only build).
+      sed -i.bak 's|#include <sys/vfs.h>|#include <sys/mount.h>|' lib/pidfd-utils.c
+      ./configure --disable-silent-rules --disable-liblastlog2 --prefix=$OUTPUT
+      make getopt misc-utils/getopt.1
+      mkdir -p $OUTPUT/bin $OUTPUT/share/man/man1 $OUTPUT/share/bash-completion/completions $OUTPUT/share/doc/gnu-getopt
+      cp getopt $OUTPUT/bin/getopt
+      cp misc-utils/getopt.1 $OUTPUT/share/man/man1/
+      cp bash-completion/getopt $OUTPUT/share/bash-completion/completions/getopt
+      cp misc-utils/getopt-example.bash misc-utils/getopt-example.tcsh $OUTPUT/share/doc/gnu-getopt/
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "GNU getopt(1) — command-line option parsing utility"
+    homepage = "https://github.com/util-linux/util-linux"
+    license = "GPL-2.0-or-later"
+  }
+}

@@ -1,0 +1,24 @@
+module bonnie_plus_plus {
+  # PCL idents disallow `+`; the module name uses underscores. The
+  # actual binary keeps the canonical `bonnie++` spelling.
+  pname = "bonnie++"
+  version = "2.00a"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://www.coker.com.au/bonnie++/bonnie++-2.00a.tgz"
+    hash = "a8d33bbd81bc7eb559ce5bf6e584b9b53faea39ccfb4ae92e58f27257e468f0e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    configure_flags = ["--disable-debug"]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "Benchmark suite for file systems and hard drives"
+    homepage = "https://www.coker.com.au/bonnie++/"
+    license = "GPL-2.0-only"
+    origin = "brew-import"
+  }
+}

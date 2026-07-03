@@ -1,0 +1,23 @@
+module k3d {
+  version = "5.9.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/k3d-io/k3d/archive/refs/tags/v5.9.0.tar.gz"
+    hash = "969cce82c4871bb829be798655abe2b6709b77cc0f42f7ff69293c621dfbbab0"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    ldflags = "-s -w -X github.com/k3d-io/k3d/v5.9.0/version.Version=v5.8.3 -X github.com/k3d-io/k3d/v5.9.0/version.K3sVersion=5.8.3"
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Little helper to run CNCF's k3s in Docker"
+    homepage = "https://k3d.io"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "k3d-io/k3d" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

@@ -1,0 +1,53 @@
+module cairo {
+  version = "1.18.4"
+  recipe = "std.meson"
+  source = {
+    type = "url"
+    url = "https://cairographics.org/releases/cairo-1.18.4.tar.xz"
+    hash = "445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "cairo-1.18.4"
+    # Disable X11 backends (xcb/xlib) — we don't ship X11 client libs.
+    # On macOS we enable Quartz and rely on fontconfig+freetype+png+glib
+    # for the rest. tee/tests/spectre disabled to keep the build hermetic.
+    meson_flags = [
+      "--default-library=both",
+      "--wrap-mode=nofallback",
+      "-Dfontconfig=enabled",
+      "-Dfreetype=enabled",
+      "-Dpng=enabled",
+      "-Dglib=enabled",
+      "-Dzlib=enabled",
+      "-Dquartz=enabled",
+      "-Dxcb=disabled",
+      "-Dxlib=disabled",
+      "-Dtests=disabled",
+      "-Dspectre=disabled",
+      "-Dsymbol-lookup=disabled"
+    ]
+  }
+  deps = [
+    meson.pname,
+    ninja.pname,
+    pkgconf.pname,
+    gettext.pname,
+    fontconfig.pname,
+    freetype.pname,
+    glib.pname,
+    libpng.pname,
+    pixman.pname,
+    lzo.pname,
+    zlib.pname,
+    expat.pname,
+    pcre2.pname,
+    libffi.pname
+  ]
+  meta = {
+    build_system = "meson"
+    description = "Vector graphics library with cross-device output support (Quartz/image backends)"
+    homepage = "https://cairographics.org/"
+    license = "LGPL-2.1-only OR MPL-1.1"
+  }
+}

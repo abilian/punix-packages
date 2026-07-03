@@ -1,0 +1,21 @@
+module ugrep {
+  version = "7.8.2"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/Genivia/ugrep/archive/refs/tags/v7.8.2.tar.gz"
+    hash = "f991cc6c61dbc5af5a3b3939083e917df4113509549670fb400d121f639f69f6"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [brotli.pname, lz4.pname, pcre2.pname, xz.pname, zstd.pname, zlib.pname]
+  meta = {
+    build_system = "autotools"
+    description = "Ultra fast grep with query UI, fuzzy search, archive search, and more"
+    homepage = "https://ugrep.com/"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "Genivia/ugrep" }
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

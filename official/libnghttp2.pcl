@@ -1,0 +1,32 @@
+module libnghttp2 {
+  version = "1.69.0"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://github.com/nghttp2/nghttp2/releases/download/v1.69.0/nghttp2-1.69.0.tar.gz"
+    hash = "c866b7477cbb7512ab6863a685027adbb1bb8da8fc3bab7429ed43d3281d5aa9"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # Library-only build (matches brew's `libnghttp2` formula, which is the
+    # split-out library half of upstream nghttp2). The tools/apps live in a
+    # separate `nghttp2` formula; here we configure with --enable-lib-only
+    # and only build/install the `lib/` subdirectory via make_flags /
+    # install_target overrides.
+    src_dir = "nghttp2-1.69.0"
+    configure_flags = [
+      "--enable-lib-only",
+      "--disable-dependency-tracking",
+      "--disable-silent-rules"
+    ]
+    make_flags = ["-C", "lib"]
+    install_target = "-C lib install"
+  }
+  deps = [pkgconf.pname]
+  meta = {
+    build_system = "autotools"
+    description = "HTTP/2 C library (library-only build)"
+    homepage = "https://nghttp2.org/"
+    license = "MIT"
+  }
+}

@@ -1,0 +1,22 @@
+module ripgrep {
+  version = "15.1.0"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/BurntSushi/ripgrep/archive/refs/tags/15.1.0.tar.gz"
+    hash = "046fa01a216793b8bd2750f9d68d4ad43986eb9c0d6122600f993906012972e8"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname, asciidoctor.pname, pkgconf.pname, pcre2.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Search tool like grep and The Silver Searcher"
+    homepage = "https://github.com/BurntSushi/ripgrep"
+    license = "Unlicense"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "BurntSushi/ripgrep" }
+    # TODO[brew-import]: shell completions not generated
+    # TODO[brew-import]: man pages not generated
+  }
+}

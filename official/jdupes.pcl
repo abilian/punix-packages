@@ -1,0 +1,36 @@
+module jdupes {
+  version = "1.31.1"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://codeberg.org/jbruchon/jdupes/archive/v1.31.1.tar.gz"
+    hash = "c80d4c1deb03cc891a7e938f886952cfc480b8a0bc48baf21b312d350b62d8e3"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # (1) macOS portability: jdupes uses Linux-ism `st_mtim.tv_sec`;
+    #     on macOS the field is `st_mtimespec` / `st_mtime`.
+    # (2) jdupes' Makefile hardcodes CFLAGS=-O2 (no override), and one
+    #     sub-rule doesn't pick up CPPFLAGS either. CPATH/LIBRARY_PATH
+    #     work uniformly across all gcc invocations regardless of how
+    #     the Makefile assembles flags.
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d jdupes/ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      sed -i.bak -e 's/st_mtim\.tv_sec/st_mtime/g' -e 's/st_atim\.tv_sec/st_atime/g' filestat.c
+      export CPATH="${DEP:libjodycode}/include:${CPATH:-}"
+      export LIBRARY_PATH="${DEP:libjodycode}/lib:${LIBRARY_PATH:-}"
+      make ENABLE_DEDUPE=1
+      make install PREFIX=$OUTPUT prefix=$OUTPUT
+      """
+  }
+  deps = [libjodycode.pname]
+  meta = {
+    build_system = "make"
+    description = "Duplicate-file finder (jdupes — fork of fdupes)"
+    homepage = "https://codeberg.org/jbruchon/jdupes"
+    license = "MIT"
+    origin = "hand-port"
+  }
+}

@@ -1,0 +1,29 @@
+module cliclick {
+  version = "5.1"
+  recipe = "std.shell"
+  source = {
+    type = "url"
+    url = "https://github.com/BlueM/cliclick/archive/refs/tags/5.1.tar.gz"
+    hash = "58bb36bca90fdb91b620290ba9cc0f885b80716cb7309b9ff4ad18edc96ce639"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    command = """
+      cd "$SOURCE"
+      _PUNIX_SUBDIR="$(ls -d */ 2>/dev/null | head -n1)"
+      [ -n "$_PUNIX_SUBDIR" ] && cd "$_PUNIX_SUBDIR"
+      make
+      install -d $OUTPUT/bin
+      install -m 755 cliclick $OUTPUT/bin/
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "make"
+    description = "Tool for emulating mouse and keyboard events"
+    homepage = "https://www.bluem.net/jump/cliclick/"
+    license = "BSD-3-Clause"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "BlueM/cliclick" }
+  }
+}

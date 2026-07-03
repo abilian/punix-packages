@@ -1,0 +1,25 @@
+module gogcli {
+  version = "0.28.0"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/steipete/gogcli/archive/refs/tags/v0.28.0.tar.gz"
+    hash = "9a58d27d181133feaf8a7f97717f5eb7acb91b18ade54486c88410d103377210"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    package = "./cmd/gog"
+    install_name = "gog"
+    ldflags = "-s -w -X github.com/steipete/gogcli/internal/cmd.version=0.28.0 -X github.com/steipete/gogcli/internal/cmd.commit= -X github.com/steipete/gogcli/internal/cmd.date="
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Google Suite CLI"
+    homepage = "https://gogcli.sh"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "steipete/gogcli" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

@@ -1,0 +1,19 @@
+module xclogparser {
+  version = "0.2.47"
+  recipe = "std.swift"
+  source = {
+    type = "url"
+    url = "https://github.com/MobileNativeFoundation/XCLogParser/archive/refs/tags/v0.2.47.tar.gz"
+    hash = "fa4c57c1c60fbfe89897a54c30386c5b1af22e0d224f02acf8bf7bf2f1c4c627"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [swift-bootstrap.pname]
+  meta = {
+    build_system = "swift"
+    description = "Tool to parse the SLF serialization format used by Xcode"
+    homepage = "https://github.com/MobileNativeFoundation/XCLogParser"
+    license = "Apache-2.0"
+    origin = "brew-import"
+  }
+}

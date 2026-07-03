@@ -1,0 +1,22 @@
+module mpfr {
+  version = "4.2.2"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://ftpmirror.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.xz"
+    hash = "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    configure_flags = ["--with-gmp=${DEP:gmp}"]
+  }
+  deps = [autoconf.pname, automake.pname, libtool.pname, texinfo.pname, gmp.pname]
+  meta = {
+    build_system = "autotools"
+    description = "C library for multiple-precision floating-point computations"
+    homepage = "https://www.mpfr.org/"
+    license = "LGPL-3.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

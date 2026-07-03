@@ -1,0 +1,22 @@
+module chezmoi {
+  version = "2.70.4"
+  recipe = "std.go"
+  source = {
+    type = "url"
+    url = "https://github.com/twpayne/chezmoi/releases/download/v2.70.4/chezmoi-2.70.4.tar.gz"
+    hash = "a70137b51f83a894d113b64d67095ca8d5609cbe783b9ea9fb72fb77b80bff4b"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    ldflags = "-s -w -X main.version=2.70.4 -X main.commit= -X main.date= -X main.builtBy="
+  }
+  deps = [go-bootstrap.pname]
+  meta = {
+    build_system = "go"
+    description = "Manage your dotfiles across multiple diverse machines, securely"
+    homepage = "https://chezmoi.io/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-release" repo = "twpayne/chezmoi" }
+  }
+}

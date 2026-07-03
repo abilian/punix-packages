@@ -1,0 +1,36 @@
+module dbus {
+  version = "1.16.2"
+  recipe = "std.meson"
+  source = {
+    type = "url"
+    url = "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.2.tar.xz"
+    hash = "0ba2a1a4b16afe7bceb2c07e9ce99a8c2c3508e5dec290dbb643384bd6beb7e2"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    src_dir = "dbus-1.16.2"
+    # dbus's meson defaults launchd_agent_dir to /Library/LaunchAgents
+    # (real macOS path), which install fails on. Redirect into our
+    # output prefix. Service management lives above the realise seam,
+    # so the plist file is informational anyway.
+    meson_flags = [
+      "-Dxml_docs=disabled",
+      "-Ddoxygen_docs=disabled",
+      "-Dmodular_tests=disabled",
+      "-Dsystemd=disabled",
+      "-Dlaunchd_agent_dir=$OUTPUT/lib/launchd"
+    ]
+  }
+  deps = [
+    meson.pname,
+    ninja.pname,
+    pkgconf.pname,
+    expat.pname
+  ]
+  meta = {
+    build_system = "meson"
+    description = "Message bus system, providing inter-application communication (libdbus-1 + dbus-daemon)"
+    homepage = "https://wiki.freedesktop.org/www/Software/dbus"
+    license = "AFL-2.1 OR GPL-2.0-or-later"
+  }
+}

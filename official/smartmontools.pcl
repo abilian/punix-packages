@@ -1,0 +1,22 @@
+module smartmontools {
+  version = "7.5"
+  recipe = "std.autotools"
+  source = {
+    type = "url"
+    url = "https://downloads.sourceforge.net/project/smartmontools/smartmontools/7.5/smartmontools-7.5.tar.gz"
+    hash = "690b83ca331378da9ea0d9d61008c4b22dde391387b9bbad7f29387f2595f76e"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    configure_flags = ["--with-savestates", "--with-attributelog", "--with-nvme-devicescan"]
+  }
+  deps = []
+  meta = {
+    build_system = "autotools"
+    description = "SMART hard drive monitoring"
+    homepage = "https://www.smartmontools.org/"
+    license = "GPL-2.0-or-later"
+    origin = "brew-import"
+    # TODO[brew-import]: autotools-based formula: configure args not translated
+  }
+}

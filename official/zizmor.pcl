@@ -1,0 +1,23 @@
+module zizmor {
+  version = "1.25.2"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/zizmorcore/zizmor/archive/refs/tags/v1.25.2.tar.gz"
+    hash = "c0e8867d7f32a9a68c62c12611c53c4d915e80adf3608c78b105c2da0bea6e30"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    manifest_path = "crates/zizmor"
+  }
+  deps = [rustc-bootstrap.pname, pkgconf.pname]
+  meta = {
+    build_system = "cargo"
+    description = "Find security issues in GitHub Actions setups"
+    homepage = "https://docs.zizmor.sh/"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "zizmorcore/zizmor" }
+    # TODO[brew-import]: shell completions not generated
+  }
+}

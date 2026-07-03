@@ -1,0 +1,29 @@
+module ca-certificates {
+  version = "2026-05-14"
+  recipe = "std.copy_tree"
+  source = {
+    type = "url"
+    url = "https://curl.se/ca/cacert-2026-05-14.pem"
+    hash = "86a1f3366afac7c6f8ae9f3c779ac221129328c43f0ab2b8817eb2f362a5025c"
+    hashType = "sha256"
+  }
+  recipeArgs = {
+    # The .pem isn't an archive, so the source-fetcher copies it
+    # verbatim into $SOURCE (sources.py:136-140). We copy only that
+    # file into $OUTPUT/share/ca-certificates/ and rename it to the
+    # canonical `cacert.pem` that brew-compatible dependents look for.
+    src_dir = "."
+    dest = "share/ca-certificates"
+    patterns = ["cacert-2026-05-14.pem"]
+    post_install = """
+      mv "$DEST_DIR/cacert-2026-05-14.pem" "$DEST_DIR/cacert.pem"
+      """
+  }
+  deps = []
+  meta = {
+    build_system = "data"
+    description = "Mozilla CA certificate store (cacert.pem from curl.se)"
+    homepage = "https://curl.se/docs/caextract.html"
+    license = "MPL-2.0"
+  }
+}

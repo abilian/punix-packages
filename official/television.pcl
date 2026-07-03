@@ -1,0 +1,22 @@
+module television {
+  version = "0.15.9"
+  recipe = "std.cargo"
+  source = {
+    type = "url"
+    url = "https://github.com/alexpasmantier/television/archive/refs/tags/0.15.9.tar.gz"
+    hash = "5f46cbe7b14e1d6e3958f436b1d6ed8af86e9914d7d2aee5a9379e8e1772072d"
+    hashType = "sha256"
+  }
+  recipeArgs = {}
+  deps = [rustc-bootstrap.pname]
+  meta = {
+    build_system = "cargo"
+    description = "General purpose fuzzy finder TUI"
+    homepage = "https://github.com/alexpasmantier/television"
+    license = "MIT"
+    origin = "brew-import"
+    upstream = { type = "github-tag" repo = "alexpasmantier/television" }
+    # TODO[brew-import]: shell completions not generated
+    # TODO[brew-import]: man pages not generated
+  }
+}
